@@ -11,13 +11,14 @@
 # LuckeyMouse <qq2429865423@163.com>, 2025.
 # Eagle Jin <eaglejin0@gmail.com>, 2025.
 # prolet <prolet@users.noreply.hosted.weblate.org>, 2026.
+# JRNitre <jrnitre@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: yifeiding@protonmail.com\n"
 "POT-Creation-Date: 2021-06-28 08:28+0200\n"
-"PO-Revision-Date: 2026-11-10 21:09+0000\n"
-"Last-Translator: prolet <prolet@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-10 07:34+0000\n"
+"Last-Translator: JRNitre <jrnitre@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/klipper/config_reference/zh_Hans/>\n"
 "Language: zh_Hans\n"
@@ -25,7 +26,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 msgid ""
 "This document is a reference for options available in the Klipper config file."
@@ -404,7 +405,7 @@ msgid "Optional G-Code features"
 msgstr "可选的 G-Code 特性"
 
 msgid "[virtual_sdcard]"
-msgstr ""
+msgstr "虚拟 SD 卡"
 
 msgid ""
 "A virtual sdcard may be useful if the host machine is not fast enough to run "

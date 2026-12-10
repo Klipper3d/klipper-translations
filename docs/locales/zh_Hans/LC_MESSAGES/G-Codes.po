@@ -9,13 +9,14 @@
 # WMMM <mo18218985508@163.com>, 2024, 2025.
 # "Neko.vecter" <Vecterfang@icloud.com>, 2025.
 # prolet <prolet@users.noreply.hosted.weblate.org>, 2026.
+# JRNitre <jrnitre@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: yifeiding@protonmail.com\n"
 "POT-Creation-Date: 2021-07-13 14:53+0200\n"
-"PO-Revision-Date: 2026-11-10 21:09+0000\n"
-"Last-Translator: prolet <prolet@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-10 07:34+0000\n"
+"Last-Translator: JRNitre <jrnitre@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/klipper/g-codes/zh_Hans/>\n"
 "Language: zh_Hans\n"
@@ -23,7 +24,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 msgid ""
 "This document describes the commands that Klipper supports. These are commands"
@@ -1746,7 +1747,7 @@ msgstr ""
 
 #: docs/G-Codes.md:block 323 (header)
 msgid "[virtual_sdcard]"
-msgstr ""
+msgstr "虚拟 SD 卡"
 
 #: docs/G-Codes.md:block 324 (paragraph)
 msgid ""
