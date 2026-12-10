@@ -1,15 +1,18 @@
 # Daniel Nylander <yeagersthlm@gmail.com>, 2026.
+# Daniel Nylander <yeagersthlm2@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: yifeiding@protonmail.com\n"
-"PO-Revision-Date: 2026-09-17 16:51+0000\n"
-"Last-Translator: Daniel Nylander <yeagersthlm@gmail.com>\n"
-"Language-Team: Swedish <https://hosted.weblate.org/projects/klipper/beaglebone/sv/>\n"
+"PO-Revision-Date: 2026-11-17 12:06+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/klipper/"
+"beaglebone/sv/>\n"
 "Language: sv\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: docs/Beaglebone.md:block 1 (header)
 msgid "Beaglebone"
@@ -535,6 +538,9 @@ msgid ""
 "Complete the installation by configuring Klipper following the instructions in"
 " the main [Installation](Installation.md#configuring-klipper) document."
 msgstr ""
+"Slutför installationen genom att konfigurera Klipper enligt anvisningarna i "
+"det huvudsakliga [installationsdokumentet](Installation.md#configuring-"
+"klipper)."
 
 #~ msgid ""
 #~ "Complete the installation by configuring Klipper following the instructions in"
