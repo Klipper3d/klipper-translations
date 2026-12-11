@@ -1407,8 +1407,8 @@
 
 
 <h1 id="_1">Установка<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>These instructions assume the software will run on a Linux-based host running a Klipper-compatible front end. It is recommended that a SBC(Small Board Computer) such as a Raspberry Pi or Debian-based Linux device be used as the host machine (see the <a href="FAQ.html#can-i-run-klipper-on-something-other-than-a-raspberry-pi-3">FAQ</a> for other options).</p>
-<p>For the purposes of these instructions, host relates to the Linux device and mcu relates to the printer board. SBC relates to the term Small Board Computer such as the Raspberry Pi.</p>
+<p>Эти инструкции предполагают, что программное обеспечение будет работать на хосте под управлением Linux с совместимым с Klipper фронтендом. Рекомендуется использовать в качестве хоста одноплатный компьютер (SBC), такой как Raspberry Pi, или устройство на базе Debian Linux (другие варианты см. в <a href="FAQ.html#can-i-run-klipper-on-something-other-than-a-raspberry-pi-3">FAQ</a>).</p>
+<p>В контексте этих инструкций «хост» относится к устройству под управлением Linux, а «mcu» — к плате принтера. SBC означает одноплатный компьютер, такой как Raspberry Pi.</p>
 <h2 id="klipper">Получение файла конфигурации Klipper<a class="headerlink" href="#klipper" title="Permanent link">&para;</a></h2>
 <p>Большинство настроек Klipper определяется "файлом конфигурации принтера" printer.cfg, который будет храниться на хосте. Подходящий файл конфигурации часто можно найти, заглянув в каталог Klipper <a href="https://github.com/Klipper3d/klipper/blob/master/config/">config</a> для поиска файла, начинающегося с префикса "printer-", который соответствует целевому принтеру. Конфигурационный файл Klipper содержит техническую информацию о принтере, которая понадобится во время установки.</p>
 <p>Если в каталоге Klipper config нет соответствующего файла конфигурации принтера, попробуйте поискать на сайте производителя принтера, чтобы узнать, есть ли у него соответствующий файл конфигурации Klipper.</p>
@@ -1419,13 +1419,13 @@
 <p>В настоящее время лучшим выбором являются фронт-энды, получающие информацию через <a href="https://moonraker.readthedocs.io/">Moonraker web API</a>, также есть возможность использовать <a href="https://octoprint.org/">Octoprint</a> для управления Klipper.</p>
 <p>Выбор остается за пользователем, но основа Klipper во всех случаях одинакова. Мы рекомендуем пользователям изучить доступные варианты и принять взвешенное решение.</p>
 <h2 id="sbc">Получение образа ОС для SBC<a class="headerlink" href="#sbc" title="Permanent link">&para;</a></h2>
-<p>There are many ways to obtain an OS image for Klipper for SBC use, most depend on what front end you wish to use. Some manufacturers of these SBC boards also provide their own Klipper-centric images.</p>
-<p>The two main Moonraker-based front ends are <a href="https://docs.fluidd.xyz/">Fluidd</a> and <a href="https://docs.mainsail.xyz/">Mainsail</a>, the latter of which has a premade install image <a href="https://docs-os.mainsail.xyz/">"MainsailOS"</a>, this has the option for Raspberry Pi and some OrangePi variants.</p>
+<p>Есть много способов получить образ ОС для использования Klipper на SBC, большинство зависит от того, какой фронтенд вы хотите использовать. Некоторые производители таких плат SBC также предоставляют собственные образы, ориентированные на Klipper.</p>
+<p>Два основных фронтенда на основе Moonraker — <a href="https://docs.fluidd.xyz/">Fluidd</a> и <a href="https://docs.mainsail.xyz/">Mainsail</a>; у последнего есть готовый установочный образ <a href="https://docs-os.mainsail.xyz/">«MainsailOS»</a>, который доступен для Raspberry Pi и некоторых вариантов OrangePi.</p>
 <p>Fluidd можно установить с помощью KIAUH (Klipper Install And Update Helper), о котором рассказывается ниже, и который является сторонним инсталлятором для всех вещей Klipper.</p>
 <p>OctoPrint может быть установлен через популярный образ OctoPi или через KIAUH, этот процесс описан в <OctoPrint.md></p>
 <h2 id="kiauh">Установка через KIAUH<a class="headerlink" href="#kiauh" title="Permanent link">&para;</a></h2>
-<p>Normally you would start with a base image for your SBC, RPiOS Lite for example, or in the case of an x86 Linux device, Ubuntu Server. Please note that Desktop variants are not recommended due to certain helper programs that can stop some Klipper functions from working and even mask access to some printer boards.</p>
-<p>KIAUH can be used to install Klipper and its associated programs on a variety of Linux-based systems that run a form of Debian. More information can be found at <a href="https://github.com/dw-0/kiauh">https://github.com/dw-0/kiauh</a></p>
+<p>Обычно начинают с базового образа для вашего SBC, например RPiOS Lite, или, в случае устройства x86 Linux, Ubuntu Server. Обратите внимание, что настольные варианты не рекомендуются из-за некоторых вспомогательных программ, которые могут нарушить работу ряда функций Klipper и даже заблокировать доступ к некоторым платам принтера.</p>
+<p>KIAUH можно использовать для установки Klipper и связанных с ним программ в различных системах на базе Linux, использующих ту или иную форму Debian. Дополнительную информацию см. на <a href="https://github.com/dw-0/kiauh">https://github.com/dw-0/kiauh</a></p>
 <h2 id="_2">Компиляция и прошивка микроконтроллера<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>Чтобы скомпилировать код микроконтроллера, начните с выполнения этих команд на хост-устройстве:</p>
 <div class="highlight"><pre><span></span><code>cd ~/klipper/
@@ -1436,7 +1436,7 @@ make menuconfig
 <div class="highlight"><pre><span></span><code>make
 </code></pre></div>
 
-<p>If the comments at the top of the <a href="#obtain-a-klipper-configuration-file">printer configuration file</a> describe custom steps for "flashing" the final image to the printer control board, then follow those steps and then proceed to <a href="OctoPrint.html#configuring-octoprint-to-use-klipper">configuring OctoPrint</a>.</p>
+<p>Если комментарии в начале <a href="#obtain-a-klipper-configuration-file">файла конфигурации принтера</a> описывают особые шаги для «прошивки» итогового образа на плату управления принтера, выполните эти шаги, а затем переходите к <a href="OctoPrint.html#configuring-octoprint-to-use-klipper">настройке OctoPrint</a>.</p>
 <p>В противном случае для "прошивки" платы управления принтером часто используются следующие действия. Во-первых, необходимо определить последовательный порт, подключенный к микроконтроллеру. Для этого выполните следующее:</p>
 <div class="highlight"><pre><span></span><code>ls /dev/serial/by-id/*
 </code></pre></div>
@@ -1446,14 +1446,14 @@ make menuconfig
 </code></pre></div>
 
 <p>Обычно каждый принтер имеет свое уникальное имя последовательного порта. Это уникальное имя будет использоваться при прошивке микроконтроллера. Возможно, в приведенном выше выводе будет несколько строк - если это так, выберите строку, соответствующую микроконтроллеру. Если в списке много элементов и выбор неоднозначен, отключите плату и запустите команду снова, недостающим элементом будет ваша печатная плата (см. дополнительную информацию в <a href="FAQ.html#wheres-my-serial-port">FAQ</a>).</p>
-<p>For common micro-controllers with STM32 or clone chips, LPC chips and others, it is usual that these need an initial Klipper flash via SD card.</p>
-<p>When flashing with this method, it is important to make sure that the print board is not connected with USB to the host, due to some boards being able to feed power back to the board and stopping a flash from occurring.</p>
-<p>Please note, that most print boards that use SD cards for flash will implement some kind of flash loop protection for when the sd card is left in place. There are two common methods:</p>
-<p>Filename Change Required (usually "stock" print boards):</p>
-<p>These boards require the firmware file to have a different name each time you flash (for example, firmware1.bin, firmware2.bin, etc.). If you reuse the same filename, the board may ignore it and not update.</p>
-<p>Automatic File Renaming (usually aftermarket print boards:</p>
-<p>Other boards allow using the same filename, commonly firmware.bin, but after flashing, the board renames the file to firmware.cur. This helps indicate the firmware was successfully flashed and prevents it from flashing again on the next startup.</p>
-<p>Before flashing, make sure to check which behavior your board follows.</p>
+<p>Для распространённых микроконтроллеров с чипами STM32 или клонами, чипами LPC и другими обычно требуется начальная прошивка Klipper через SD-карту.</p>
+<p>При прошивке этим методом важно убедиться, что плата принтера не подключена к хосту по USB, так как некоторые платы могут подавать питание обратно на плату и препятствовать прошивке.</p>
+<p>Учтите, что большинство плат принтера, использующих SD-карты для прошивки, реализуют ту или иную защиту от повторной прошивки, когда SD-карта остаётся на месте. Есть два распространённых метода:</p>
+<p>Требуется смена имени файла (обычно у «штатных» плат принтера):</p>
+<p>Эти платы требуют, чтобы файл прошивки имел разное имя при каждой прошивке (например, firmware1.bin, firmware2.bin и т. д.). Если использовать одно и то же имя файла, плата может проигнорировать его и не обновиться.</p>
+<p>Автоматическое переименование файла (обычно у сторонних плат принтера):</p>
+<p>Другие платы допускают использование одного и того же имени файла, обычно firmware.bin, но после прошивки плата переименовывает файл в firmware.cur. Это помогает показать, что прошивка была успешно записана, и предотвращает повторную прошивку при следующем запуске.</p>
+<p>Перед прошивкой обязательно проверьте, какое поведение соответствует вашей плате.</p>
 <p>Для распространенных микроконтроллеров, использующих микросхемы Atmega, например 2560, код можно прошить примерно так:</p>
 <div class="highlight"><pre><span></span><code>sudo service klipper stop
 
@@ -1472,9 +1472,9 @@ sudo service klipper start
 <p>Важно отметить, что перед этой операцией микросхемы RP2040 могут быть переведены в режим загрузки.</p>
 <h2 id="_3">Настройка клиперов<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>Следующим шагом будет копирование <a href="#obtain-a-klipper-configuration-file">файла конфигурации принтера</a> на хост.</p>
-<p>Arguably the easiest way to set the Klipper configuration file is using the built-in editors in Mainsail or Fluidd. These will allow the user to open the configuration examples and save them to be printer.cfg.</p>
+<p>Пожалуй, самый простой способ задать файл конфигурации Klipper — использовать встроенные редакторы в Mainsail или Fluidd. Они позволяют открыть примеры конфигурации и сохранить их как printer.cfg.</p>
 <p>Другой вариант - использовать настольный редактор, поддерживающий редактирование файлов по протоколам "scp" и/или "sftp". Существуют свободно распространяемые инструменты, поддерживающие эту функцию (например, Notepad++, WinSCP и Cyberduck). Загрузите файл конфигурации принтера в редактор, а затем сохраните его в виде файла с именем "printer.cfg" в домашнем каталоге пользователя pi (например, /home/pi/printer.cfg).</p>
-<p>Alternatively, one can also copy and edit the file directly on the host via SSH. That may look something like the following (be sure to update the command to use the appropriate printer config filename):</p>
+<p>В качестве альтернативы можно скопировать и отредактировать файл непосредственно на хосте через SSH. Это может выглядеть примерно так (не забудьте заменить в команде имя файла конфигурации принтера на подходящее):</p>
 <div class="highlight"><pre><span></span><code>cp ~/klipper/config/example-cartesian.cfg ~/printer.cfg
 nano ~/printer.cfg
 </code></pre></div>
@@ -1492,9 +1492,9 @@ nano ~/printer.cfg
 serial: /dev/serial/by-id/usb-1a86_USB2.0-Serial-if00-port0
 </code></pre></div>
 
-<p>After creating and editing the file, it will be necessary to issue a "restart" command in the command console to load the config. A "status" command will report that the printer is ready if the Klipper config file is successfully read and the micro-controller is successfully found and configured.</p>
+<p>После создания и редактирования файла потребуется выполнить команду «restart» в консоли команд, чтобы загрузить конфигурацию. Команда «status» сообщит, что принтер готов, если файл конфигурации Klipper успешно прочитан, а микроконтроллер успешно найден и настроен.</p>
 <p>При настройке файла конфигурации принтера нередко Klipper сообщает об ошибке конфигурации. При возникновении ошибки внесите необходимые исправления в файл конфигурации принтера и выполняйте команду "restart" до тех пор, пока "status" не сообщит о готовности принтера.</p>
-<p>Klipper reports error messages via the command console and pop-ups in Fluidd and Mainsail. The "status" command can be used to re-report error messages. A log is available and usually located at <code>~/printer_data/logs/klippy.log</code>.</p>
+<p>Klipper сообщает об ошибках через консоль команд и всплывающие окна в Fluidd и Mainsail. Команду «status» можно использовать, чтобы повторно вывести сообщения об ошибках. Ведётся журнал, обычно расположенный по пути <code>~/printer_data/logs/klippy.log</code>.</p>
 <p>После того как Klipper сообщит, что принтер готов, перейдите к документу <a href="Config_checks.html">Проверка конфигурации</a> для выполнения некоторых базовых проверок определений в файле конфигурации. Другую информацию см. в основной части <a href="Overview.html">справочной документации</a>.</p>
 
               

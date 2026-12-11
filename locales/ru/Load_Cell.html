@@ -1421,7 +1421,7 @@
 <li><a href="Status_Reference.html#load_cell">Справочник по состоянию тензодатчика</a></li>
 </ul>
 <h2 id="load_cell_diagnostic">Использование <code>LOAD_CELL_DIAGNOSTIC</code><a class="headerlink" href="#load_cell_diagnostic" title="Permanent link">&para;</a></h2>
-<p>When you first connect a load cell its good practice to check for issues by running <code>LOAD_CELL_DIAGNOSTIC</code>. This tool collects 10 seconds of data from the load cell and reports statistics:</p>
+<p>При первом подключении тензодатчика хорошей практикой является проверка на наличие проблем с помощью <code>LOAD_CELL_DIAGNOSTIC</code>. Этот инструмент собирает данные с тензодатчика за 10 секунд и выводит статистику:</p>
 <div class="highlight"><pre><span></span><code>$ LOAD_CELL_DIAGNOSTIC
 // Collecting load cell data for 10 seconds...
 // Samples Collected: 3211
@@ -1436,7 +1436,7 @@
 <li>Настраиваемая скорость выборки датчика должна быть близка к значению «Измеренных образцов в секунду». Если это не так, у вас может быть проблема настройки или проводки.</li>
 <li>Если у вас есть насыщенные образцы, это означает, что продажа нагрузки видит больше силы, чем она может измерить.</li>
 <li>«Уникальные значения» должны быть большим процентом от стоимости «Samples Collected». Если «уникальные ценности» - 1, это, скорее всего, проблема проводки.</li>
-<li>Tap or push on the sensor while <code>LOAD_CELL_DIAGNOSTIC</code> runs. If things are working correctly this should increase the 'Sample range'.</li>
+<li>Постучите по датчику или надавите на него во время работы <code>LOAD_CELL_DIAGNOSTIC</code>. Если всё работает правильно, это должно увеличить «Диапазон выборки».</li>
 </ul>
 <h2 id="_3">Калибровка грузового элемента<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>Загрузочные элементы калибруются с помощью команды <code>LOAD_CELL_CALIBRATE</code>. Это интерактивная калибровочная утилита, которая проходит вас, хотя 3-ступенчатый процесс:</p>
@@ -1445,7 +1445,7 @@
 <li>Затем вы применяете известную нагрузку или силу к грузовому элементу и запускаете команду <code>CALIBRATE GRAMS=nnn</code>. Из этого рассчитывается значение <code>counts_per_gram</code>. См. <a href="#applying-a-known-force-or-load"> следующий раздел</a> для некоторых предложений о том, как это сделать.</li>
 <li>Наконец, используйте команду <code>ACCEPT</code> для сохранения результатов.</li>
 </ol>
-<p>Вы можете отменить процесс калибровки в любое время с <code>ABORT</code>.</p>
+<p>Вы можете отменить процесс калибровки в любой момент командой <code>ABORT</code>.</p>
 <h3 id="_4">Применение известной силы или нагрузки<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <p><code>CALIBRATE GRAMS=nnn</code> Шаг может быть выполнен несколькими способами. Если ваша загрузочная камера находится под платформой, такой как кровать или держатель нити накала, может быть проще поставить известную массу на платформу. Например, вы могли бы использовать пару пулов накаливания 1KG.</p>
 <p>Если ваша загрузочная ячейка находится в головке принтера, другой подход проще. Положите цифровую шкалу на кровать принтеров и мягко опустите головку инструмента на вес (или поднимите кровать в головку инструмента, если ваша кровать движется). Вы можете сделать это с помощью команды <code>FORCE_MOVE</code>. Но, более вероятно, вам придется вручную перемещать ось z с двигателями, пока головка инструмента не нажимает на вес.</p>
@@ -1497,36 +1497,36 @@ Total capacity: +/- 29.14Kg
 <p>Это базовое значение тары, установленное <code>LOAD_CELL_CALIBRATE</code>. Это значение работает с `force_safety_limit[X11X] для ограничения максимальной силы на головке инструмента.</p>
 <h4 id="force_safety_limit"><code>force_safety_limit</code><a class="headerlink" href="#force_safety_limit" title="Permanent link">&para;</a></h4>
 <p>Это максимальная абсолютная сила, по сравнению с <code>reference_tare_counts</code>, что зонд позволит во время оттаивания или пробирования. Если MCU увидит, что эта сила превышена, он выключит принтер с ошибкой <code>! Загрузить сотовую остановку: слишком много силы!</code>. Существует ряд способов, которыми это может быть вызвано:</p>
-<p>The first risk this protects against is picking too large of a value for <code>drift_filter_cutoff_frequency</code>. This can cause the drift filter to filter out a probe event and continue the homing move. If this happens, the <code>force_safety_limit</code> acts as a backup protection.</p>
+<p>Первый риск, от которого это защищает, — выбор слишком большого значения <code>drift_filter_cutoff_frequency</code>. Это может привести к тому, что фильтр дрейфа отфильтрует событие измерения и продолжится движение парковки. В этом случае <code>force_safety_limit</code> выступает в качестве резервной защиты.</p>
 <p>Вторая проблема состоит в том, чтобы многократно просачиваться в одном месте. Klipper не втягивает зонд при выполнении одной команды <code>PROBE</code>. Это может привести к вступлению в силу, применяемую к плацдарму в конце испытательного цикла. Поскольку внешние силы могут сильно различаться между поиском местоположения, <code>load_cell_probe</code> выполняет тару перед началом каждого зонда. Если вы повторите команду <code>PROBE</code>, то загрузка_cell_probe привлечет конечную остановку при нынешней силе. Множественные циклы этого приведут к постоянно возрастающей силе на головке инструмента. <code>force_safety_limit</code> останавливает этот цикл от выхода из-под контроля.</p>
-<p>Another way this runaway can happen is damage to a strain gauge. If the metal part is permanently bent it will change the <code>reference_tare_counts</code> of the device. This puts the starting tare value much closer to the limit making it more likely to be violated. You want to be notified if this is happening because your hardware has been permanently damaged.</p>
+<p>Другой способ возникновения такого неконтролируемого движения — повреждение тензорезистора. Если металлическая часть постоянно деформирована, это изменит <code>reference_tare_counts</code> устройства. Это приближает начальное значение тары к пределу, делая более вероятным его превышение. Вы хотите получать уведомления, если это происходит, потому что ваше оборудование было необратимо повреждено.</p>
 <p>Последний способ, которым это может быть спровоцировано, связан с изменениями температуры. Если ваши датчики напряжения нагреваются, их <code>reference_tare_counts</code> могут быть очень разными при температуре окружающей среды по сравнению с рабочей температурой. В этом случае вам может понадобиться увеличить <code>force_safety_limit</code>, чтобы обеспечить термические изменения.</p>
 <h4 id="_11">Загрузка ячейка<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h4>
 <p>При оттачивании загрузки_cell_endstop начинается задача на MCU для измерения скорости, поступающей от датчика. Если датчик не может отправлять измерения в течение 2 периодов отбора проб, сторожевой щит закроет принтер с ошибкой <code>! LoadCell Endstop таймировал ожидание данных ADC</code>.</p>
-<p>If this happens, the most likely cause is a fault from the ADC. Inadequate grounding of your printer can be the root cause. The frame, power supply case and print bed should all be connected to ground. You may need to ground the frame in multiple places. Anodized aluminum extrusions do not conduct electricity well. You might need to sand the area where the grounding wire is attached to make good electrical contact.</p>
-<h4 id="interpolation">Interpolation<a class="headerlink" href="#interpolation" title="Permanent link">&para;</a></h4>
-<p>To increase the precision of the probing result, the position of the first contact between nozzle and bed can be estimated by fitting a piecewise function to the measured data. The data will consist of two regions: while the nozzle is above the bed, the force will be constant (at the tare value). When the nozzle is in contact with the bed, the force will increase linearly with decreasing z position. A piecewise function is fitted to the data and the optimal z position of the split point is found by minimising the error squared. This enables a resolution finer than the distance between the sampling points and will also be less sensitive to noise.</p>
-<p>Due to both physical and technical reasons, the interpolation uses data collected during an additional ascending movement after the initial descending move. The first 300ms of data collected during the ascending move will be used for the fit (this minimises the influence of tare drifts). The collected data must contain enough samples for the fit: at least 3 samples each below and above the contact point are required.</p>
-<p>It is recommended to use a relatively high trigger force for the probe to have a strong enough signal. If you have too few samples below the contact point, try increasing the <code>trigger_force</code> or reducing the <code>lift_speed</code>. However, if the <code>lift_speed</code> is too small, there will be too few samples above the contact point due to the 300ms window.</p>
-<p>The distance of the ascending move can be configured through the <code>sample_retract_dist</code> parameter.</p>
-<h2 id="_12">Настройка пробы загрузки<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<p>Если это происходит, наиболее вероятная причина — неисправность АЦП. Недостаточное заземление принтера может быть корневой причиной. Станина, корпус блока питания и стол для печати должны быть соединены с землёй. Возможно, потребуется заземлить станину в нескольких местах. Анодированные алюминиевые профили плохо проводят электричество. Возможно, придётся зачистить наждачной бумагой место крепления заземляющего провода для обеспечения хорошего электрического контакта.</p>
+<h4 id="_12">Интерполяция<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h4>
+<p>Чтобы повысить точность результата измерения, положение первой точки контакта сопла со столом можно оценить путём аппроксимации кусочно-заданной функцией измеренных данных. Данные состоят из двух областей: пока сопло находится над столом, сила постоянна (равна значению тары). Когда сопло контактирует со столом, сила линейно возрастает с уменьшением позиции z. К данным аппроксимируется кусочно-заданная функция, и оптимальная z-позиция точки разрыва находится минимизацией суммы квадратов ошибок. Это обеспечивает разрешение мельче расстояния между точками выборки и также меньшую чувствительность к шуму.</p>
+<p>По физическим и техническим причинам интерполяция использует данные, собранные во время дополнительного движения вверх после первоначального движения вниз. Для аппроксимации используются первые 300 мс данных, собранных во время движения вверх (это минимизирует влияние дрейфа тары). Собранные данные должны содержать достаточно отсчётов для аппроксимации: требуется не менее 3 отсчётов ниже и выше точки контакта.</p>
+<p>Рекомендуется использовать относительно высокую силу срабатывания датчика, чтобы сигнал был достаточно сильным. Если отсчётов ниже точки контакта слишком мало, попробуйте увеличить <code>trigger_force</code> или уменьшить <code>lift_speed</code>. Однако если <code>lift_speed</code> слишком мала, из-за окна в 300 мс отсчётов выше точки контакта будет слишком мало.</p>
+<p>Расстояние движения вверх можно задать параметром <code>sample_retract_dist</code>.</p>
+<h2 id="_13">Настройка пробы загрузки<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
 <p>Этот раздел охватывает процесс ввода в эксплуатацию зонда нагрузочных ячеек.</p>
-<h3 id="_13">Проверка первой загрузки<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<h3 id="_14">Проверка первой загрузки<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <p><code>[load_cell_probe]</code> - это также <code>[load_cell]</code> и команды G-кода, связанные с <code>[load_cell]</code> работой с <code>[load_cell_probe][X19X]. Прежде чем пытаться использовать зонд нагрузочных ячеек, следуйте указаниям для [калибрации нагрузочного элемента](Load_Cell.md#calibrating-a-load-cell) с</code>CALIBRATE_LOAD_CELL <code>и проверяя его работу с</code>LOAD_CELL_DIAGNOSTIC[X38X].</p>
 <h3 id="load_cell_test_tap">Проверка работы с LOAD_CELL_TEST_TAP<a class="headerlink" href="#load_cell_test_tap" title="Permanent link">&para;</a></h3>
 <p>Используйте команду <code>LOAD_CELL_TEST_TAP</code>, чтобы проверить работу датчика нагрузки, прежде чем пытаться его исследовать. Эта команда обнаруживает краны, как и команда PROBE, но не перемещает ось z. По умолчанию он прослушивает 3 крана перед окончанием теста. У вас есть 30 секунд, чтобы сделать каждый кран, если нет кранов, команда будет время.</p>
 <p>Если этот тест терпит неудачу, проверьте вашу конфигурацию и <code>LOAD_CELL_DIAGNOSTIC</code> внимательно, чтобы искать проблемы.</p>
 <p>Зонды загрузки не поддерживают команды <code>QUERY_ENDSTOPS</code> или <code>QUERY_PROBE</code>. Используйте <code>LOAD_CELL_TEST_TAP</code> для тестирования функциональности перед прохождением.</p>
-<h3 id="_14">Предлагаемая температура<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
-<p>Currently, we suggest keeping the nozzle temperature below the level that causes the filament to ooze while homing and probing. 140°C is a good starting point. This temperature is also low enough not to scar PEI build surfaces.</p>
+<h3 id="_15">Предлагаемая температура<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+<p>В настоящее время мы рекомендуем поддерживать температуру сопла ниже уровня, при котором филамент начинает подтекать, во время парковки и измерения. 140 °C — хорошая отправная точка. Эта температура также достаточно низкая, чтобы не повредить PEI-поверхности для печати.</p>
 <p>Разрушение сопла и печатной кровати из-за обесцвечивания нити накала является источником #1 ошибки при испытании пробоотборника. Klipper пока не имеет универсального способа обнаружения некачественных кранов из-за огни нити накала. Существующий код может решить, что кран действителен, когда он низкого качества. Классификация этих низкокачественных кранов является областью активных исследований.</p>
 <p>Klipper также не имеет поддержки для повторного размещения точки зонда, если местоположение стало загрязнено нитью накала. Модули, такие как <code>quad_gantry_level</code>, будут неоднократно исследовать те же координаты, даже если зонд ранее потерпел неудачу.</p>
-<p>Given the above it is strongly suggested not to probe at printing temperatures.</p>
-<h3 id="_15">Горячая защита сопла<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+<p>С учётом вышесказанного настоятельно рекомендуется не выполнять измерение при температурах печати.</p>
+<h3 id="_16">Горячая защита сопла<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
 <p>The Voron project has a great macro for protecting your print surface from the hot nozzle. See <a href="https://github.com/VoronDesign/Voron-Tap/blob/main/config/tap_klipper_instructions.md">Voron Tap's
 <code>activate_gcode</code></a></p>
 <p>Настоятельно рекомендуется добавить что-то подобное в вашу конфигурацию.</p>
-<h3 id="_16">Очистка сопла<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<h3 id="_17">Очистка сопла<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
 <p>Перед зондированием сопло должно быть чистым. Вы можете делать это вручную перед каждой печатью. Вы также можете установить устройство для очистки сопла и автоматизировать этот процесс. Вот рекомендуемая последовательность действий:</p>
 <ol>
 <li>Дождитесь, пока сопло нагреется до температуры зондирования (например, <code>M109 S140</code>)</li>
@@ -1535,10 +1535,10 @@ Total capacity: +/- 29.14Kg
 <li>Жара впитывает печатную кровать</li>
 <li>Выполнять задачи по прохождению: QGL, сетка для кровати и т.д.</li>
 </ol>
-<h3 id="_17">Температурная компенсация за рост сопла<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<h3 id="_18">Температурная компенсация за рост сопла<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
 <p>Если вы пробуете при безопасной температуре, сопла будет расширяться после нагрева до температуры печати. Это приведет к тому, что сопла будет становиться все длиннее и ближе к поверхности печати. Вы можете компенсировать это с помощью <a href="Config_Reference.html#z_thermal_adjust">[z_thermal_adjust]</a>. Эта корректировка будет работать в диапазоне температур печати от PLA до ПК.</p>
 <h4 id="temp_coeff-z_thermal_adjust">Расчет <code>temp_coeff</code> для <code>[z_thermal_adjust]</code><a class="headerlink" href="#temp_coeff-z_thermal_adjust" title="Permanent link">&para;</a></h4>
-<p>The easiest way to do this is to measure at 2 different temperatures. Ideally these should be the upper and lower limits of the printing temperature range. E.g. 180°C and 290°C. You can perform a <code>PROBE_ACCURACY</code> at both temperatures and then calculate the difference of the <code>average z</code> at both.</p>
+<p>Самый простой способ сделать это — измерить при 2 разных температурах. В идеале это должны быть верхний и нижний пределы диапазона температур печати. Например, 180 °C и 290 °C. Вы можете выполнить <code>PROBE_ACCURACY</code> при обеих температурах, а затем вычислить разницу <code>average z</code> для обеих.</p>
 <p>Значением регулировки является изменение длины сопла, разделенное на изменение температуры. Например.</p>
 <div class="highlight"><pre><span></span><code>temp_coeff = -0.05 / (290 - 180) = -0.00045455
 </code></pre></div>
@@ -1557,24 +1557,24 @@ max_temp: 400
 max_z_adjustment: 0.1
 </code></pre></div>
 
-<h2 id="_18">Непрерывные тарные фильтры для тензодатчиков инструментальной головки<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h2>
+<h2 id="_19">Непрерывные тарные фильтры для тензодатчиков инструментальной головки<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h2>
 <p>Klipper реализует настраиваемый IIR-фильтр на микроконтроллере для обеспечения непрерывного тарирования тензодатчика во время зондирования. Непрерывное тарирование означает, что значение 0 смещается под воздействием внешних факторов, таких как трубки Боудена и тепловые изменения. Это предназначено для датчиков инструментальной головки и подвижных столов, которые подвергаются воздействию множества внешних сил, изменяющихся во время зондирования.</p>
 <h3 id="scipy">Установка SciPy<a class="headerlink" href="#scipy" title="Permanent link">&para;</a></h3>
-<p>The filtering code uses the excellent <a href="https://scipy.org/">SciPy</a> library to compute the filter coefficients based on the values you enter into the config.</p>
-<p>Pre-compiled SciPi builds are available for Python 3 on 32-bit and 64-bit Raspberry Pi systems. 32-bit/64-bit + Python 3 is strongly recommended because it will streamline your installation experience. It does work with Python 2 but installation can take 30+ minutes and requires installing additional tools.</p>
+<p>Код фильтрации использует превосходную библиотеку <a href="https://scipy.org/">SciPy</a> для вычисления коэффициентов фильтра на основе значений, которые вы вводите в конфигурации.</p>
+<p>Предварительно скомпилированные сборки SciPy доступны для Python 3 в 32- и 64-битных системах Raspberry Pi. Настоятельно рекомендуется 32/64-битная система + Python 3, так как это упростит установку. Он работает и с Python 2, но установка может занять более 30 минут и требует установки дополнительных инструментов.</p>
 <div class="highlight"><pre><span></span><code>~/klippy-env/bin/pip<span class="w"> </span>install<span class="w"> </span>scipy
 </code></pre></div>
 
 <h3 id="workbench">Фильтр Workbench<a class="headerlink" href="#workbench" title="Permanent link">&para;</a></h3>
 <p>Параметры фильтра следует выбирать на основе дрейфа, наблюдаемого на принтере во время нормальной работы. В скриптах предоставляется блокнот Jupyter, <a href="https://github.com/Klipper3d/klipper/blob/master/scripts/filter_workbench.ipynb">filter_workbench.ipynb</a>, для проведения подробного исследования с использованием реальных захваченных данных и FFT.</p>
-<h3 id="_19">Предложения по фильтрации<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<h3 id="_20">Предложения по фильтрации<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
 <p>Для тех, кто просто пытается заставить фильтр работать, следуйте этим рекомендациям:</p>
 <ul>
 <li>Единственной важной опцией является <code>drift_filter_cutoff_frequency</code>. Консервативное начальное значение составляет <code>0,5</code> Гц. Prusa поставляет MK4 с настройкой <code>0,8</code> Гц, а XL — с настройкой <code>11,2</code> Гц. Вероятно, это безопасный диапазон для экспериментов. Это значение следует увеличивать только до тех пор, пока не будет устранено нормальное отклонение, вызванное силой трубки Боудена. Слишком высокое значение приведет к медленному срабатыванию и избыточному усилию, проходящему через инструментальную головку.</li>
 <li>Держите значение <code>trigger_force</code> на низком уровне. По умолчанию оно составляет <code>75</code> г. Фильтр дрейфа поддерживает внутреннее значение в граммах очень близким к 0, поэтому большая сила срабатывания не требуется.</li>
 <li>Удерживайте значение <code>force_safety_limit</code> на консервативном уровне. Значение по умолчанию составляет 2 кг и должно обеспечить безопасность инструментальной головки во время экспериментов. Если вы достигли этого предела, возможно, значение <code>drift_filter_cutoff_frequency</code> слишком высокое.</li>
 </ul>
-<h2 id="_20">Предложения по платам для тензодатчиков<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h2>
+<h2 id="_21">Предложения по платам для тензодатчиков<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h2>
 <p>В этом разделе приведены рекомендации для разработчиков плат инструментальных головок, которые хотят поддерживать [load_cell_probe]</p>
 <h3 id="adc">Выбор датчиков ADC и советы по разработке плат<a class="headerlink" href="#adc" title="Permanent link">&para;</a></h3>
 <p>В идеале датчик должен соответствовать следующим критериям:</p>
@@ -1591,7 +1591,7 @@ max_z_adjustment: 0.1
 <h3 id="5">5В фильтрация мощности<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
 <p>Настоятельно рекомендуется использовать более крупные конденсаторы, чем указано производителем чипов ADC. чипы ADC обычно ориентированы на низкие шумовые среды, такие как устройства с питанием от батареи. Производители датчиков предположили, что прикладные заметки обычно предполагают тихий источник питания. Рассматривайте их предлагаемые значения конденсатора как минимумы.</p>
 <p>3D-принтеры ставят огромное количество шума на автобусе 5V, и это может разрушить точность датчика. Испытайте датчик на доске с типичным 3D-принтером питания и активными степными драйверами, прежде чем принимать решение о сглаживании размеров конденсатора.</p>
-<h3 id="_21">Наземные планировки<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h3>
+<h3 id="_22">Наземные планировки<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
 <p>Аналоговые чипы ADC содержат компоненты, которые очень уязвимы для шума и ОУР. Большая наземная плоскость на первом доске под чипом может помочь с шумом. Держите чип подальше от разделов питания и DC до DC конвертеров. Совет директоров должен иметь надлежащее заземление обратно к поставке DC.</p>
 <h3 id="hx711-hx717">HX711 и HX717<a class="headerlink" href="#hx711-hx717" title="Permanent link">&para;</a></h3>
 <p>Этот датчик популярен из-за его низкой стоимости и доступности в цепочке поставок. Однако это датчик с некоторыми недостатками:</p>

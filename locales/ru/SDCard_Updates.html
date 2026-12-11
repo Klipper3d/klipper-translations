@@ -1362,21 +1362,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#failure-to-initialize" class="md-nav__link">
-    Failure to Initialize
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
-    Оговорки
+    Ошибка инициализации
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
+    Оговорки
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     Определения платы
   </a>
   
@@ -1484,24 +1484,24 @@ optional arguments:
 
 <p>Обратите внимание, что при обновлении MKS Robin E3 нет необходимости вручную запускать файл <code>update_mks_robin.py</code> и передавать полученный двоичный файл в файл <code>flash-sdcard.sh</code>. Эта процедура автоматизирована в процессе загрузки.</p>
 <p>Опция <code>-c</code> используется для выполнения операции проверки или только для проверки корректности работы платы с указанной микропрограммой. Эта опция предназначена, в первую очередь, для случаев, когда для завершения процедуры прошивки требуется ручное отключение питания, например, для загрузчиков, использующих для доступа к SD картам режим SDIO вместо SPI. (См. раздел "Оговорки" ниже), но ее также можно использовать в любое время для проверки соответствия прошитого в плату кода версии, находящейся в папке сборки, на любой поддерживаемой плате.</p>
-<h2 id="failure-to-initialize">Failure to Initialize<a class="headerlink" href="#failure-to-initialize" title="Permanent link">&para;</a></h2>
-<p>Some SD cards may fail to initialize at the default SPI speed of 400KHz. In this situation it is possible to use <code>-s</code> to drive the SPI peripheral at 4MHz. For example:</p>
+<h2 id="_3">Ошибка инициализации<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>Некоторые SD-карты могут не инициализироваться на частоте SPI по умолчанию 400 кГц. В этом случае можно использовать <code>-s</code>, чтобы запустить периферию SPI на частоте 4 МГц. Например:</p>
 <div class="highlight"><pre><span></span><code>./scripts/flash-sdcard.sh -s /dev/ttyACM0 btt-skr-v1.3
 </code></pre></div>
 
-<p>If the device still fails to initialize then cause of the failure is unrelated to the speed and likely a result of one of the following conditions:</p>
+<p>Если устройство всё ещё не инициализируется, причина сбоя не связана со скоростью и, вероятно, вызвана одним из следующих условий:</p>
 <ul>
-<li>The SD card is improperly formatted. Must be <code>fat</code> or <code>fat32</code>.</li>
-<li>Attempt to initialize a card using the SPI interface that has already been initialized over SDIO.</li>
-<li>The SD card has failed or is corrupt.</li>
+<li>SD-карта отформатирована неправильно. Должна быть <code>fat</code> или <code>fat32</code>.</li>
+<li>Попытка инициализировать карту через интерфейс SPI, которая уже была инициализирована через SDIO.</li>
+<li>SD-карта вышла из строя или повреждена.</li>
 </ul>
-<h2 id="_3">Оговорки<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_4">Оговорки<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Как уже говорилось во введении, этот метод применим только для обновления микропрограммного обеспечения. Процедура начальной прошивки должна выполняться вручную в соответствии с инструкциями, применимыми к плате контроллера.</li>
 <li>Хотя можно прошить сборку, изменяющую последовательный бод или интерфейс подключения (например, с USB на UART), верификация всегда будет неудачной, поскольку скрипт не сможет повторно подключиться к MCU для проверки текущей версии.</li>
 <li>Поддерживаются только платы, использующие SPI для связи с SD-картой. Платы, использующие SDIO, такие как Flymaker Flyboard и MKS Robin Nano V1/V2, не будут работать в режиме SDIO. Однако, как правило, такие платы можно прошить, используя режим Software SPI. Но если загрузчик платы использует режим SDIO только для доступа к SD-карте, то для завершения перепрошивки потребуется переключить питание платы и SD-карты, чтобы переключить режим с SPI обратно на SDIO. Такие платы должны быть определены с включенной опцией <code>skip_verify</code>, чтобы пропустить этап проверки сразу после прошивки. Затем, после ручного отключения питания, можно повторно выполнить точно такую же команду <code>./scripts/flash-sdcard.sh</code>, но добавить опцию <code>-c</code> для завершения операции проверки/верификации. Примеры смотрите в разделе <a href="#flashing-boards-that-use-sdio">Прошивка плат, использующих SDIO</a>.</li>
 </ul>
-<h2 id="_4">Определения платы<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_5">Определения платы<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>Большинство распространенных плат должны быть доступны, однако при необходимости можно добавить новое определение платы. Определения плат находятся в файле <code>~/klipper/scripts/spi_flash/board_defs.py</code>. Определения хранятся в словаре, например:</p>
 <div class="highlight"><pre><span></span><code><span class="n">BOARD_DEFS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s1">&#39;generic-lpc1768&#39;</span><span class="p">:</span> <span class="p">{</span>
@@ -1534,7 +1534,7 @@ optional arguments:
 <span class="p">}</span>
 </code></pre></div>
 
-<p>If you need a new board definition and you are uncomfortable with the procedure outlined above it is recommended that you request one in the <a href="Contact.html">Klipper Discord</a>.</p>
+<p>Если вам нужна новая конфигурация платы, а описанная выше процедура вам не подходит, рекомендуется запросить её в <a href="Contact.html">Discord Klipper</a>.</p>
 <h2 id="sdio">Прошивка плат, использующих SDIO<a class="headerlink" href="#sdio" title="Permanent link">&para;</a></h2>
 <p><a href="#caveats">Как указано в разделе Caveats</a>, платы, загрузчик которых использует режим SDIO для доступа к SD-карте, требуют отключения питания платы и, в частности, самой SD-карты, для перехода из режима SPI, используемого при записи файла на SD-карту, обратно в режим SDIO, чтобы загрузчик смог прошить ее в плату. В этих определениях плат будет использоваться флаг <code>skip_verify</code>, который указывает программе прошивки остановиться после записи прошивки на SD-карту, чтобы можно было вручную перевести плату в режим питания и отложить этап проверки до его завершения.</p>
 <p>Существует два сценария - один, когда RPi Host работает от отдельного блока питания, и другой, когда RPi Host работает от того же блока питания, что и основная плата, которую прошивают. Разница заключается в том, нужно ли после завершения прошивки выключать RPi и снова подключаться по <code>ssh</code>, чтобы выполнить этап проверки, или же проверку можно выполнить сразу. Вот примеры двух сценариев:</p>

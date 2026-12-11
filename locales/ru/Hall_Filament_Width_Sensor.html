@@ -1376,14 +1376,14 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#use-as-a-runout-switch-only" class="md-nav__link">
-    Use as a runout switch only
+  <a href="#_6" class="md-nav__link">
+    Использование только как датчика окончания филамента
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     Журнал
   </a>
   
@@ -1436,14 +1436,14 @@ index: 1
 <h2 id="_5">Как включить датчик<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>По умолчанию датчик выключен при включении.</p>
 <p>Чтобы включить датчик, выполните команду <strong>ENABLE_FILAMENT_WIDTH_SENSOR</strong> или установите параметр <code>enable</code> в значение <code>true</code>.</p>
-<h2 id="use-as-a-runout-switch-only">Use as a runout switch only<a class="headerlink" href="#use-as-a-runout-switch-only" title="Permanent link">&para;</a></h2>
-<p>By default, the sensor measures filament diameter and adjusts the extrusion multiplier to compensate for variations.</p>
-<p>If you want to use the sensor as a runout switch only, set the <code>enable_flow_compensation</code> config parameter to <code>false</code>. In this mode, the sensor will only trigger runout events when filament is not detected, it will not modify the extrusion multiplier.</p>
-<p>This is useful for printers where the filament sensor is not accurate enough for flow compensation but can reliably detect filament runout, or when printing with flexible filaments which have unstable diameter characteristics.</p>
-<p>Issue <strong>ENABLE_FILAMENT_WIDTH_SENSOR FLOW_COMPENSATION=1</strong> to enable flow compensation or <strong>ENABLE_FILAMENT_WIDTH_SENSOR FLOW_COMPENSATION=0</strong> to disable it.</p>
-<p>Note that disabling filament width compensation automatically resets the extrusion multiplier to 100%.</p>
-<p><strong>QUERY_FILAMENT_WIDTH</strong> includes the current state of flow compensation in its output.</p>
-<h2 id="_6">Журнал<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h2 id="_6">Использование только как датчика окончания филамента<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>По умолчанию датчик измеряет диаметр филамента и корректирует множитель экструзии для компенсации отклонений.</p>
+<p>Если вы хотите использовать датчик только как датчик окончания филамента, установите параметр конфигурации <code>enable_flow_compensation</code> в <code>false</code>. В этом режиме датчик будет выдавать события окончания филамента только при его отсутствии и не будет изменять множитель экструзии.</p>
+<p>Это полезно для принтеров, где датчик филамента недостаточно точен для компенсации потока, но надёжно определяет окончание филамента, а также при печати гибкими филаментами с нестабильными характеристиками диаметра.</p>
+<p>Выполните <strong>ENABLE_FILAMENT_WIDTH_SENSOR FLOW_COMPENSATION=1</strong>, чтобы включить компенсацию потока, или <strong>ENABLE_FILAMENT_WIDTH_SENSOR FLOW_COMPENSATION=0</strong>, чтобы её отключить.</p>
+<p>Учтите, что отключение компенсации ширины филамента автоматически сбрасывает множитель экструзии до 100%.</p>
+<p><strong>QUERY_FILAMENT_WIDTH</strong> включает текущее состояние компенсации потока в свой вывод.</p>
+<h2 id="_7">Журнал<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <p>По умолчанию регистрация диаметра отключена при включении питания.</p>
 <p>Для запуска протоколирования выполните команду <strong>ENABLE_FILAMENT_WIDTH_LOG</strong>, а для остановки протоколирования - команду <strong>DISABLE_FILAMENT_WIDTH_LOG</strong>. Чтобы включить ведение журнала при включении питания, установите параметр <code>logging</code> в значение <code>true</code>.</p>
 <p>Диаметр филамента регистрируется на каждом интервале измерения (по умолчанию 10 мм).</p>

@@ -1495,7 +1495,7 @@ Entering<span class="w"> </span>bootloader<span class="w"> </span>on<span class=
 <p>Где <code>&lt;DEVICE&gt;</code> - это ваше последовательное устройство, например <code>/dev/serial.by-id/usb-Klipper[...]</code> или <code>/dev/ttyACM0</code></p>
 <p><code>&lt;Ctrl-A&gt;&lt;Ctrl-P&gt;</code> означает удерживание <code>Ctrl</code>, нажатие и отпускание <code>a</code>, нажатие и отпускание <code>p</code>, затем отпускание <code>Ctrl</code></p>
 <h3 id="_4">Физическая серия<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
-<p>If a physical serial port is being used on the MCU (even if a USB serial adapter is being used to connect to it), sending the string <code>&lt;SPACE&gt;&lt;FS&gt;&lt;SPACE&gt;Request Serial Bootloader!!&lt;SPACE&gt;~</code> requests the bootloader.</p>
+<p>Если на MCU используется физический последовательный порт (даже если для подключения к нему применяется USB-адаптер последовательного порта), отправка строки <code>&lt;SPACE&gt;&lt;FS&gt;&lt;SPACE&gt;Request Serial Bootloader!!&lt;SPACE&gt;~</code> запрашивает загрузчик.</p>
 <p><code>&lt;SPACE&gt;</code> - это буквенный пробел ASCII, 0x20.</p>
 <p><code>&lt;FS&gt;</code> - это разделитель файлов ASCII, 0x1c.</p>
 <p>Обратите внимание, что это не является корректным сообщением согласно <a href="Protocol.html#micro-controller-interface">MCU протокола</a>, но символы синхронизации (<code>~</code>) по-прежнему соблюдаются.</p>

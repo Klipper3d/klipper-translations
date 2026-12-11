@@ -2187,7 +2187,7 @@ To avoid too much smoothing with &#39;3hump_ei&#39;, suggested max_accel &lt;= 1
 Recommended shaper is 2hump_ei @ 45.2 Hz
 </code></pre></div>
 
-<p>Note that the reported <code>smoothing</code> values are some abstract projected values. These values can be used to compare different configurations: the higher the value, the more smoothing a shaper will create. However, these smoothing scores do not represent any real measure of smoothing, because the actual smoothing depends on <a href="#selecting-max_accel"><code>max_accel</code></a> and <code>square_corner_velocity</code> parameters. Therefore, you should print some test prints to see how much smoothing exactly a chosen configuration creates.</p>
+<p>Observera att de rapporterade <code>smoothing</code>-värdena är abstrakta, beräknade värden. Dessa värden kan användas för att jämföra olika konfigurationer: ju högre värde, desto mer utjämning (smoothing) skapar en formgivare (shaper). Dessa värden utgör dock inte ett faktiskt mått på utjämning, eftersom den verkliga utjämningen beror på parametrarna <a href="#selecting-max_accel"><code>max_accel</code></a> och <code>square_corner_velocity</code>. Därför bör du göra några testutskrifter för att se exakt hur mycket utjämning en vald konfiguration ger upphov till.</p>
 <p>I exemplet ovan är de föreslagna shaper-parametrarna inte dåliga, men om du vill få mindre utjämning på X-axeln kan du begränsa maximal shaper-utjämning med följande kommando:</p>
 <div class="highlight"><pre><span></span><code>~/klipper/scripts/calibrate_shaper.py /tmp/resonances_x_*.csv -o /tmp/shaper_calibrate_x.png --max_smoothing=0.2
 </code></pre></div>

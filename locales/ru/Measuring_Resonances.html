@@ -1573,8 +1573,8 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#measuring-the-resonances-of-z-axis" class="md-nav__link">
-    Measuring the resonances of Z axis
+  <a href="#z" class="md-nav__link">
+    Измерение резонансов оси Z
   </a>
   
 </li>
@@ -1845,7 +1845,7 @@ GND+SCL
 </tr>
 </tbody>
 </table>
-<p>The RPi has built-in 1.8K pull-ups on both SCL and SDA.</p>
+<p>У RPi есть встроенные подтягивающие резисторы 1,8 кОм на линиях SCL и SDA.</p>
 <p><img alt="MPU-9250 подключен к Pi" src="img/mpu9250-PI-fritzing.png" /></p>
 <p>Рекомендуемая схема подключения I2C (i2c0a) на RP2040:</p>
 <table>
@@ -2187,7 +2187,7 @@ probe_points: ...
 Рекомендуемый шейпер - 2hump_ei @ 45,2 Гц
 </code></pre></div>
 
-<p>Note that the reported <code>smoothing</code> values are some abstract projected values. These values can be used to compare different configurations: the higher the value, the more smoothing a shaper will create. However, these smoothing scores do not represent any real measure of smoothing, because the actual smoothing depends on <a href="#selecting-max_accel"><code>max_accel</code></a> and <code>square_corner_velocity</code> parameters. Therefore, you should print some test prints to see how much smoothing exactly a chosen configuration creates.</p>
+<p>Учтите, что сообщаемые значения <code>smoothing</code> — это некоторые абстрактные расчётные величины. Эти значения можно использовать для сравнения различных конфигураций: чем выше значение, тем больше сглаживания создаст шейпер. Однако эти показатели сглаживания не отражают какой-либо реальной меры сглаживания, поскольку фактическое сглаживание зависит от параметров <a href="#selecting-max_accel"><code>max_accel</code></a> и <code>square_corner_velocity</code>. Поэтому следует выполнить несколько тестовых печатей, чтобы увидеть, сколько сглаживания на самом деле создаёт выбранная конфигурация.</p>
 <p>В приведенном примере предложенные параметры шейпера неплохи, но что, если вы хотите получить меньшее сглаживание по оси X? Вы можете попробовать ограничить максимальное сглаживание шейпера с помощью следующей команды:</p>
 <div class="highlight"><pre><span></span><code>~/klipper/scripts/calibrate_shaper.py /tmp/resonances_x_*.csv -o /tmp/shaper_calibrate_x.png --max_smoothing=0.2
 </code></pre></div>
@@ -2227,58 +2227,58 @@ max_smoothing: 0.25 # пример
 
 <p>чтобы правильно рассчитать рекомендации по максимальному ускорению. Обратите внимание, что команда <code>SHAPER_CALIBRATE</code> уже учитывает настроенный параметр <code>square_corner_velocity</code>, и нет необходимости указывать его явно.</p>
 <p>Если вы выполняете повторную калибровку формирователя и полученное значение сглаживания для предложенной конфигурации формирователя почти такое же, как и при предыдущей калибровке, этот шаг можно пропустить.</p>
-<h3 id="measuring-the-resonances-of-z-axis">Measuring the resonances of Z axis<a class="headerlink" href="#measuring-the-resonances-of-z-axis" title="Permanent link">&para;</a></h3>
-<p>Measuring the resonances of Z axis is similar in many aspects to measuring resonances of X and Y axes, with some subtle differences. Similarly to other axes measurements, you will need to have an accelerometer mounted on the moving parts of Z axis - either the bed itself (if the bed moves over Z axis), or the toolhead (if the toolhead/gantry moves over Z). You will need to add the appropriate chip configuration to <code>printer.cfg</code> and also add it to <code>[resonance_tester]</code> section, e.g.</p>
+<h3 id="z">Измерение резонансов оси Z<a class="headerlink" href="#z" title="Permanent link">&para;</a></h3>
+<p>Измерение резонансов оси Z во многом похоже на измерение резонансов осей X и Y, но имеет некоторые тонкие отличия. Как и при измерениях других осей, вам потребуется закрепить акселерометр на движущихся частях оси Z — либо на самом столе (если стол движется по оси Z), либо на инструментальной головке (если инструментальная головка/портал движется по Z). Вам потребуется добавить соответствующую конфигурацию чипа в <code>printer.cfg</code>, а также добавить его в раздел <code>[resonance_tester]</code>, например:</p>
 <div class="highlight"><pre><span></span><code>[resonance_tester]
 accel_chip_z: &lt;accelerometer full name&gt;
 </code></pre></div>
 
-<p>Also make sure that <code>probe_points</code> configured in <code>[resonance_tester]</code> allow sufficient clearance for Z axis movements (20 mm above bed surface should provide enough clearance with the default test parameters).</p>
-<p>The next consideration is that Z axis can typically reach lower maximum speeds and accelerations that X and Y axes. Default parameters of the test take that into consideration and are much less agressive, but it may still be necessary to increase <code>max_z_accel</code> and <code>max_z_velocity</code>. If you have them configured in <code>[printer]</code> section, make sure to set them to at least</p>
+<p>Также убедитесь, что <code>probe_points</code>, настроенные в <code>[resonance_tester]</code>, обеспечивают достаточный зазор для перемещений по оси Z (20 мм над поверхностью стола должны дать достаточный зазор при параметрах теста по умолчанию).</p>
+<p>Следующее соображение: ось Z обычно может достигать меньших максимальных скоростей и ускорений, чем оси X и Y. Параметры теста по умолчанию учитывают это и гораздо менее агрессивны, но всё же может потребоваться увеличить <code>max_z_accel</code> и <code>max_z_velocity</code>. Если они настроены в разделе <code>[printer]</code>, обязательно установите их как минимум в</p>
 <div class="highlight"><pre><span></span><code>[printer]
 max_z_velocity: 20
 max_z_accel: 1550
 </code></pre></div>
 
-<p>but only for the duration of the test, afterwards you can revert them back to their original values if necessary. And if you use custom test parameters for Z axis, <code>TEST_RESONANCES</code> and <code>SHAPER_CALIBRATE</code> will provide the minimum required limits if necessary for your specific case.</p>
-<p>After all changes to <code>printer.cfg</code> have been made, restart Klipper and run either</p>
+<p>но только на время теста; после этого при необходимости можно вернуть исходные значения. А если вы используете собственные параметры теста для оси Z, <code>TEST_RESONANCES</code> и <code>SHAPER_CALIBRATE</code> при необходимости сообщат минимально требуемые значения для вашего конкретного случая.</p>
+<p>После внесения всех изменений в <code>printer.cfg</code> перезапустите Klipper и выполните одну из команд:</p>
 <div class="highlight"><pre><span></span><code>TEST_RESONANCES AXIS=Z
 </code></pre></div>
 
-<p>or</p>
+<p>или</p>
 <div class="highlight"><pre><span></span><code>SHAPER_CALIBRATE AXIS=Z
 </code></pre></div>
 
-<p>and proceed from there accordingly how you would for other axes. For example, after <code>TEST_RESONANCES</code> command you can run <code>calibrate_shaper.py</code> script and get shaper recommendations and the chart of resonance response:</p>
-<p><img alt="Resonances" src="img/calibrate-z.png" /></p>
-<p>After the calibration, the shaper parameters can be stored in the <code>printer.cfg</code>, e.g. from the example above:</p>
+<p>и далее действуйте так же, как для других осей. Например, после команды <code>TEST_RESONANCES</code> можно запустить скрипт <code>calibrate_shaper.py</code> и получить рекомендации по шейперу и график амплитудно-частотной характеристики:</p>
+<p><img alt="Резонансы" src="img/calibrate-z.png" /></p>
+<p>После калибровки параметры шейпера можно сохранить в <code>printer.cfg</code>, например, из приведённого выше примера:</p>
 <div class="highlight"><pre><span></span><code>[input_shaper]
 ...
 shaper_type_z: mzv
 shaper_freq_z: 42.6
 </code></pre></div>
 
-<p>Also, given the movements of Z axis are slow, you can easily consider more aggressive input shapers, e.g.</p>
+<p>Кроме того, учитывая, что перемещения по оси Z медленные, можно легко рассмотреть более агрессивные input shaper, например:</p>
 <div class="highlight"><pre><span></span><code>[input_shaper]
 ...
 shaper_type_z: 2hump_ei
 shaper_freq_z: 63.0
 </code></pre></div>
 
-<p>If the test produces bogus results, you may try to increase <code>accel_per_hz_z</code> parameter in <code>[resonance_tester]</code> from its default value 15 to a larger value in the range of 20-30, e.g.</p>
+<p>Если тест даёт некорректные результаты, можно попробовать увеличить параметр <code>accel_per_hz_z</code> в <code>[resonance_tester]</code> с его значения по умолчанию 15 до большего значения в диапазоне 20–30, например:</p>
 <div class="highlight"><pre><span></span><code>[resonance_tester]
 accel_per_hz_z: 25
 </code></pre></div>
 
-<p>and repeat the test. Increasing this value will likely require increasing <code>max_z_accel</code> and <code>max_z_velocity</code> parameters as well. You can run <code>TEST_RESONANCES AXIS=Z</code> command to get the required minimum values.</p>
-<p>However, if you are unable to measure the resonances of Z axis, you can consider just using</p>
+<p>и повторить тест. Увеличение этого значения, вероятно, потребует также увеличения параметров <code>max_z_accel</code> и <code>max_z_velocity</code>. Вы можете выполнить команду <code>TEST_RESONANCES AXIS=Z</code>, чтобы получить требуемые минимальные значения.</p>
+<p>Однако если измерить резонансы оси Z не удаётся, можно рассмотреть просто использование</p>
 <div class="highlight"><pre><span></span><code>[input_shaper]
 ...
 shaper_type_z: 3hump_ei
 shaper_freq_z: 65
 </code></pre></div>
 
-<p>as an acceptable all-round choice, given that the smoothing of Z axis movements is not of particular concerns.</p>
+<p>в качестве приемлемого универсального варианта, учитывая, что сглаживание перемещений по оси Z не вызывает особых опасений.</p>
 <h3 id="_12">Ненадежные измерения резонансных частот<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <p>Иногда резонансные измерения могут давать фиктивные результаты, что приводит к неправильным предложениям для входных форматоров. Это может быть вызвано различными причинами, включая запуск вентиляторов на головке инструмента, неправильное положение или нежесткую установку акселерометра или механические проблемы, такие как рыхлые ремни или связывающая или шишка. Имейте в виду, что все вентиляторы должны быть отключены для резонансного тестирования, особенно шумных, и что акселерометр должен быть жестко установлен на соответствующей подвижной части (например, на самой кровати для стропе кровати, или на экструдере самого принтера, а не на карете, и некоторые люди получают лучшие результаты, установив акселерометр на самом сопло. Что касается механических проблем, то пользователь должен проверить, есть ли какая-либо неисправность, которая может быть исправлена с помощью движущейся оси (например, линейные направляющие рельсы очищены и смазаны, а напряжение V-слота скорректировано правильно). Если это не помогает, пользователь может попробовать другие форматоры из списка, кроме рекомендованного по умолчанию.</p>
 <h3 id="_13">Тестирование пользовательских осей<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
