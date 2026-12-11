@@ -53,7 +53,7 @@ Kommentarerna överst i [skrivarens konfigurationsfil](#obtain-a-klipper-configu
 make
 ```
 
-If the comments at the top of the [printer configuration file](#obtain-a-klipper-configuration-file) describe custom steps for "flashing" the final image to the printer control board, then follow those steps and then proceed to [configuring OctoPrint](OctoPrint.md#configuring-octoprint-to-use-klipper).
+Om kommentarerna högst upp i [skrivarkonfigurationsfilen](#obtain-a-klipper-configuration-file) beskriver särskilda steg för att ”flasha” den slutgiltiga avbilden till skrivarens styrkort, följ då dessa steg och gå därefter vidare till [konfigurering av OctoPrint](OctoPrint.md#configuring-octoprint-to-use-klipper).
 
 I annat fall används ofta följande steg för att "flasha" skrivarkortet. Bestäm först vilken seriell port som är ansluten till mikrokontrollern. Kör:
 

@@ -1054,7 +1054,7 @@ max_temp:
 
 ### [bed_screws]
 
-Tool to help adjust bed leveling screws. One may define a [bed_screws] config section to enable a BED_SCREWS_ADJUST g-code command.
+帮助调整打印床调平螺丝的工具。可以定义一个[bed_screws]配置字段来启用BED_SCREWS_ADJUST G-code命令。
 
 有关更多信息，请参阅 [调平指南](Manual_Level.md#adjusting-bed-leveling-screws)和 [命令参考](G-Codes.md#bed_screws)。
 
@@ -1091,7 +1091,7 @@ Tool to help adjust bed leveling screws. One may define a [bed_screws] config se
 
 ### [screws_tilt_adjust]
 
-Tool to help adjust bed screws tilt using Z probe. One may define a screws_tilt_adjust config section to enable a SCREWS_TILT_CALCULATE g-code command.
+使用Z轴探针来帮助调节打印床调平螺丝的工具。可以定义一个[screws_tilt_adjust]配置字段来启用SCREWS_TILT_CALCULATE G-code命令。
 
 请参阅[调平指南](Manual_Level.md#adjusting-bed-leveling-screws-using-the-bed-probe)和[命令参考](G-Code.md#screws_tilt_adjust)了解更多信息。
 
@@ -1404,7 +1404,7 @@ filename:
 
 ## 可选的 G-Code 特性
 
-### [virtual_sdcard]
+### 虚拟 SD 卡
 
 如果主机的速度不足以很好地运行 OctoPrint，虚拟 SD 卡可能有帮助。它允许 Klipper 主机软件使用标准的 SD 卡G代码命令（例如，M24）直接打印存储在主机目录中的 gcode 文件。
 
@@ -1612,7 +1612,7 @@ Support for icm20948 accelerometers.
 
 ### [lis2dw]
 
-Support for LIS2DW accelerometers.
+对LIS2DW加速度计的支持。
 
 ```
 [lis2dw]
@@ -1839,7 +1839,7 @@ pins:
 
 ### [probe]
 
-Z height probe. One may define this section to enable Z height probing hardware. When this section is enabled, PROBE and QUERY_PROBE extended [g-code commands](G-Codes.md#probe) become available. Also, see the [probe calibrate guide](Probe_Calibrate.md). The probe section also creates a virtual "probe:z_virtual_endstop" pin. One may set the stepper_z endstop_pin to this virtual pin on cartesian style printers that use the probe in place of a z endstop. If using "probe:z_virtual_endstop" then do not define a position_endstop in the stepper_z config section.
+Z轴高度探针。可以定义这个字段来启用探测Z轴高度的硬件。当这个字段被启用，将可以使用扩展[G-code 命令](G-Codes.md#probe) PROBE和QUERY_PROBE。更多信息也可见[探针校准指南](Probe_Calibrate.md)。probe字段还会创建一个虚拟的 "probe:z_virtual_endstop" 引脚。在使用探针代替Z轴限位开关的笛卡尔式打印机上，可以将stepper_z的endstop_pin设置成这个虚拟引脚。如果用了 "probe:z_virtual_endstop" 就不要在stepper_z配置字段里定义position_endstop。
 
 ```
 [probe]
@@ -2013,7 +2013,7 @@ z_offset:
 
 ### [probe_eddy_current]
 
-Support for eddy current inductive probes. One may define this section (instead of a probe section) to enable this probe. See the [command reference](G-Codes.md#probe_eddy_current) for further information.
+对涡电流感应探针的支持。可以定义这个字段（代替probe字段）来启用探针。参见[命令参考](G-Codes.md#probe_eddy_current)以获得进一步信息。
 
 ```
 [probe_eddy_current my_eddy_probe]
@@ -2353,7 +2353,7 @@ extruder:
 
 ### [homing_heaters]
 
-Tool to disable heaters when homing or probing an axis.
+用于在归位或探测某轴时禁用加热器的工具。
 
 ```
 [homing_heaters]
@@ -2773,9 +2773,9 @@ serial_no:
 #   读取的微控制器。必须是host_mcu
 ```
 
-### Combined temperature sensor
+### 组合的温度传感器
 
-Combined temperature sensor is a virtual temperature sensor based on several other sensors. This sensor can be used with extruders, heater_generic and heater beds.
+组合的温度传感器是基于几个其他传感器的虚拟温度传感器。这个传感器可以被用于挤出机、heater_generic和热床加热器。
 
 ```
 sensor_type: temperature_combined
@@ -3604,7 +3604,7 @@ run_current:
 
 ### [tmc2240]
 
-Configure a TMC2240 stepper motor driver via SPI bus or UART. To use this feature, define a config section with a "tmc2240" prefix followed by the name of the corresponding stepper config section (for example, "[tmc2240 stepper_x]").
+通过SPI总线或UART配置TMC2240步进电机驱动。要使用此功能，定义带有 "tmc2240" 前缀、后面跟对应步进电机配置字段的配置字段（例如 "[tmc2240 stepper_x]" ）。
 
 ```
 [tmc2240 stepper_x]
@@ -4295,7 +4295,7 @@ spi_software_miso_pin:
 ...
 ```
 
-#### uc1701 display
+#### uc1701屏幕
 
 有关配置 uc1701 显示屏的信息（用于“MKS Mini 12864”型显示屏）。
 
@@ -4581,7 +4581,7 @@ switch_pin:
 
 ### [tsl1401cl_filament_width_sensor]
 
-TSLl401CL Based Filament Width Sensor. See the [guide](TSL1401CL_Filament_Width_Sensor.md) for more information.
+基于TSLl401CL的耗材宽度传感器。参见[指引](TSL1401CL_Filament_Width_Sensor.md)以获取更多信息。
 
 ```
 [tsl1401cl_filament_width_sensor]

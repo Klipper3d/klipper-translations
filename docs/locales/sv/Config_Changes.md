@@ -6,9 +6,9 @@ Alla datum i det här dokumentet är ungefärliga.
 
 ## Ändringar
 
-20261018: An error in the `PID_CALIBRATE` calculations has been corrected. Previously, the code would recommend PID values that were twice their desired values (relative to the standard "Astrom-Hagglund method"). The new `PID_CALIBRATE` code corrects this error and it may produce PID values that result in fewer heating oscillations. If you are happy with your current heater performance then no changes are necessary. If you are experiencing persistent heating osculations then you may wish to rerun `PID_CALIBRATE` and apply the updated PID recommendations.
+2026-10-18: Ett fel i beräkningarna för `PID_CALIBRATE` har åtgärdats. Tidigare föreslog koden PID-värden som var dubbelt så höga som de önskade värdena (i förhållande till den vedertagna ”Åström-Hägglund-metoden”). Den nya koden för `PID_CALIBRATE` rättar till detta fel, vilket kan leda till PID-värden som ger färre svängningar i uppvärmningen. Om du är nöjd med hur din värmare fungerar idag behöver du inte göra några ändringar. Om du däremot upplever ihållande svängningar i uppvärmningen kan det vara en god idé att köra `PID_CALIBRATE` på nytt och tillämpa de uppdaterade PID-rekommendationerna.
 
-20260915: Support for the `TEMPERATURE_PROBE_CALIBRATE` `METHOD=tap` parameter has been removed. Use `TEMPERATURE_PROBE_CALIBRATE MANUAL_METHOD=tap` instead.
+20260915: Stöd för parametern `METHOD=tap` i `TEMPERATURE_PROBE_CALIBRATE` har tagits bort. Använd `TEMPERATURE_PROBE_CALIBRATE MANUAL_METHOD=tap` istället.
 
 20260525: Den interna implementationen av `probe:z_virtual_endstop` har ändrats. De flesta användare märker ingen beteendeförändring. Tidigare var det tekniskt möjligt att blanda `probe:z_virtual_endstop` med andra typer av Z-ändstopp, men detta är inte längre giltigt.
 
