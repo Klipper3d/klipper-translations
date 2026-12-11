@@ -502,7 +502,7 @@ To avoid too much smoothing with '3hump_ei', suggested max_accel <= 1500 mm/sec^
 Recommended shaper is 2hump_ei @ 45.2 Hz
 ```
 
-Note that the reported `smoothing` values are some abstract projected values. These values can be used to compare different configurations: the higher the value, the more smoothing a shaper will create. However, these smoothing scores do not represent any real measure of smoothing, because the actual smoothing depends on [`max_accel`](#selecting-max_accel) and `square_corner_velocity` parameters. Therefore, you should print some test prints to see how much smoothing exactly a chosen configuration creates.
+Observera att de rapporterade `smoothing`-värdena är abstrakta, beräknade värden. Dessa värden kan användas för att jämföra olika konfigurationer: ju högre värde, desto mer utjämning (smoothing) skapar en formgivare (shaper). Dessa värden utgör dock inte ett faktiskt mått på utjämning, eftersom den verkliga utjämningen beror på parametrarna [`max_accel`](#selecting-max_accel) och `square_corner_velocity`. Därför bör du göra några testutskrifter för att se exakt hur mycket utjämning en vald konfiguration ger upphov till.
 
 I exemplet ovan är de föreslagna shaper-parametrarna inte dåliga, men om du vill få mindre utjämning på X-axeln kan du begränsa maximal shaper-utjämning med följande kommando:
 

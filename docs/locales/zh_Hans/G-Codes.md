@@ -929,7 +929,7 @@ The tuning_tower module is automatically loaded.
 - `FACTOR` 和 `BAND`：该值以`factor`每毫米的平均速度变化，但在离散的环上，每`BAND`毫米的Z高度才会进行调整。使用的公式是：`value = start + factor * ((floor(z_height / band) + .5) * band)`。
 - `STEP_DELTA` and `STEP_HEIGHT`: The value changes by `STEP_DELTA` every `STEP_HEIGHT` millimeters. The formula used is: `value = start + step_delta * floor(z_height / step_height)`. You can simply count bands or read tuning tower labels to determine the optimum value.
 
-### [virtual_sdcard]
+### 虚拟 SD 卡
 
 如果启用了 [virtual_sdcard 配置分段](Config_Reference.md#virtual_sdcard)，Klipper 支持以下标准 G-Code 命令：
 

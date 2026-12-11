@@ -343,7 +343,7 @@ Observera att en ZFADE-förskjutning *INTE* tillämpar ytterligare justering dir
 
 Dumpa konfigurationen och tillståndet för den aktuella nätmodellen och alla sparade profiler.
 
-The `dump_mesh` endpoint takes one optional parameter, `mesh_args`. This parameter must be an object, where the keys and values are parameters available to [BED_MESH_CALIBRATE](G-Codes.md#bed_mesh_calibrate). This will update the mesh configuration and probe points using the supplied parameters prior to returning the result. It is recommended to omit mesh parameters unless it is desired to visualize the probe points and/or travel path before performing `BED_MESH_CALIBRATE`.
+Slutpunkten `dump_mesh` tar en valfri parameter, `mesh_args`. Denna parameter måste vara ett objekt, där nycklarna och värdena utgör parametrar som är tillgängliga för [BED_MESH_CALIBRATE](G-Codes.md#bed_mesh_calibrate). Detta uppdaterar mesh-konfigurationen och mätpunkterna med hjälp av de angivna parametrarna innan resultatet returneras. Det rekommenderas att utelämna mesh-parametrar, såvida man inte vill visualisera mätpunkterna och/eller rörelsevägen innan `BED_MESH_CALIBRATE` körs.
 
 ## Visualisering och analys
 

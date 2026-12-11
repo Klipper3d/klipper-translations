@@ -66,7 +66,7 @@ Klippers överföringshastighet för mikrokontrollern har inget samband med mikr
 
 Rekommenderad maskinvara är Raspberry Pi Zero2w, Raspberry Pi 3, Raspberry Pi 4 eller Raspberry Pi 5. Klipper fungerar även på andra SBC-enheter och x86-maskinvara, enligt beskrivningen nedan.
 
-Klipper will run on a Raspberry Pi 1, 2 and on the Raspberry Pi Zero1, but these boards don't have enough processing power to run Klipper well. It is common for print stalls to occur on these slower machines when printing (The printer may move faster than Klipper can send movement commands.) It is not recommended to run Klipper on these older machines.
+Klipper kan köras på Raspberry Pi 1, 2 och Raspberry Pi Zero 1, men dessa kort har inte tillräcklig beräkningskapacitet för att Klipper ska fungera väl. På dessa långsammare enheter händer det ofta att utskriften stannar upp (skrivaren kan röra sig snabbare än vad Klipper hinner skicka rörelsekommandon). Det rekommenderas inte att köra Klipper på dessa äldre enheter.
 
 Se [de särskilda installationsanvisningarna för Beaglebone](Beaglebone.md) för att köra på Beaglebone.
 
@@ -108,7 +108,7 @@ Om du vill flytta huvudet efter att en utskrift avbrutits via OctoPrint kan du �
 
 Om du vill flytta huvudet efter avslutad utskrift kan du lägga till önskad rörelse i avsnittet "custom g-code" i skivningsprogrammet.
 
-If the printer requires some additional movement as part of the homing process itself (or fundamentally does not have a homing process) then consider using a safe_z_home or homing_override section in the config file. If you need to move a stepper for diagnostic or debugging purposes then consider adding a force_move section to the config file. See [config reference](Config_Reference.md#customized-homing) for further details on these options.
+Om skrivaren kräver ytterligare rörelser som en del av själva referenskörningsprocessen (eller om den i grunden saknar en sådan process), kan du överväga att använda en safe_z_home- eller homing_override-sektion i konfigurationsfilen. Om du behöver flytta en stegmotor i diagnostik- eller felsökningssyfte kan du överväga att lägga till en force_move-sektion i konfigurationsfilen. Se [konfigurationsreferensen](Config_Reference.md#customized-homing) för mer information om dessa alternativ.
 
 ## Varför är Z position_endstop satt till 0,5 i standardkonfigurationerna?
 

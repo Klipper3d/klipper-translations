@@ -178,7 +178,7 @@ För "Användningsfall 2": använd alltid temperatursensorer från "mcu host" n�
 
 ## Återstående konfiguration
 
-Complete the installation by configuring Klipper following the instructions in the main [Installation](Installation.md#configuring-klipper) document.
+Slutför installationen genom att konfigurera Klipper enligt anvisningarna i det huvudsakliga [installationsdokumentet](Installation.md#configuring-klipper).
 
 ## Skriva ut med BeagleBone
 
