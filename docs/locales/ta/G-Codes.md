@@ -672,7 +672,7 @@ Print_stats தொகுதி தானாக ஏற்றப்படும்
 
 #### Probe_accuracy
 
-`Probe_accuracy [probe_speed = <mm/s>] [மாதிரிகள் = <count>] [salem_retract_dist = <mm>]`: பல ஆய்வு மாதிரிகளின் அதிகபட்ச, குறைந்தபட்ச, சராசரி, சராசரி மற்றும் நிலையான விலகலைக் கணக்கிடுங்கள். இயல்பாக, 10 மாதிரிகள் எடுக்கப்படுகின்றன. இல்லையெனில், விருப்ப அளவுருக்கள் ஆய்வு கட்டமைப்பு பிரிவில் அவற்றின் சமமான அமைப்பிற்கு இயல்புநிலையாக இருக்கும்.
+`PROBE_ACCURACY [PROBE_SPEED=<mm/s>] [SAMPLES=<count>] [SAMPLE_RETRACT_DIST=<mm>]`: Calculate the maximum, minimum, average, median, and standard deviation of multiple probe samples. By default, 10 SAMPLES are taken. Otherwise the optional parameters default to their equivalent setting in the probe config section. The results are also available in the [probe_accuracy status](Status_Reference.md#probe_accuracy).
 
 #### Probe_calibrate
 
@@ -700,7 +700,7 @@ The `Z_OFFSET_APPLY_PROBE` command is also extended to support a `METHOD=tap` pa
 
 #### Probe_eddy_current_calibrate
 
-`PROBE_EDDY_CURRENT_CALIBRATE CHIP=<config_name> [MANUAL_METHOD=manual]`: This starts a tool that calibrates the sensor resonance frequencies to corresponding Z heights. The tool will take a couple of minutes to complete. After completion, use the SAVE_CONFIG command to store the results in the printer.cfg file.
+`PROBE_EDDY_CURRENT_CALIBRATE CHIP=<config_name> [MANUAL_METHOD=manual]`: This starts a tool that calibrates the sensor resonance frequencies to corresponding Z heights. The tool will take a couple of minutes to complete. After completion, use the SAVE_CONFIG command to store the results in the printer.cfg file. If `MANUAL_METHOD=tap` is specified then a "tap" probe is used to determine the nozzle position instead of a manual "paper test".
 
 #### PROBE_EDDY_CURRENT_TAP_CALIBRATE
 
@@ -871,7 +871,7 @@ Query_endstops தொகுதி தானாக ஏற்றப்படும
 
 #### வெப்பநிலை_பிரோப்_கலிபிரேட்
 
-`TEMPERATURE_PROBE_CALIBRATE [PROBE=<probe name>] [TARGET=<value>] [STEP=<value>] [MANUAL_METHOD=<method>]`: Initiates probe drift calibration for eddy current based probes. The `TARGET` is a target temperature for the last sample. When the temperature recorded during a sample exceeds the `TARGET` calibration will complete. The `STEP` parameter sets temperature delta (in C) between samples. After a sample has been taken, this delta is used to schedule a call to `TEMPERATURE_PROBE_NEXT`. The default `STEP` is 2. The `METHOD` only supports `tap` as an option, if specified, probing will be automated.
+`TEMPERATURE_PROBE_CALIBRATE [PROBE=<probe name>] [TARGET=<value>] [STEP=<value>] [MANUAL_METHOD=<method>]`: Initiates probe drift calibration for eddy current based probes. The `TARGET` is a target temperature for the last sample. When the temperature recorded during a sample exceeds the `TARGET` calibration will complete. The `STEP` parameter sets temperature delta (in C) between samples. After a sample has been taken, this delta is used to schedule a call to `TEMPERATURE_PROBE_NEXT`. The default `STEP` is 2. The `MANUAL_METHOD` only supports `tap` as an option, if specified, probing will be automated.
 
 #### வெப்பநிலை_பிரோப்_நெக்ச்ட்
 

@@ -142,6 +142,16 @@ In general, if a probe attempt halts before making contact with the bed, then th
 
 If the automated calibration tool failed during the initial "guess" stage, then one can use the tap_threshold value reported by the tool as a starting point for manual attempts. Once a successful probe attempt is completed then one can return to the main steps described above starting at the "refine" stage.
 
+### Using tap for Z height calibration
+
+Once "tap" probing has been calibrated, it is possible to perform [Z height calibration](#calibrating-z-heights) without using the "paper test" by running `PROBE_EDDY_CURRENT_CALIBRATE CHIP=my_eddy_probe MANUAL_METHOD=tap`. The tool will then use the nozzle contact point found by the "tap" as the Z=0 position.
+
+Note that one would typically run the "paper test" at room temperatures in hope that the [thermal expansion of the hotend](Bed_Level.md#the-paper-test) is similar to the thickness of the paper.
+
+In contrast, if one calibrates the Z heights using "tap" then one would typically run the calibration at (or near) printing temperatures so that measurements are taken after thermal expansion.
+
+In either case, it is recommended to arrange for similar printer temperatures between Z height calibration and subsequent default, "scan", and "rapid_scan" probe attempts.
+
 ### Performing initial calibration when homing with probe
 
 It is possible to use an eddy current probe to home a Z axis. To use this process, set the `[stepper_z]` config section `endstop_pin` to `probe:z_virtual_endstop`.
@@ -175,6 +185,8 @@ These steps are only needed to obtain an initial configuration. If one needs to 
 
 எடி ஆய்வு உற்பத்தியாளர்கள் ஒரு பங்கு சறுக்கல் அளவுத்திருத்தத்தை வழங்கலாம், இது `[probe_eddy_current]` பிரிவின் `சறுக்கல்_காலிபிரேசன்` விருப்பத்தில் கைமுறையாக சேர்க்கப்படலாம். அவை அவ்வாறு செய்யாவிட்டால், அல்லது பங்கு அளவுத்திருத்தம் உங்கள் கணினியில் சிறப்பாக செயல்படவில்லை என்றால், `வெப்பநிலை_பிரோப்` தொகுதி` வெப்பநிலை_பிரோப்_லிபிரேட்` சிகோட் கட்டளை வழியாக ஒரு கையேடு அளவுத்திருத்த நடைமுறையை வழங்குகிறது.
 
+### Thermal drift calibration procedure
+
 அளவுத்திருத்தத்தை செய்வதற்கு முன், பயனருக்கு அதிகபட்ச அடையக்கூடிய வெப்பநிலை ஆய்வு சுருள் வெப்பநிலை என்ன என்பதைப் பற்றிய ஒரு சிந்தனை இருக்க வேண்டும். இந்த வெப்பநிலை `வெப்பநிலை_பிரோப்_லிபிரேட்` கட்டளையின்` இலக்கு` அளவுருவை அமைக்க பயன்படுத்தப்பட வேண்டும். சாத்தியமான பரந்த வெப்பநிலை வரம்பில் அளவீடு செய்வதே குறிக்கோள், இதனால் அச்சுப்பொறி குளிர்ச்சியுடன் தொடங்கவும், அதை அடையக்கூடிய அதிகபட்ச வெப்பநிலையில் சுருளுடன் முடிக்கவும் விரும்பத்தக்கது.
 
 `[வெப்பநிலை_பிரோப்]` கட்டமைக்கப்பட்டவுடன், வெப்ப சறுக்கல் அளவுத்திருத்தத்தை செய்ய பின்வரும் படிகள் எடுக்கப்படலாம்:
@@ -198,9 +210,13 @@ These steps are only needed to obtain an initial configuration. If one needs to 
 
 ஒருவர் முடிவுக்கு வருவது போல், மேலே குறிப்பிட்டுள்ள அளவுத்திருத்த செயல்முறை மற்ற நடைமுறைகளை விட மிகவும் சவாலானது மற்றும் நேரத்தை எடுத்துக்கொள்வது. இதற்கு பயிற்சி மற்றும் உகந்த அளவுத்திருத்தத்தை அடைய பல முயற்சிகள் தேவைப்படலாம்.
 
+### Automating thermal drift calibration with tap
+
+If "tap" probing has been configured (see [tap calibration](#tap-calibration)), the manual probes may be automated by adding `MANUAL_METHOD=tap` to the `TEMPERATURE_PROBE_CALIBRATE` command (for example, `TEMPERATURE_PROBE_CALIBRATE PROBE=my_probe TARGET=80 MANUAL_METHOD=tap`). Each sample then starts with a "tap" probe at the calibration position instead of a "paper test", and subsequent samples are taken without user interaction as the coil temperature rises. The nozzle must be clean, and the probe coil must also be above the bed at the calibration position, as the "tap" is detected with the probe coil.
+
 ## Errors description
 
-### Possible homing errors and actionables:
+### Possible homing errors
 
 - Sensor error
    - Check logs for detailed error
@@ -210,7 +226,7 @@ These steps are only needed to obtain an initial configuration. If one needs to 
 - Invalid read data
    - Same as I2C
 
-Possible sensor errors and actionables:
+### Possible sensor errors
 
 - Frequency over valid hard range
    - Check frequency configuration
@@ -233,7 +249,7 @@ You can try to redo the `LDC_CALIBRATE_DRIVE_CURRENT` calibration at work temper
 
 Generally, it is like an engine check light. It may indicate an issue.
 
-### Possible TAP errors and actionables:
+### Possible tap errors
 
 - insufficient lift (A vs B) - too small Z window received by the code
    - LIFT_SPEED/printer.max_z_velocity too low - must be at least 2.5 Recommended >0.5 RPS. For motor cogging reasons.

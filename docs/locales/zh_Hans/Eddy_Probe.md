@@ -142,6 +142,16 @@ In general, if a probe attempt halts before making contact with the bed, then th
 
 If the automated calibration tool failed during the initial "guess" stage, then one can use the tap_threshold value reported by the tool as a starting point for manual attempts. Once a successful probe attempt is completed then one can return to the main steps described above starting at the "refine" stage.
 
+### Using tap for Z height calibration
+
+Once "tap" probing has been calibrated, it is possible to perform [Z height calibration](#calibrating-z-heights) without using the "paper test" by running `PROBE_EDDY_CURRENT_CALIBRATE CHIP=my_eddy_probe MANUAL_METHOD=tap`. The tool will then use the nozzle contact point found by the "tap" as the Z=0 position.
+
+Note that one would typically run the "paper test" at room temperatures in hope that the [thermal expansion of the hotend](Bed_Level.md#the-paper-test) is similar to the thickness of the paper.
+
+In contrast, if one calibrates the Z heights using "tap" then one would typically run the calibration at (or near) printing temperatures so that measurements are taken after thermal expansion.
+
+In either case, it is recommended to arrange for similar printer temperatures between Z height calibration and subsequent default, "scan", and "rapid_scan" probe attempts.
+
 ### Performing initial calibration when homing with probe
 
 It is possible to use an eddy current probe to home a Z axis. To use this process, set the `[stepper_z]` config section `endstop_pin` to `probe:z_virtual_endstop`.
@@ -175,6 +185,8 @@ These steps are only needed to obtain an initial configuration. If one needs to 
 
 Eddy probe的制造商提供了一些可以使用的校准预设可以手动添加到`[probe_eddy_current]`中到`drift_calibration`选项中。如果他们没提供预设的校准文件或者预设的校准文件不适用于你的系统，`temperature_probe`模块可以使用TEMPERATURE_PROBE_CALIBRATE`命令来进行手动校准。
 
+### Thermal drift calibration procedure
+
 在进行校准前，用户应该知道大概的探针线圈最大温度。这个温度应该被配置到`TEMPERATURE_PROBE_CALIBRATE`命令的`TARGET`选项中。校准的目的是尽量有一个最宽的温度范围，因此最好在打印机冷却后进行校准，并且在线圈到达最高温度的时候停止。
 
 当`[temperature_probe]` 被配置后，可以使用以下步骤进行热偏移校准：
@@ -198,9 +210,13 @@ Eddy probe的制造商提供了一些可以使用的校准预设可以手动添�
 
 综上所述，与大多数其他程序相比，上述校准过程更具挑战性，也更耗时。它可能需要练习和多次尝试才能达到最佳校准效果。
 
+### Automating thermal drift calibration with tap
+
+If "tap" probing has been configured (see [tap calibration](#tap-calibration)), the manual probes may be automated by adding `MANUAL_METHOD=tap` to the `TEMPERATURE_PROBE_CALIBRATE` command (for example, `TEMPERATURE_PROBE_CALIBRATE PROBE=my_probe TARGET=80 MANUAL_METHOD=tap`). Each sample then starts with a "tap" probe at the calibration position instead of a "paper test", and subsequent samples are taken without user interaction as the coil temperature rises. The nozzle must be clean, and the probe coil must also be above the bed at the calibration position, as the "tap" is detected with the probe coil.
+
 ## Errors description
 
-### Possible homing errors and actionables:
+### Possible homing errors
 
 - Sensor error
    - Check logs for detailed error
@@ -210,7 +226,7 @@ Eddy probe的制造商提供了一些可以使用的校准预设可以手动添�
 - Invalid read data
    - Same as I2C
 
-Possible sensor errors and actionables:
+### Possible sensor errors
 
 - Frequency over valid hard range
    - Check frequency configuration
@@ -233,7 +249,7 @@ You can try to redo the `LDC_CALIBRATE_DRIVE_CURRENT` calibration at work temper
 
 Generally, it is like an engine check light. It may indicate an issue.
 
-### Possible TAP errors and actionables:
+### Possible tap errors
 
 - insufficient lift (A vs B) - too small Z window received by the code
    - LIFT_SPEED/printer.max_z_velocity too low - must be at least 2.5 Recommended >0.5 RPS. For motor cogging reasons.

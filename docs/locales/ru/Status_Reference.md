@@ -296,6 +296,12 @@
 - `last_probe_position`: результаты последней команды `PROBE`. Это значение закодировано как [координата](#accessing-coordinates). Аппаратное обеспечение датчика оценивает, что если подать инструментальной головке команду на позицию XY `last_probe_position.x`, `last_probe_position.y` и опускать её, то наконечник инструментальной головки впервые коснётся стола на высоте Z `last_probe_position.z`. Эти координаты заданы относительно станины (то есть используют систему координат, указанную в файле конфигурации). Учтите: если это используется в макросе, то из-за порядка раскрытия шаблонов команда `PROBE` должна быть выполнена до макроса, содержащего эту ссылку.
 - `last_z_result`: это значение устарело; в ближайшем будущем оно будет удалено.
 
+## probe_accuracy
+
+The following information is available in the `probe_accuracy` object (this object is available if a probe is defined). It contains the results of the last successful `PROBE_ACCURACY` command. Note, if this is used in a macro, due to the order of template expansion, the `PROBE_ACCURACY` command must be run prior to the macro containing this reference.
+
+- `samples`: A list with the result of each probe sample (empty if the command has not been run). Each result is encoded as a [coordinate](#accessing-coordinates) using the same convention as `probe.last_probe_position`.
+
 ## pwm_cycle_time
 
 Следующая информация доступна в объектах [pwm_cycle_time some_name](Config_Reference.md#pwm_cycle_time):

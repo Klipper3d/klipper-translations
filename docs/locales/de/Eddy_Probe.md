@@ -142,6 +142,16 @@ Generell gilt: Stoppt ein Sondierungsversuch, bevor das Bett berührt wird, deut
 
 Ist das automatische Kalibrierungswerkzeug bereits in der anfänglichen "guess"-Phase fehlgeschlagen, kann der vom Werkzeug gemeldete tap_threshold-Wert als Ausgangspunkt für manuelle Versuche verwendet werden. Sobald ein erfolgreicher Sondierungsversuch abgeschlossen ist, kann man zu den oben beschriebenen Hauptschritten zurückkehren und bei der "refine"-Phase fortfahren.
 
+### Using tap for Z height calibration
+
+Once "tap" probing has been calibrated, it is possible to perform [Z height calibration](#calibrating-z-heights) without using the "paper test" by running `PROBE_EDDY_CURRENT_CALIBRATE CHIP=my_eddy_probe MANUAL_METHOD=tap`. The tool will then use the nozzle contact point found by the "tap" as the Z=0 position.
+
+Note that one would typically run the "paper test" at room temperatures in hope that the [thermal expansion of the hotend](Bed_Level.md#the-paper-test) is similar to the thickness of the paper.
+
+In contrast, if one calibrates the Z heights using "tap" then one would typically run the calibration at (or near) printing temperatures so that measurements are taken after thermal expansion.
+
+In either case, it is recommended to arrange for similar printer temperatures between Z height calibration and subsequent default, "scan", and "rapid_scan" probe attempts.
+
 ### Erste Kalibrierung beim Homing mit Sonde durchführen
 
 Es ist möglich, eine Wirbelstromsonde zum Homen einer Z-Achse zu verwenden. Setzen Sie dazu im Konfigurationsabschnitt `[stepper_z]` die Option `endstop_pin` auf `probe:z_virtual_endstop`.
@@ -175,6 +185,8 @@ Weitere Einzelheiten zur Konfiguration eines `temperature_probe` finden Sie in d
 
 Hersteller von Wirbelstromsonden bieten unter Umständen eine werkseitige Driftkalibrierung an, die manuell in die Option `drift_calibration` des Abschnitts `[probe_eddy_current]` eingetragen werden kann. Ist dies nicht der Fall oder liefert die werkseitige Kalibrierung auf Ihrem System keine guten Ergebnisse, bietet das Modul `temperature_probe` über den G-Code-Befehl `TEMPERATURE_PROBE_CALIBRATE` ein manuelles Kalibrierverfahren an.
 
+### Thermal drift calibration procedure
+
 Vor der Durchführung der Kalibrierung sollte der Benutzer eine Vorstellung davon haben, welche maximale Spulentemperatur die Temperatursonde erreichen kann. Diese Temperatur sollte für den Parameter `TARGET` des Befehls `TEMPERATURE_PROBE_CALIBRATE` verwendet werden. Ziel ist es, über den größtmöglichen Temperaturbereich zu kalibrieren; daher ist es wünschenswert, mit kaltem Drucker zu beginnen und mit der Spule bei ihrer maximal erreichbaren Temperatur abzuschließen.
 
 Sobald ein `[temperature_probe]` konfiguriert ist, können die folgenden Schritte zur Kalibrierung der thermischen Drift ausgeführt werden:
@@ -198,9 +210,13 @@ Sobald ein `[temperature_probe]` konfiguriert ist, können die folgenden Schritt
 
 Wie man erkennen kann, ist das oben beschriebene Kalibrierverfahren anspruchsvoller und zeitaufwendiger als die meisten anderen Verfahren. Es kann Übung und mehrere Anläufe erfordern, um eine optimale Kalibrierung zu erreichen.
 
+### Automating thermal drift calibration with tap
+
+If "tap" probing has been configured (see [tap calibration](#tap-calibration)), the manual probes may be automated by adding `MANUAL_METHOD=tap` to the `TEMPERATURE_PROBE_CALIBRATE` command (for example, `TEMPERATURE_PROBE_CALIBRATE PROBE=my_probe TARGET=80 MANUAL_METHOD=tap`). Each sample then starts with a "tap" probe at the calibration position instead of a "paper test", and subsequent samples are taken without user interaction as the coil temperature rises. The nozzle must be clean, and the probe coil must also be above the bed at the calibration position, as the "tap" is detected with the probe coil.
+
 ## Fehlerbeschreibung
 
-### Mögliche Homing-Fehler und Maßnahmen:
+### Possible homing errors
 
 - Sensorfehler
    - Für detaillierte Fehlerinformationen die Logs prüfen
@@ -210,7 +226,7 @@ Wie man erkennen kann, ist das oben beschriebene Kalibrierverfahren anspruchsvol
 - Ungültige gelesene Daten
    - Wie bei I2C
 
-Mögliche Sensorfehler und Maßnahmen:
+### Possible sensor errors
 
 - Frequenz außerhalb des gültigen Hard-Bereichs
    - Frequenzkonfiguration prüfen
@@ -233,7 +249,7 @@ Sie können versuchen, die `LDC_CALIBRATE_DRIVE_CURRENT`-Kalibrierung bei Betrie
 
 Im Allgemeinen ist dies vergleichbar mit einer Motorkontrollleuchte. Es kann auf ein Problem hindeuten.
 
-### Possible TAP errors and actionables:
+### Possible tap errors
 
 - insufficient lift (A vs B) - too small Z window received by the code
    - LIFT_SPEED/printer.max_z_velocity too low - must be at least 2.5 Recommended >0.5 RPS. For motor cogging reasons.

@@ -879,3 +879,116 @@ msgstr ""
 #: docs/Releases.md:block 8 (unordered list)
 msgid "New support for gcode arcs in XY, XZ, and YZ planes."
 msgstr ""
+
+#: docs/Releases.md:block 3 (header)
+msgid "Klipper 0.14.0"
+msgstr ""
+
+#: docs/Releases.md:block 4 (paragraph)
+msgid "Available on 20261120. Major changes in this release:"
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid ""
+"The internal kinematic processing and step generation code has been enhanced. "
+"This includes:"
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid ""
+"Improved responsiveness in the motion planner. It now tries to stay 1 second "
+"ahead of the printer hardware (reduced from 2 seconds previously)."
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid ""
+"It is now possible for standard `G1` commands to move more than 4 axes "
+"simultaneously. Extra axes may be defined at run-time by mapping "
+"manual_stepper objects to g-code ids."
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid ""
+"A new general_cartesian kinematics module supports a wide range of printer "
+"hardware via user provided motion formulas."
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid ""
+"The internal step generation code has been enhanced to better utilize multiple"
+" host CPU cores. This includes utilizing a thread per stepper motor, improved "
+"fine grain locking, exported OS visible thread names, and background threads "
+"for file reading."
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid ""
+"Improved responsiveness during manual_stepper homing operations (it no longer "
+"waits for the full movement time before processing future moves)."
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid ""
+"The internal bed probing code has been enhanced. Notable features include:"
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid ""
+"New support for nozzle/bed \"tap\" probing with both \"eddy current\" sensors "
+"and \"load cell\" sensors."
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid ""
+"Homing of a Z axis with a bed probe will now internally utilize the probing "
+"code (instead of the \"endstop\" code)."
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid ""
+"The stm32h7 chips have been optimized. The stm32h723 chip now runs at 520Mhz "
+"and the stm32h750 runs at 480Mhz. Their internal GPIO manipulation code has "
+"been optimized to obtain higher output rates. The stepper code has also been "
+"optimized to allow for \"step on both edges\" at higher speeds."
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid "The lpc176x micro-controllers now support CANbus."
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid ""
+"Micro-controllers with small flash sizes now support more code size options "
+"during \"make menuconfig\"."
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid "Improved hardware PWM accuracy on stm32 and rp2xxx micro-controllers."
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid ""
+"An i2c error detected by the micro-controller will no longer directly cause a "
+"\"shutdown\" event. These errors are now forwarded to the host code for "
+"improved error handling."
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid "New support for rp2350b and lgt8f328p micro-controllers."
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid "New modules:"
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid "New load cell ADC sensors: ads131m0x, cs1237"
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid "New accelerometers: bmi160"
+msgstr ""
+
+#: docs/Releases.md:block 5 (unordered list)
+msgid "Other modules: tmc5262, static_pwm_clock"
+msgstr ""

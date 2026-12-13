@@ -2776,6 +2776,16 @@ msgid ""
 "Both pins must be on the same MCU. DOUT is bidirectional during configuration."
 msgstr ""
 
+#: docs/Config_Reference.md:block 435 (header)
+msgid "hd44780_i2c display"
+msgstr ""
+
+#: docs/Config_Reference.md:block 436 (paragraph)
+msgid ""
+"Information on configuring an hd44780_i2c display - a 20x04 or 16x04 display "
+"controlled via a PCF8574 I2C backpack expander."
+msgstr ""
+
 #~ msgid ""
 #~ "See the [exclude objects guide](Exclude_Object.md) and [command "
 #~ "reference](G-Codes.md#excludeobject) for additional information. See the "

@@ -296,6 +296,12 @@ The following information is available in the [probe](Config_Reference.md#probe)
 - `last_probe_position`: The results of the last `PROBE` command. This value is encoded as a [coordinate](#accessing-coordinates). The probe hardware estimates that if one were to command the toolhead to XY position `last_probe_position.x`,`last_probe_position.y` and descend then the tip of the toolhead would first contact the bed at a Z height of `last_probe_position.z`. These coordinates are relative to the frame (that is, they use the coordinate system specified in the config file). Note, if this is used in a macro, due to the order of template expansion, the `PROBE` command must be run prior to the macro containing this reference.
 - `last_z_result`: This value is deprecated; it will be removed in the near future.
 
+## probe_accuracy
+
+The following information is available in the `probe_accuracy` object (this object is available if a probe is defined). It contains the results of the last successful `PROBE_ACCURACY` command. Note, if this is used in a macro, due to the order of template expansion, the `PROBE_ACCURACY` command must be run prior to the macro containing this reference.
+
+- `samples`: A list with the result of each probe sample (empty if the command has not been run). Each result is encoded as a [coordinate](#accessing-coordinates) using the same convention as `probe.last_probe_position`.
+
 ## pwm_cycle_time
 
 The following information is available in [pwm_cycle_time some_name](Config_Reference.md#pwm_cycle_time) objects:

@@ -22,8 +22,9 @@ Klipper підтримує багато стандартних 3d принтер
 * Кілька доступних веб-інтерфейсів. Працює з Майнінг, Флідд, OctoPrint та іншими. Це дозволяє принтеру керувати за допомогою звичайного веб-браузера. Цей самий Raspberry Pi, який працює Klipper, також може запустити веб-інтерфейс.
 * Стандартна підтримка G-Code. Підтримуються загальні команди g-коду, які виробляються типовими «скидками» (SuperSlicer, Cura, PrusaSlicer і т.д.).
 * Підтримка декількох екструдерів. Також підтримуються екструдери з загальними нагрівачами та екструдери на самостійних перевезеннях (IDEX).
-* Підтримка кошиків, delta, corexy, corexz, гібридно-corexz, deltesian, роторний delta, полярний, кабельний winch стиль принтери.
+* Support for cartesian, delta, corexy, corexz, hybrid-corexy, hybrid-corexz, deltesian, rotary delta, polar, and cable winch style printers. Custom kinematics may also be defined using the "generic cartesian" system.
 * Automatic bed leveling support. Klipper can be configured for basic bed tilt detection or full mesh bed leveling. The bed mesh can be customized to the print size (adaptive bed mesh). If the bed uses multiple Z steppers then Klipper can also level by independently manipulating the Z steppers. Most Z height probes are supported, including BL-Touch probes and servo activated probes. Probes may be calibrated for axis twist compensation. If using an "eddy current probe" then one can utilize fast bed mesh scanning,
+* Support for "tap" bed probing via eddy current sensors or load cell sensors. Supported load cell sensors include ads1220, ads131m0x, cs1237, and hx71x.
 * Автоматична підтримка калібрування дельти. Інструмент калібрування може виконувати базове калібрування висоти, а також розширене калібрування X та Y. калібрування може бути виконано з висотою Z або за допомогою ручного зондування.
 * Цілодобова підтримка об'єкта. При налаштуванні цей модуль може полегшити скасування одного об'єкта в багатоквартирному друку.
 * Support for common temperature sensors (eg, common thermistors, AD595, AD597, AD849x, PT100, PT1000, MAX6675, MAX31855, MAX31856, MAX31865, BME280, HTU21D, DS18B20, AHT1X, AHT2X, AHT3X, SHT3x, and LM75). Custom thermistors and custom analog temperature sensors can also be configured. One can monitor the internal micro-controller temperature sensor and the internal temperature sensor of a Raspberry Pi.
@@ -34,7 +35,7 @@ Klipper підтримує багато стандартних 3d принтер
 * Постійне прискорення і підтримка "look-ahead". Всі переїзди принтера поступово прискоряться від висадок до швидкості зрізу, а потім відкидають назад до вистилу. Проаналізовано вхідний потік команд руху G-Code - прискорення рухів в аналогічному напрямку буде оптимізовано для зменшення трафаретів і поліпшення загального часу друку.
 * Кліппер реалізує алгоритм «Степовий фазовий ендстоп», який може підвищити точність типових вимикачів. При правильній налаштовці він може поліпшити адгезію першого шару друку.
 * Підтримка датчиків присутності ниток, датчиків руху ниток і датчиків ширини ниток.
-* Support for measuring and recording acceleration using adxl345, mpu9250, mpu6050, lis2dw12, lis3dh, and icm20948 accelerometers.
+* Support for measuring and recording acceleration using adxl345, bmi160, icm20948, lis2dw12, lis3dh, mpu6050, and mpu9250 accelerometers.
 * Підтримка граничної швидкості коротких «зігзаг» переходить для зменшення вібрації принтера та шуму. Дивитися [kinematics](Kinematics.md) документ для отримання додаткової інформації.
 * Приклад конфігураційних файлів доступні для багатьох поширених принтерів. Перевірити каталог [config](./config/) для списку.
 

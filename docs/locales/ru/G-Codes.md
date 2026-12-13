@@ -673,7 +673,7 @@ section](Config_Reference.md#axis_twist_compensation) is enabled.
 
 #### Точность пробы
 
-`PROBE_ACCURACY [PROBE_SPEED=<мм/с>] [SAMPLES=<count>] [SAMPLE_RETRACT_DIST=<мм>]`: Вычисляет максимальное, минимальное, среднее, медиану и стандартное отклонение для нескольких образцов зонда. По умолчанию берется 10 проб. В противном случае необязательные параметры по умолчанию соответствуют их эквивалентным настройкам в разделе конфигурации зонда.
+`PROBE_ACCURACY [PROBE_SPEED=<mm/s>] [SAMPLES=<count>] [SAMPLE_RETRACT_DIST=<mm>]`: Calculate the maximum, minimum, average, median, and standard deviation of multiple probe samples. By default, 10 SAMPLES are taken. Otherwise the optional parameters default to their equivalent setting in the probe config section. The results are also available in the [probe_accuracy status](Status_Reference.md#probe_accuracy).
 
 #### Калибровка пробы
 
@@ -701,7 +701,7 @@ section](Config_Reference.md#axis_twist_compensation) is enabled.
 
 #### PROBE_EDDY_CURRENT_CALIBRATE
 
-`PROBE_EDDY_CURRENT_CALIBRATE CHIP=<config_name> [MANUAL_METHOD=manual]`: запускает инструмент, который калибрует резонансные частоты датчика по соответствующим высотам Z. Выполнение инструмента займёт пару минут. После завершения используйте команду SAVE_CONFIG, чтобы сохранить результаты в файл printer.cfg.
+`PROBE_EDDY_CURRENT_CALIBRATE CHIP=<config_name> [MANUAL_METHOD=manual]`: This starts a tool that calibrates the sensor resonance frequencies to corresponding Z heights. The tool will take a couple of minutes to complete. After completion, use the SAVE_CONFIG command to store the results in the printer.cfg file. If `MANUAL_METHOD=tap` is specified then a "tap" probe is used to determine the nozzle position instead of a manual "paper test".
 
 #### PROBE_EDDY_CURRENT_TAP_CALIBRATE
 
@@ -872,7 +872,7 @@ section](Config_Reference.md#axis_twist_compensation) is enabled.
 
 #### TEMPERATURE_PROBE_CALIBRATE
 
-`TEMPERATURE_PROBE_CALIBRATE [PROBE=<probe name>] [TARGET=<value>] [STEP=<value>] [MANUAL_METHOD=<method>]`: запускает калибровку дрейфа датчика для датчиков на основе вихревых токов. `TARGET` — целевая температура для последнего образца. Когда температура, зафиксированная во время образца, превысит `TARGET`, калибровка завершится. Параметр `STEP` задаёт разницу температур (в °C) между образцами. После снятия образца эта разница используется для планирования вызова `TEMPERATURE_PROBE_NEXT`. Значение `STEP` по умолчанию — 2. `METHOD` поддерживает только вариант `tap`; если он указан, измерение будет автоматическим.
+`TEMPERATURE_PROBE_CALIBRATE [PROBE=<probe name>] [TARGET=<value>] [STEP=<value>] [MANUAL_METHOD=<method>]`: Initiates probe drift calibration for eddy current based probes. The `TARGET` is a target temperature for the last sample. When the temperature recorded during a sample exceeds the `TARGET` calibration will complete. The `STEP` parameter sets temperature delta (in C) between samples. After a sample has been taken, this delta is used to schedule a call to `TEMPERATURE_PROBE_NEXT`. The default `STEP` is 2. The `MANUAL_METHOD` only supports `tap` as an option, if specified, probing will be automated.
 
 #### TEMPERATURE_PROBE_NEXT
 

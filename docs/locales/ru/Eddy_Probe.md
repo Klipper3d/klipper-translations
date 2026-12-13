@@ -142,6 +142,16 @@ z: 3.010 # noise 0.000700mm, MAD_Hz=9.000
 
 Если автоматизированный инструмент калибровки не сработал на начальном этапе «guess», можно использовать значение tap_threshold, сообщённое инструментом, в качестве отправной точки для ручных попыток. Как только успешная попытка измерения завершена, можно вернуться к основным шагам, описанным выше, начиная с этапа «refine».
 
+### Using tap for Z height calibration
+
+Once "tap" probing has been calibrated, it is possible to perform [Z height calibration](#calibrating-z-heights) without using the "paper test" by running `PROBE_EDDY_CURRENT_CALIBRATE CHIP=my_eddy_probe MANUAL_METHOD=tap`. The tool will then use the nozzle contact point found by the "tap" as the Z=0 position.
+
+Note that one would typically run the "paper test" at room temperatures in hope that the [thermal expansion of the hotend](Bed_Level.md#the-paper-test) is similar to the thickness of the paper.
+
+In contrast, if one calibrates the Z heights using "tap" then one would typically run the calibration at (or near) printing temperatures so that measurements are taken after thermal expansion.
+
+In either case, it is recommended to arrange for similar printer temperatures between Z height calibration and subsequent default, "scan", and "rapid_scan" probe attempts.
+
 ### Выполнение начальной калибровки при парковке с помощью датчика
 
 Можно использовать датчик вихревых токов для парковки оси Z. Чтобы использовать этот процесс, установите `endstop_pin` в разделе конфигурации `[stepper_z]` в значение `probe:z_virtual_endstop`.
@@ -177,6 +187,8 @@ z: 3.010 # noise 0.000700mm, MAD_Hz=9.000
 
 Производители вихревых датчиков могут предлагать стандартную калибровку дрейфа, которую можно вручную добавить в опцию `drift_calibration` секции `[probe_eddy_current]`. Если они этого не делают, или если стандартная калибровка не дает хороших результатов в вашей системе, модуль `temperature_probe` предлагает процедуру ручной калибровки с помощью gcode-команды `TEMPERATURE_PROBE_CALIBRATE`.
 
+### Thermal drift calibration procedure
+
 Перед выполнением калибровки пользователь должен иметь представление о максимально достижимой температуре катушки температурного зонда. Эта температура должна использоваться для установки параметра `TARGET` команды `TEMPERATURE_PROBE_CALIBRATE`. Целью является калибровка в максимально широком диапазоне температур, поэтому желательно начинать калибровку с холодного принтера и заканчивать с катушкой при максимальной температуре, которую она может достичь.
 
 После настройки `[temperature_probe]` можно выполнить следующие шаги для калибровки теплового дрейфа:
@@ -200,9 +212,13 @@ z: 3.010 # noise 0.000700mm, MAD_Hz=9.000
 
 Как можно заключить, описанный выше процесс калибровки является более сложным и трудоемким, чем большинство других процедур. Для достижения оптимальной калибровки может потребоваться практика и несколько попыток.
 
+### Automating thermal drift calibration with tap
+
+If "tap" probing has been configured (see [tap calibration](#tap-calibration)), the manual probes may be automated by adding `MANUAL_METHOD=tap` to the `TEMPERATURE_PROBE_CALIBRATE` command (for example, `TEMPERATURE_PROBE_CALIBRATE PROBE=my_probe TARGET=80 MANUAL_METHOD=tap`). Each sample then starts with a "tap" probe at the calibration position instead of a "paper test", and subsequent samples are taken without user interaction as the coil temperature rises. The nozzle must be clean, and the probe coil must also be above the bed at the calibration position, as the "tap" is detected with the probe coil.
+
 ## Описание ошибок
 
-### Возможные ошибки парковки и действия:
+### Possible homing errors
 
 - Ошибка датчика
    - Проверьте журналы для подробной информации об ошибке
@@ -212,7 +228,7 @@ z: 3.010 # noise 0.000700mm, MAD_Hz=9.000
 - Недопустимые считанные данные
    - То же, что и для I2C
 
-Возможные ошибки датчика и действия:
+### Possible sensor errors
 
 - Частота превышает допустимый жёсткий диапазон
    - Проверьте конфигурацию частоты
@@ -235,7 +251,7 @@ z: 3.010 # noise 0.000700mm, MAD_Hz=9.000
 
 В целом это похоже на индикатор проверки двигателя. Он может указывать на проблему.
 
-### Возможные ошибки «tap» и действия:
+### Possible tap errors
 
 - недостаточный подъём (A против B) — слишком маленькое окно Z получено кодом
    - LIFT_SPEED/printer.max_z_velocity слишком низкие — должно быть не менее 2,5. Рекомендуется >0,5 об/с. Из-за залипания двигателя.

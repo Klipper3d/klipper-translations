@@ -296,6 +296,12 @@ Följande information finns tillgänglig i objektet [probe](Config_Reference.md#
 - `last_probe_position`: Resultatet från det senaste kommandot `PROBE`. Värdet är kodat som en [koordinat](#accessing-coordinates). Sondmaskinvaran uppskattar att om verktygshuvudet kommenderas till XY-positionen `last_probe_position.x`,`last_probe_position.y` och sänks, skulle verktygshuvudets spets först komma i kontakt med bädden vid Z-höjden `last_probe_position.z`. Koordinaterna är relativa till ramen, det vill säga de använder koordinatsystemet som anges i konfigurationsfilen. Om detta används i ett makro måste kommandot `PROBE`, på grund av ordningen för mallexpansion, köras före makrot som innehåller denna referens.
 - `last_z_result`: Det här värdet är föråldrat; det kommer att tas bort inom kort.
 
+## probe_accuracy
+
+The following information is available in the `probe_accuracy` object (this object is available if a probe is defined). It contains the results of the last successful `PROBE_ACCURACY` command. Note, if this is used in a macro, due to the order of template expansion, the `PROBE_ACCURACY` command must be run prior to the macro containing this reference.
+
+- `samples`: A list with the result of each probe sample (empty if the command has not been run). Each result is encoded as a [coordinate](#accessing-coordinates) using the same convention as `probe.last_probe_position`.
+
 ## pwm_cycle_time
 
 Följande information finns tillgänglig i objekten [pwm_cycle_time some_name](Config_Reference.md#pwm_cycle_time):

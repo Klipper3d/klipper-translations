@@ -6,7 +6,7 @@
 
 ## Изменение
 
-20261018: исправлена ошибка в расчётах `PID_CALIBRATE`. Раньше код рекомендовал значения PID, вдвое превышающие желаемые (относительно стандартного «метода Астрёма-Хагглунда»). Новый код `PID_CALIBRATE` исправляет эту ошибку и может выдавать значения PID, приводящие к меньшему количеству колебаний нагрева. Если вас устраивает текущая работа нагревателя, никаких изменений не требуется. Если вы наблюдаете постоянные колебания нагрева, возможно, стоит повторно выполнить `PID_CALIBRATE` и применить обновлённые рекомендации PID.
+20261018: An error in the `PID_CALIBRATE` calculations has been corrected. Previously, the code would recommend PID values that were twice their desired values (relative to the standard "Astrom-Hagglund method"). The new `PID_CALIBRATE` code corrects this error and it may produce PID values that result in fewer heating oscillations. If the current heater control is stable then no changes are necessary. If the printer is experiencing persistent heating oscillations then consider running `PID_CALIBRATE` and apply the updated PID recommendations.
 
 20260915: удалена поддержка параметра `METHOD=tap` команды `TEMPERATURE_PROBE_CALIBRATE`. Используйте вместо него `TEMPERATURE_PROBE_CALIBRATE MANUAL_METHOD=tap`.
 
