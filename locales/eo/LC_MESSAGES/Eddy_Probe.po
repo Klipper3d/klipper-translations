@@ -737,10 +737,6 @@ msgstr ""
 msgid "Errors description"
 msgstr ""
 
-#: docs/Eddy_Probe.md:block 78 (paragraph)
-msgid "Possible homing errors and actionables:"
-msgstr ""
-
 #: docs/Eddy_Probe.md:block 79 (unordered list)
 msgid "Sensor error"
 msgstr ""
@@ -767,10 +763,6 @@ msgstr ""
 
 #: docs/Eddy_Probe.md:block 79 (unordered list)
 msgid "Same as I2C"
-msgstr ""
-
-#: docs/Eddy_Probe.md:block 80 (paragraph)
-msgid "Possible sensor errors and actionables:"
 msgstr ""
 
 #: docs/Eddy_Probe.md:block 81 (unordered list)
@@ -827,10 +819,6 @@ msgstr ""
 
 #: docs/Eddy_Probe.md:block 86 (paragraph)
 msgid "Generally, it is like an engine check light. It may indicate an issue."
-msgstr ""
-
-#: docs/Eddy_Probe.md:block 87 (header)
-msgid "Possible TAP errors and actionables:"
 msgstr ""
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
@@ -911,6 +899,82 @@ msgstr ""
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid "tap_threshold too high"
 msgstr ""
+
+#: docs/Eddy_Probe.md:block 62 (header)
+msgid "Using tap for Z height calibration"
+msgstr ""
+
+#: docs/Eddy_Probe.md:block 63 (paragraph)
+msgid ""
+"Once \"tap\" probing has been calibrated, it is possible to perform [Z height "
+"calibration](#calibrating-z-heights) without using the \"paper test\" by "
+"running `PROBE_EDDY_CURRENT_CALIBRATE CHIP=my_eddy_probe MANUAL_METHOD=tap`. "
+"The tool will then use the nozzle contact point found by the \"tap\" as the "
+"Z=0 position."
+msgstr ""
+
+#: docs/Eddy_Probe.md:block 64 (paragraph)
+msgid ""
+"Note that one would typically run the \"paper test\" at room temperatures in "
+"hope that the [thermal expansion of the hotend](Bed_Level.md#the-paper-test) "
+"is similar to the thickness of the paper."
+msgstr ""
+
+#: docs/Eddy_Probe.md:block 65 (paragraph)
+msgid ""
+"In contrast, if one calibrates the Z heights using \"tap\" then one would "
+"typically run the calibration at (or near) printing temperatures so that "
+"measurements are taken after thermal expansion."
+msgstr ""
+
+#: docs/Eddy_Probe.md:block 66 (paragraph)
+msgid ""
+"In either case, it is recommended to arrange for similar printer temperatures "
+"between Z height calibration and subsequent default, \"scan\", and "
+"\"rapid_scan\" probe attempts."
+msgstr ""
+
+#: docs/Eddy_Probe.md:block 78 (header)
+msgid "Thermal drift calibration procedure"
+msgstr ""
+
+#: docs/Eddy_Probe.md:block 83 (header)
+msgid "Automating thermal drift calibration with tap"
+msgstr ""
+
+#: docs/Eddy_Probe.md:block 84 (paragraph)
+msgid ""
+"If \"tap\" probing has been configured (see [tap calibration](#tap-"
+"calibration)), the manual probes may be automated by adding "
+"`MANUAL_METHOD=tap` to the `TEMPERATURE_PROBE_CALIBRATE` command (for example,"
+" `TEMPERATURE_PROBE_CALIBRATE PROBE=my_probe TARGET=80 MANUAL_METHOD=tap`). "
+"Each sample then starts with a \"tap\" probe at the calibration position "
+"instead of a \"paper test\", and subsequent samples are taken without user "
+"interaction as the coil temperature rises. The nozzle must be clean, and the "
+"probe coil must also be above the bed at the calibration position, as the "
+"\"tap\" is detected with the probe coil."
+msgstr ""
+
+#: docs/Eddy_Probe.md:block 86 (header)
+msgid "Possible homing errors"
+msgstr ""
+
+#: docs/Eddy_Probe.md:block 88 (header)
+msgid "Possible sensor errors"
+msgstr ""
+
+#: docs/Eddy_Probe.md:block 95 (header)
+msgid "Possible tap errors"
+msgstr ""
+
+#~ msgid "Possible homing errors and actionables:"
+#~ msgstr ""
+
+#~ msgid "Possible sensor errors and actionables:"
+#~ msgstr ""
+
+#~ msgid "Possible TAP errors and actionables:"
+#~ msgstr ""
 
 #~ msgid ""
 #~ "This document describes how to use an [eddy "

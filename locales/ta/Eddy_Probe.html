@@ -1418,6 +1418,13 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#using-tap-for-z-height-calibration" class="md-nav__link">
+    Using tap for Z height calibration
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#performing-initial-calibration-when-homing-with-probe" class="md-nav__link">
     Performing initial calibration when homing with probe
   </a>
@@ -1434,6 +1441,26 @@
     வெப்ப சறுக்கல் அளவுத்திருத்தம்
   </a>
   
+    <nav class="md-nav" aria-label="வெப்ப சறுக்கல் அளவுத்திருத்தம்">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#thermal-drift-calibration-procedure" class="md-nav__link">
+    Thermal drift calibration procedure
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#automating-thermal-drift-calibration-with-tap" class="md-nav__link">
+    Automating thermal drift calibration with tap
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1445,15 +1472,22 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#possible-homing-errors-and-actionables" class="md-nav__link">
-    Possible homing errors and actionables:
+  <a href="#possible-homing-errors" class="md-nav__link">
+    Possible homing errors
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#possible-tap-errors-and-actionables" class="md-nav__link">
-    Possible TAP errors and actionables:
+  <a href="#possible-sensor-errors" class="md-nav__link">
+    Possible sensor errors
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#possible-tap-errors" class="md-nav__link">
+    Possible tap errors
   </a>
   
 </li>
@@ -1581,6 +1615,11 @@ z: 3.010 # noise 0.000700mm, MAD_Hz=9.000
 <p>If any of the steps above did not succeed then it may be necessary to troubleshoot and manually determine an appropriate <code>tap_threshold</code>. This is done by running commands of the form: <code>PROBE METHOD=tap TAP_THRESHOLD=&lt;value&gt;</code> Where <code>&lt;value&gt;</code> is a threshold to test.</p>
 <p>In general, if a probe attempt halts before making contact with the bed, then this indicates that the provided <code>TAP_THRESHOLD</code> parameter is too low. Try increasing it by about 10% and retry. Similarly, if a probe attempt does not halt after making contact with the bed then it indicates that <code>TAP_THRESHOLD</code> is too high. Consider decreasing the attempted value in half.</p>
 <p>If the automated calibration tool failed during the initial "guess" stage, then one can use the tap_threshold value reported by the tool as a starting point for manual attempts. Once a successful probe attempt is completed then one can return to the main steps described above starting at the "refine" stage.</p>
+<h3 id="using-tap-for-z-height-calibration">Using tap for Z height calibration<a class="headerlink" href="#using-tap-for-z-height-calibration" title="Permanent link">&para;</a></h3>
+<p>Once "tap" probing has been calibrated, it is possible to perform <a href="#calibrating-z-heights">Z height calibration</a> without using the "paper test" by running <code>PROBE_EDDY_CURRENT_CALIBRATE CHIP=my_eddy_probe MANUAL_METHOD=tap</code>. The tool will then use the nozzle contact point found by the "tap" as the Z=0 position.</p>
+<p>Note that one would typically run the "paper test" at room temperatures in hope that the <a href="Bed_Level.html#the-paper-test">thermal expansion of the hotend</a> is similar to the thickness of the paper.</p>
+<p>In contrast, if one calibrates the Z heights using "tap" then one would typically run the calibration at (or near) printing temperatures so that measurements are taken after thermal expansion.</p>
+<p>In either case, it is recommended to arrange for similar printer temperatures between Z height calibration and subsequent default, "scan", and "rapid_scan" probe attempts.</p>
 <h3 id="performing-initial-calibration-when-homing-with-probe">Performing initial calibration when homing with probe<a class="headerlink" href="#performing-initial-calibration-when-homing-with-probe" title="Permanent link">&para;</a></h3>
 <p>It is possible to use an eddy current probe to home a Z axis. To use this process, set the <code>[stepper_z]</code> config section <code>endstop_pin</code> to <code>probe:z_virtual_endstop</code>.</p>
 <p>In order to home with an eddy probe it is necessary to first calibrate the probe via the <code>PROBE_EDDY_CURRENT_CALIBRATE</code> command. However, that command requires that the printer be homed first.</p>
@@ -1605,6 +1644,7 @@ z: 3.010 # noise 0.000700mm, MAD_Hz=9.000
 
 <p><code>temperature_probe</code> ஐ எவ்வாறு கட்டமைப்பது என்பது பற்றிய கூடுதல் விவரங்களுக்கு <a href="Config_Reference.html#temperature_probe">configuration reference</a> ஐப் பார்க்கவும். <code>calibration_position</code>, <code>calibration_extruder_temp</code>, <code>calibration_heating_z</code> மற்றும் <code>calibration_bed_temp</code> விருப்பங்களை உள்ளமைக்க அறிவுறுத்தப்படுகிறது, ஏனெனில் அவ்வாறு செய்வது கீழே கோடிட்டுக் காட்டப்பட்டுள்ள சில படிகளை தானியக்கமாக்கும். அளவீடு செய்யப்பட வேண்டிய அச்சுப்பொறி இணைக்கப்பட்டிருந்தால், <code>max_validation_temp</code> விருப்பத்தை 100 மற்றும் 120 க்கு இடையில் ஒரு மதிப்புக்கு அமைக்க கடுமையாக பரிந்துரைக்கப்படுகிறது.</p>
 <p>எடி ஆய்வு உற்பத்தியாளர்கள் ஒரு பங்கு சறுக்கல் அளவுத்திருத்தத்தை வழங்கலாம், இது <code>[probe_eddy_current]</code> பிரிவின் <code>சறுக்கல்_காலிபிரேசன்</code> விருப்பத்தில் கைமுறையாக சேர்க்கப்படலாம். அவை அவ்வாறு செய்யாவிட்டால், அல்லது பங்கு அளவுத்திருத்தம் உங்கள் கணினியில் சிறப்பாக செயல்படவில்லை என்றால், <code>வெப்பநிலை_பிரோப்</code> தொகுதி<code>வெப்பநிலை_பிரோப்_லிபிரேட்</code> சிகோட் கட்டளை வழியாக ஒரு கையேடு அளவுத்திருத்த நடைமுறையை வழங்குகிறது.</p>
+<h3 id="thermal-drift-calibration-procedure">Thermal drift calibration procedure<a class="headerlink" href="#thermal-drift-calibration-procedure" title="Permanent link">&para;</a></h3>
 <p>அளவுத்திருத்தத்தை செய்வதற்கு முன், பயனருக்கு அதிகபட்ச அடையக்கூடிய வெப்பநிலை ஆய்வு சுருள் வெப்பநிலை என்ன என்பதைப் பற்றிய ஒரு சிந்தனை இருக்க வேண்டும். இந்த வெப்பநிலை <code>வெப்பநிலை_பிரோப்_லிபிரேட்</code> கட்டளையின்<code>இலக்கு</code> அளவுருவை அமைக்க பயன்படுத்தப்பட வேண்டும். சாத்தியமான பரந்த வெப்பநிலை வரம்பில் அளவீடு செய்வதே குறிக்கோள், இதனால் அச்சுப்பொறி குளிர்ச்சியுடன் தொடங்கவும், அதை அடையக்கூடிய அதிகபட்ச வெப்பநிலையில் சுருளுடன் முடிக்கவும் விரும்பத்தக்கது.</p>
 <p><code>[வெப்பநிலை_பிரோப்]</code> கட்டமைக்கப்பட்டவுடன், வெப்ப சறுக்கல் அளவுத்திருத்தத்தை செய்ய பின்வரும் படிகள் எடுக்கப்படலாம்:</p>
 <ul>
@@ -1630,8 +1670,10 @@ z: 3.010 # noise 0.000700mm, MAD_Hz=9.000
 <li>அளவுத்திருத்தம் முடிந்ததும் சறுக்கல் அளவுத்திருத்தத்தை சேமிக்க <code>save_config</code> ஐப் பயன்படுத்தவும்.</li>
 </ul>
 <p>ஒருவர் முடிவுக்கு வருவது போல், மேலே குறிப்பிட்டுள்ள அளவுத்திருத்த செயல்முறை மற்ற நடைமுறைகளை விட மிகவும் சவாலானது மற்றும் நேரத்தை எடுத்துக்கொள்வது. இதற்கு பயிற்சி மற்றும் உகந்த அளவுத்திருத்தத்தை அடைய பல முயற்சிகள் தேவைப்படலாம்.</p>
+<h3 id="automating-thermal-drift-calibration-with-tap">Automating thermal drift calibration with tap<a class="headerlink" href="#automating-thermal-drift-calibration-with-tap" title="Permanent link">&para;</a></h3>
+<p>If "tap" probing has been configured (see <a href="#tap-calibration">tap calibration</a>), the manual probes may be automated by adding <code>MANUAL_METHOD=tap</code> to the <code>TEMPERATURE_PROBE_CALIBRATE</code> command (for example, <code>TEMPERATURE_PROBE_CALIBRATE PROBE=my_probe TARGET=80 MANUAL_METHOD=tap</code>). Each sample then starts with a "tap" probe at the calibration position instead of a "paper test", and subsequent samples are taken without user interaction as the coil temperature rises. The nozzle must be clean, and the probe coil must also be above the bed at the calibration position, as the "tap" is detected with the probe coil.</p>
 <h2 id="errors-description">Errors description<a class="headerlink" href="#errors-description" title="Permanent link">&para;</a></h2>
-<h3 id="possible-homing-errors-and-actionables">Possible homing errors and actionables:<a class="headerlink" href="#possible-homing-errors-and-actionables" title="Permanent link">&para;</a></h3>
+<h3 id="possible-homing-errors">Possible homing errors<a class="headerlink" href="#possible-homing-errors" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Sensor error<ul>
 <li>Check logs for detailed error</li>
@@ -1647,7 +1689,7 @@ z: 3.010 # noise 0.000700mm, MAD_Hz=9.000
 </ul>
 </li>
 </ul>
-<p>Possible sensor errors and actionables:</p>
+<h3 id="possible-sensor-errors">Possible sensor errors<a class="headerlink" href="#possible-sensor-errors" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Frequency over valid hard range<ul>
 <li>Check frequency configuration</li>
@@ -1673,7 +1715,7 @@ z: 3.010 # noise 0.000700mm, MAD_Hz=9.000
 <p>On some sensors, it is not possible to completely avoid amplitude warning indicator.</p>
 <p>You can try to redo the <code>LDC_CALIBRATE_DRIVE_CURRENT</code> calibration at work temperature or increase <code>reg_drive_current</code> by 1-2 from the calibrated value.</p>
 <p>Generally, it is like an engine check light. It may indicate an issue.</p>
-<h3 id="possible-tap-errors-and-actionables">Possible TAP errors and actionables:<a class="headerlink" href="#possible-tap-errors-and-actionables" title="Permanent link">&para;</a></h3>
+<h3 id="possible-tap-errors">Possible tap errors<a class="headerlink" href="#possible-tap-errors" title="Permanent link">&para;</a></h3>
 <ul>
 <li>insufficient lift (A vs B) - too small Z window received by the code<ul>
 <li>LIFT_SPEED/printer.max_z_velocity too low - must be at least 2.5 Recommended &gt;0.5 RPS. For motor cogging reasons.</li>

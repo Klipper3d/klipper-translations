@@ -1418,6 +1418,13 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#using-tap-for-z-height-calibration" class="md-nav__link">
+    Using tap for Z height calibration
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#utfora-forsta-kalibrering-vid-hemstallning-med-prob" class="md-nav__link">
     Utföra första kalibrering vid hemställning med prob
   </a>
@@ -1434,6 +1441,26 @@
     Kalibrering av termisk drift
   </a>
   
+    <nav class="md-nav" aria-label="Kalibrering av termisk drift">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#thermal-drift-calibration-procedure" class="md-nav__link">
+    Thermal drift calibration procedure
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#automating-thermal-drift-calibration-with-tap" class="md-nav__link">
+    Automating thermal drift calibration with tap
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1445,15 +1472,22 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#mojliga-hemstallningsfel-och-atgarder" class="md-nav__link">
-    Möjliga hemställningsfel och åtgärder:
+  <a href="#possible-homing-errors" class="md-nav__link">
+    Possible homing errors
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#possible-tap-errors-and-actionables" class="md-nav__link">
-    Possible TAP errors and actionables:
+  <a href="#possible-sensor-errors" class="md-nav__link">
+    Possible sensor errors
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#possible-tap-errors" class="md-nav__link">
+    Possible tap errors
   </a>
   
 </li>
@@ -1581,6 +1615,11 @@ z: 3.010 # noise 0.000700mm, MAD_Hz=9.000
 <p>Om något av stegen ovan inte lyckades kan det vara nödvändigt att felsöka och fastställa ett lämpligt <code>tap_threshold</code> manuellt. Det görs genom att köra kommandon av formen <code>PROBE METHOD=tap TAP_THRESHOLD=&lt;value&gt;</code>, där <code>&lt;value&gt;</code> är ett tröskelvärde som ska testas.</p>
 <p>Om ett sonderingsförsök i allmänhet stannar innan kontakt med bädden betyder det att angivna <code>TAP_THRESHOLD</code> är för låg. Öka den med ungefär 10 % och försök igen. Om försöket däremot inte stannar efter kontakt med bädden är <code>TAP_THRESHOLD</code> för hög. Överväg att halvera värdet.</p>
 <p>Om det automatiska kalibreringsverktyget misslyckades i det första steget "guess" kan det <code>tap_threshold</code>-värde som verktyget rapporterar användas som startpunkt för manuella försök. När ett sonderingsförsök har lyckats kan huvudstegen ovan återupptas vid steget "refine".</p>
+<h3 id="using-tap-for-z-height-calibration">Using tap for Z height calibration<a class="headerlink" href="#using-tap-for-z-height-calibration" title="Permanent link">&para;</a></h3>
+<p>Once "tap" probing has been calibrated, it is possible to perform <a href="#calibrating-z-heights">Z height calibration</a> without using the "paper test" by running <code>PROBE_EDDY_CURRENT_CALIBRATE CHIP=my_eddy_probe MANUAL_METHOD=tap</code>. The tool will then use the nozzle contact point found by the "tap" as the Z=0 position.</p>
+<p>Note that one would typically run the "paper test" at room temperatures in hope that the <a href="Bed_Level.html#the-paper-test">thermal expansion of the hotend</a> is similar to the thickness of the paper.</p>
+<p>In contrast, if one calibrates the Z heights using "tap" then one would typically run the calibration at (or near) printing temperatures so that measurements are taken after thermal expansion.</p>
+<p>In either case, it is recommended to arrange for similar printer temperatures between Z height calibration and subsequent default, "scan", and "rapid_scan" probe attempts.</p>
 <h3 id="utfora-forsta-kalibrering-vid-hemstallning-med-prob">Utföra första kalibrering vid hemställning med prob<a class="headerlink" href="#utfora-forsta-kalibrering-vid-hemstallning-med-prob" title="Permanent link">&para;</a></h3>
 <p>Det går att använda en Eddy-strömsprob för att hemställa en Z-axel. För att använda detta anger du <code>endstop_pin</code> i konfigurationsavsnittet <code>[stepper_z]</code> som <code>probe:z_virtual_endstop</code>.</p>
 <p>För att hemställa med en Eddy-prob måste proben först kalibreras med kommandot <code>PROBE_EDDY_CURRENT_CALIBRATE</code>. Det kommandot kräver dock att skrivaren först har hemställts.</p>
@@ -1605,6 +1644,7 @@ z: 3.010 # noise 0.000700mm, MAD_Hz=9.000
 
 <p>Mer information om hur <code>temperature_probe</code> konfigureras finns i <a href="Config_Reference.html#temperature_probe">konfigurationsreferensen</a>. Det rekommenderas att konfigurera alternativen <code>calibration_position</code>, <code>calibration_extruder_temp</code>, <code>extruder_heating_z</code> och <code>calibration_bed_temp</code>, eftersom detta automatiserar några av stegen nedan. Om skrivaren som ska kalibreras är inbyggd rekommenderas starkt att ange <code>max_validation_temp</code> till ett värde mellan 100 och 120.</p>
 <p>Tillverkare av Eddy-prober kan erbjuda en standardkalibrering för drift som kan läggas till manuellt i alternativet <code>drift_calibration</code> i avsnittet <code>[probe_eddy_current]</code>. Om de inte gör det, eller om standardkalibreringen inte fungerar bra i systemet, erbjuder modulen <code>temperature_probe</code> en manuell kalibreringsprocedur via G-code-kommandot <code>TEMPERATURE_PROBE_CALIBRATE</code>.</p>
+<h3 id="thermal-drift-calibration-procedure">Thermal drift calibration procedure<a class="headerlink" href="#thermal-drift-calibration-procedure" title="Permanent link">&para;</a></h3>
 <p>Innan kalibreringen görs bör användaren känna till den högsta temperatur som temperaturprobens spole kan uppnå. Denna temperatur ska användas för att ange parametern <code>TARGET</code> i kommandot <code>TEMPERATURE_PROBE_CALIBRATE</code>. Målet är att kalibrera över ett så brett temperaturintervall som möjligt; börja därför med kall skrivare och avsluta med spolen vid högsta möjliga temperatur.</p>
 <p>När en <code>[temperature_probe]</code> har konfigurerats kan följande steg användas för att kalibrera termisk drift:</p>
 <ul>
@@ -1630,8 +1670,10 @@ z: 3.010 # noise 0.000700mm, MAD_Hz=9.000
 <li>När kalibreringen är klar använder du <code>SAVE_CONFIG</code> för att spara driftkalibreringen.</li>
 </ul>
 <p>Som framgår är kalibreringsprocessen ovan svårare och mer tidskrävande än de flesta andra procedurer. Den kan kräva övning och flera försök för att uppnå optimal kalibrering.</p>
+<h3 id="automating-thermal-drift-calibration-with-tap">Automating thermal drift calibration with tap<a class="headerlink" href="#automating-thermal-drift-calibration-with-tap" title="Permanent link">&para;</a></h3>
+<p>If "tap" probing has been configured (see <a href="#tap-calibration">tap calibration</a>), the manual probes may be automated by adding <code>MANUAL_METHOD=tap</code> to the <code>TEMPERATURE_PROBE_CALIBRATE</code> command (for example, <code>TEMPERATURE_PROBE_CALIBRATE PROBE=my_probe TARGET=80 MANUAL_METHOD=tap</code>). Each sample then starts with a "tap" probe at the calibration position instead of a "paper test", and subsequent samples are taken without user interaction as the coil temperature rises. The nozzle must be clean, and the probe coil must also be above the bed at the calibration position, as the "tap" is detected with the probe coil.</p>
 <h2 id="felbeskrivning">Felbeskrivning<a class="headerlink" href="#felbeskrivning" title="Permanent link">&para;</a></h2>
-<h3 id="mojliga-hemstallningsfel-och-atgarder">Möjliga hemställningsfel och åtgärder:<a class="headerlink" href="#mojliga-hemstallningsfel-och-atgarder" title="Permanent link">&para;</a></h3>
+<h3 id="possible-homing-errors">Possible homing errors<a class="headerlink" href="#possible-homing-errors" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Sensorfel<ul>
 <li>Kontrollera loggarna för detaljerat fel</li>
@@ -1647,7 +1689,7 @@ z: 3.010 # noise 0.000700mm, MAD_Hz=9.000
 </ul>
 </li>
 </ul>
-<p>Möjliga sensorfel och åtgärder:</p>
+<h3 id="possible-sensor-errors">Possible sensor errors<a class="headerlink" href="#possible-sensor-errors" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Frekvens utanför giltigt hårt intervall<ul>
 <li>Kontrollera frekvenskonfigurationen</li>
@@ -1673,7 +1715,7 @@ z: 3.010 # noise 0.000700mm, MAD_Hz=9.000
 <p>På vissa sensorer går det inte att helt undvika amplitudvarningsindikatorn.</p>
 <p>Du kan försöka göra om kalibreringen <code>LDC_CALIBRATE_DRIVE_CURRENT</code> vid drifttemperatur eller öka <code>reg_drive_current</code> med 1–2 från det kalibrerade värdet.</p>
 <p>I allmänhet fungerar den som en motorvarningslampa. Den kan indikera ett problem.</p>
-<h3 id="possible-tap-errors-and-actionables">Possible TAP errors and actionables:<a class="headerlink" href="#possible-tap-errors-and-actionables" title="Permanent link">&para;</a></h3>
+<h3 id="possible-tap-errors">Possible tap errors<a class="headerlink" href="#possible-tap-errors" title="Permanent link">&para;</a></h3>
 <ul>
 <li>insufficient lift (A vs B) - too small Z window received by the code<ul>
 <li>LIFT_SPEED/printer.max_z_velocity too low - must be at least 2.5 Recommended &gt;0.5 RPS. For motor cogging reasons.</li>

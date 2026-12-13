@@ -1400,8 +1400,9 @@
 <li>பல வலை இடைமுகங்கள் கிடைக்கின்றன. மெயின்செயில், ஃப்ளூயிட், ஆக்டோபிரிண்ட் மற்றும் பிறருடன் வேலை செய்கிறது. இது வழக்கமான வலை உலாவியைப் பயன்படுத்தி அச்சுப்பொறியைக் கட்டுப்படுத்த அனுமதிக்கிறது. கிளிப்பரை இயக்கும் அதே ராச்பெர்ரி பை வலை இடைமுகத்தையும் இயக்க முடியும்.</li>
 <li>நிலையான சி-குறியீடு உதவி. வழக்கமான "ச்லைசர்கள்" (சூப்பர்ச்லிசர், கியூரா, ப்ரூசாச்லிசர் போன்றவை) தயாரிக்கும் பொதுவான சி-குறியீட்டு கட்டளைகள் ஆதரிக்கப்படுகின்றன.</li>
 <li>பல எக்ச்ட்ரூடர்களுக்கு உதவி. சுயாதீன வண்டிகளில் (ஐ.டி.இ.எக்ச்) பகிரப்பட்ட ஈட்டர்கள் மற்றும் எக்ச்ட்ரூடர்களைக் கொண்ட எக்ச்ட்ரூடர்களும் ஆதரிக்கப்படுகிறார்கள்.</li>
-<li>கார்ட்டீசியன், டெல்டா, கோர்எக்சி, கோர்க்ச், ஐப்ரிட்-கோரெக்சி, ஐப்ரிட்-கோரெக்ச், டெல்டீசியன், ரோட்டரி டெல்டா, போலார் மற்றும் கேபிள் வின்ச் பாணி அச்சுப்பொறிகளுக்கான உதவி.</li>
+<li>Support for cartesian, delta, corexy, corexz, hybrid-corexy, hybrid-corexz, deltesian, rotary delta, polar, and cable winch style printers. Custom kinematics may also be defined using the "generic cartesian" system.</li>
 <li>Automatic bed leveling support. Klipper can be configured for basic bed tilt detection or full mesh bed leveling. The bed mesh can be customized to the print size (adaptive bed mesh). If the bed uses multiple Z steppers then Klipper can also level by independently manipulating the Z steppers. Most Z height probes are supported, including BL-Touch probes and servo activated probes. Probes may be calibrated for axis twist compensation. If using an "eddy current probe" then one can utilize fast bed mesh scanning,</li>
+<li>Support for "tap" bed probing via eddy current sensors or load cell sensors. Supported load cell sensors include ads1220, ads131m0x, cs1237, and hx71x.</li>
 <li>தானியங்கி டெல்டா அளவுத்திருத்த உதவி. அளவுத்திருத்த கருவி அடிப்படை உயர அளவுத்திருத்தத்தையும் மேம்படுத்தப்பட்ட ஃச் மற்றும் ஒய் பரிமாண அளவுத்திருத்தத்தையும் செய்ய முடியும். அளவுத்திருத்தத்தை ஒரு சட் உயர ஆய்வு அல்லது கையேடு ஆய்வு மூலம் செய்ய முடியும்.</li>
 <li>ரன்-டைம் "பொருள் விலக்கு" ஆதரவை. கட்டமைக்கப்படும்போது, இந்த தொகுதி பல பகுதி அச்சில் ஒரு பொருளை ரத்து செய்ய உதவும்.</li>
 <li>Support for common temperature sensors (eg, common thermistors, AD595, AD597, AD849x, PT100, PT1000, MAX6675, MAX31855, MAX31856, MAX31865, BME280, HTU21D, DS18B20, AHT1X, AHT2X, AHT3X, SHT3x, and LM75). Custom thermistors and custom analog temperature sensors can also be configured. One can monitor the internal micro-controller temperature sensor and the internal temperature sensor of a Raspberry Pi.</li>
@@ -1412,7 +1413,7 @@
 <li>நிலையான முடுக்கம் மற்றும் "தோற்றமளிக்கும்" உதவி. அனைத்து அச்சுப்பொறி நகர்வுகளும் படிப்படியாக நிறுத்தப்பட்ட வேகத்திற்கு வேகத்தை முடிக்கும், பின்னர் மீண்டும் நிலைத்திருக்கும். ஐயா -கோட் இயக்க கட்டளைகளின் உள்வரும் ச்ட்ரீம் வரிசையில் வரிசைப்படுத்தப்பட்டு பகுப்பாய்வு செய்யப்படுகிறது - இதேபோன்ற திசையில் இயக்கங்களுக்கு இடையிலான முடுக்கம் அச்சு ச்டால்களைக் குறைப்பதற்கும் ஒட்டுமொத்த அச்சு நேரத்தை மேம்படுத்துவதற்கும் உகந்ததாக இருக்கும்.</li>
 <li>வழக்கமான எண்ட்ச்டாப் சுவிட்சுகளின் துல்லியத்தை மேம்படுத்தக்கூடிய "ச்டெப்பர் கட்ட எண்ட்ச்டாப்" வழிமுறையை கிளிப்பர் செயல்படுத்துகிறது. ஒழுங்காக டியூன் செய்யும்போது அது ஒரு அச்சின் முதல் அடுக்கு படுக்கை ஒட்டுதலை மேம்படுத்தலாம்.</li>
 <li>இழை இருப்பு சென்சார்கள், இழை இயக்க சென்சார்கள் மற்றும் இழை அகல சென்சார்களுக்கான உதவி.</li>
-<li>Support for measuring and recording acceleration using adxl345, mpu9250, mpu6050, lis2dw12, lis3dh, and icm20948 accelerometers.</li>
+<li>Support for measuring and recording acceleration using adxl345, bmi160, icm20948, lis2dw12, lis3dh, mpu6050, and mpu9250 accelerometers.</li>
 <li>அச்சுப்பொறி அதிர்வு மற்றும் சத்தத்தைக் குறைக்க குறுகிய "சிக்சாக்" நகர்வுகளின் வேகத்தைக் கட்டுப்படுத்துவதற்கான உதவி. மேலும் தகவலுக்கு <a href="Kinematics.html">இயக்கவியல்</a> ஆவணத்தைப் பார்க்கவும்.</li>
 <li>பல பொதுவான அச்சுப்பொறிகளுக்கு மாதிரி உள்ளமைவு கோப்புகள் கிடைக்கின்றன. ஒரு பட்டியலுக்கு [கட்டமைப்பு அடைவு] (../ config/) ஐ சரிபார்க்கவும்.</li>
 </ul>

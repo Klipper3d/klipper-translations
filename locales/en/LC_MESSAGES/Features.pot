@@ -379,12 +379,6 @@ msgstr ""
 
 #: docs/Features.md:block 6 (unordered list)
 msgid ""
-"Support for cartesian, delta, corexy, corexz, hybrid-corexy, hybrid-corexz, "
-"deltesian, rotary delta, polar, and cable winch style printers."
-msgstr ""
-
-#: docs/Features.md:block 6 (unordered list)
-msgid ""
 "Run-time \"exclude object\" support. When configured, this module may "
 "facilitate canceling of just one object in a multi-part print."
 msgstr ""
@@ -454,12 +448,6 @@ msgid ""
 "for automatic fan speed updating."
 msgstr ""
 
-#: docs/Features.md:block 6 (unordered list)
-msgid ""
-"Support for measuring and recording acceleration using adxl345, mpu9250, "
-"mpu6050, lis2dw12, lis3dh, and icm20948 accelerometers."
-msgstr ""
-
 #: docs/Features.md:block 10 (table)
 msgid "4000K"
 msgstr ""
@@ -517,6 +505,35 @@ msgid ""
 "support for current control of traditional stepper drivers via AD5206, "
 "DAC084S085, MCP4451, MCP4728, MCP4018, and PWM pins."
 msgstr ""
+
+#: docs/Features.md:block 6 (unordered list)
+msgid ""
+"Support for cartesian, delta, corexy, corexz, hybrid-corexy, hybrid-corexz, "
+"deltesian, rotary delta, polar, and cable winch style printers. Custom "
+"kinematics may also be defined using the \"generic cartesian\" system."
+msgstr ""
+
+#: docs/Features.md:block 6 (unordered list)
+msgid ""
+"Support for \"tap\" bed probing via eddy current sensors or load cell sensors."
+" Supported load cell sensors include ads1220, ads131m0x, cs1237, and hx71x."
+msgstr ""
+
+#: docs/Features.md:block 6 (unordered list)
+msgid ""
+"Support for measuring and recording acceleration using adxl345, bmi160, "
+"icm20948, lis2dw12, lis3dh, mpu6050, and mpu9250 accelerometers."
+msgstr ""
+
+#~ msgid ""
+#~ "Support for cartesian, delta, corexy, corexz, hybrid-corexy, hybrid-corexz, "
+#~ "deltesian, rotary delta, polar, and cable winch style printers."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Support for measuring and recording acceleration using adxl345, mpu9250, "
+#~ "mpu6050, lis2dw12, lis3dh, and icm20948 accelerometers."
+#~ msgstr ""
 
 #~ msgid ""
 #~ "Support for run-time configuration of TMC2130, TMC2208/TMC2224, TMC2209, "

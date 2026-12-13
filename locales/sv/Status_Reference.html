@@ -1572,6 +1572,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#probe_accuracy" class="md-nav__link">
+    probe_accuracy
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pwm_cycle_time" class="md-nav__link">
     pwm_cycle_time
   </a>
@@ -1983,6 +1990,11 @@
 <li><code>last_query</code>: Returnerar True om sonden rapporterades som ”triggered” under det senaste QUERY_PROBE-kommandot. Om detta används i ett makro måste QUERY_PROBE, på grund av ordningen för mallexpansion, köras före makrot som innehåller denna referens.</li>
 <li><code>last_probe_position</code>: Resultatet från det senaste kommandot <code>PROBE</code>. Värdet är kodat som en <a href="#accessing-coordinates">koordinat</a>. Sondmaskinvaran uppskattar att om verktygshuvudet kommenderas till XY-positionen <code>last_probe_position.x</code>,<code>last_probe_position.y</code> och sänks, skulle verktygshuvudets spets först komma i kontakt med bädden vid Z-höjden <code>last_probe_position.z</code>. Koordinaterna är relativa till ramen, det vill säga de använder koordinatsystemet som anges i konfigurationsfilen. Om detta används i ett makro måste kommandot <code>PROBE</code>, på grund av ordningen för mallexpansion, köras före makrot som innehåller denna referens.</li>
 <li><code>last_z_result</code>: Det här värdet är föråldrat; det kommer att tas bort inom kort.</li>
+</ul>
+<h2 id="probe_accuracy">probe_accuracy<a class="headerlink" href="#probe_accuracy" title="Permanent link">&para;</a></h2>
+<p>The following information is available in the <code>probe_accuracy</code> object (this object is available if a probe is defined). It contains the results of the last successful <code>PROBE_ACCURACY</code> command. Note, if this is used in a macro, due to the order of template expansion, the <code>PROBE_ACCURACY</code> command must be run prior to the macro containing this reference.</p>
+<ul>
+<li><code>samples</code>: A list with the result of each probe sample (empty if the command has not been run). Each result is encoded as a <a href="#accessing-coordinates">coordinate</a> using the same convention as <code>probe.last_probe_position</code>.</li>
 </ul>
 <h2 id="pwm_cycle_time">pwm_cycle_time<a class="headerlink" href="#pwm_cycle_time" title="Permanent link">&para;</a></h2>
 <p>Följande information finns tillgänglig i objekten <a href="Config_Reference.html#pwm_cycle_time">pwm_cycle_time some_name</a>:</p>
