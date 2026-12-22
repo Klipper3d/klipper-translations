@@ -4,28 +4,28 @@ Historik över Klipper-utgåvor. Information om hur du installerar Klipper finns
 
 ## Klipper 0.14.0
 
-Available on 20261120. Major changes in this release:
+Tillgänglig 20261120. Viktiga ändringar i den här utgåvan
 
-* The internal kinematic processing and step generation code has been enhanced. This includes:
-   * Improved responsiveness in the motion planner. It now tries to stay 1 second ahead of the printer hardware (reduced from 2 seconds previously).
-   * It is now possible for standard `G1` commands to move more than 4 axes simultaneously. Extra axes may be defined at run-time by mapping manual_stepper objects to g-code ids.
-   * A new general_cartesian kinematics module supports a wide range of printer hardware via user provided motion formulas.
-   * The internal step generation code has been enhanced to better utilize multiple host CPU cores. This includes utilizing a thread per stepper motor, improved fine grain locking, exported OS visible thread names, and background threads for file reading.
-   * Improved responsiveness during manual_stepper homing operations (it no longer waits for the full movement time before processing future moves).
-* The internal bed probing code has been enhanced. Notable features include:
-   * New support for nozzle/bed "tap" probing with both "eddy current" sensors and "load cell" sensors.
-   * Homing of a Z axis with a bed probe will now internally utilize the probing code (instead of the "endstop" code).
+* Den interna koden för kinematik och steggenerering har förbättrats. Det omfattar följande
+   * Förbättrad respons i rörelseplaneraren. Den försöker nu ligga 1 sekund före skrivarens maskinvara (tidigare 2 sekunder).
+   * Vanliga `G1`-kommandon kan nu flytta fler än 4 axlar samtidigt. Extra axlar kan definieras under körning genom att koppla manual_stepper-objekt till G-kods-id:n.
+   * En ny kinematikmodul, general_cartesian, stöder många olika skrivarkonstruktioner via rörelseformler som användaren anger.
+   * Den interna steggenereringen har förbättrats för att utnyttja flera processorkärnor på värddatorn bättre. Det omfattar en tråd per stegmotor, förbättrad finkornig låsning, trådnamn som visas i operativsystemet och bakgrundstrådar för filläsning.
+   * Bättre respons vid homning med manual_stepper (den väntar inte längre på hela rörelsens varaktighet innan kommande rörelser bearbetas).
+* Den interna koden för bäddavkänning har förbättrats. Bland nyheterna finns
+   * Nytt stöd för ”tap”-avkänning av munstycke och bädd med både virvelströmssensorer och lastcellssensorer.
+   * Homning av Z-axeln med en bäddsensor använder nu internt avkänningskoden (i stället för ”endstop”-koden).
 * Flera förbättringar av mikrokontroller:
-   * The stm32h7 chips have been optimized. The stm32h723 chip now runs at 520Mhz and the stm32h750 runs at 480Mhz. Their internal GPIO manipulation code has been optimized to obtain higher output rates. The stepper code has also been optimized to allow for "step on both edges" at higher speeds.
-   * The lpc176x micro-controllers now support CANbus.
-   * Micro-controllers with small flash sizes now support more code size options during "make menuconfig".
-   * Improved hardware PWM accuracy on stm32 and rp2xxx micro-controllers.
-   * An i2c error detected by the micro-controller will no longer directly cause a "shutdown" event. These errors are now forwarded to the host code for improved error handling.
-   * New support for rp2350b and lgt8f328p micro-controllers.
-* New modules:
-   * New load cell ADC sensors: ads131m0x, cs1237
-   * New accelerometers: bmi160
-   * Other modules: tmc5262, static_pwm_clock
+   * STM32H7-kretsarna har optimerats. STM32H723 körs nu vid 520 MHz och STM32H750 vid 480 MHz. Den interna GPIO-hanteringen har optimerats för högre utmatningshastighet. Stegkoden har också optimerats för ”steg på båda flankerna” vid högre hastigheter.
+   * Mikrostyrenheterna LPC176x stöder nu CAN-buss.
+   * Mikrostyrenheter med små flashminnen stöder nu fler alternativ för kodstorlek i ”make menuconfig”.
+   * Förbättrad precision för maskinvaru-PWM på mikrostyrenheterna STM32 och RP2xxx.
+   * Ett I2C-fel som upptäcks av mikrostyrenheten orsakar inte längre direkt en ”shutdown”-händelse. Felen skickas nu vidare till värdkoden för bättre felhantering.
+   * Nytt stöd för mikrostyrenheterna RP2350B och LGT8F328P.
+* Nya moduler
+   * Nya ADC-sensorer för lastceller: ads131m0x, cs1237
+   * Nya accelerometrar: bmi160
+   * Övriga moduler: tmc5262, static_pwm_clock
 * Flera felrättningar och kodstädningar.
 
 ## Klipper 0.13.0

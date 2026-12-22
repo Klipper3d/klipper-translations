@@ -6,7 +6,7 @@ Alla datum i det här dokumentet är ungefärliga.
 
 ## Ändringar
 
-20261018: An error in the `PID_CALIBRATE` calculations has been corrected. Previously, the code would recommend PID values that were twice their desired values (relative to the standard "Astrom-Hagglund method"). The new `PID_CALIBRATE` code corrects this error and it may produce PID values that result in fewer heating oscillations. If the current heater control is stable then no changes are necessary. If the printer is experiencing persistent heating oscillations then consider running `PID_CALIBRATE` and apply the updated PID recommendations.
+20261018: Ett fel i beräkningarna för `PID_CALIBRATE` har rättats. Tidigare rekommenderade koden PID-värden som var dubbelt så höga som de önskade värdena (jämfört med standardmetoden ”Astrom-Hagglund”). Den nya koden för `PID_CALIBRATE` rättar felet och kan ge PID-värden som minskar svängningarna i uppvärmningen. Om den nuvarande värmeregleringen är stabil behövs inga ändringar. Om skrivaren har ihållande temperatursvängningar kan du överväga att köra `PID_CALIBRATE` och använda de uppdaterade PID-rekommendationerna.
 
 20260915: Stöd för parametern `METHOD=tap` i `TEMPERATURE_PROBE_CALIBRATE` har tagits bort. Använd `TEMPERATURE_PROBE_CALIBRATE MANUAL_METHOD=tap` istället.
 

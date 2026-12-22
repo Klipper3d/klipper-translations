@@ -4,7 +4,7 @@ Este documento es una referencia para las opciones disponibles en el archivo de 
 
 Las descripciones de este documento están formateadas de manera que sea posible copiarlas y pegarlas en un archivo de configuración de la impresora. Consulte el [documento de instalación](Installation.md) para obtener información sobre cómo configurar Klipper y elegir un archivo de configuración inicial.
 
-## Micro-controller configuration
+## Configuración del microcontrolador
 
 ### Formato de los nombres de los pines del microcontrolador
 

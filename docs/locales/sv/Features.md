@@ -22,9 +22,9 @@ Klipper stöder många vanliga funktioner för 3D-skrivare:
 * Flera webbgränssnitt finns tillgängliga. Fungerar med Mainsail, Fluidd, OctoPrint och andra. Detta gör att skrivaren kan styras med en vanlig webbläsare. Samma Raspberry Pi som kör Klipper kan också köra webbgränssnittet.
 * Standardstöd för G-kod. Vanliga G-kodkommandon som skapas av typiska "skivningsprogram" (SuperSlicer, Cura, PrusaSlicer osv.) stöds.
 * Stöd för flera extrudrar. Extrudrar med delade värmare och extrudrar på oberoende vagnar (IDEX) stöds också.
-* Support for cartesian, delta, corexy, corexz, hybrid-corexy, hybrid-corexz, deltesian, rotary delta, polar, and cable winch style printers. Custom kinematics may also be defined using the "generic cartesian" system.
+* Stöd för kartesiska skrivare, delta-, corexy-, corexz-, hybrid-corexy-, hybrid-corexz-, deltesiska, roterande delta-, polära och kabelvinschbaserade skrivare. Egen kinematik kan också definieras med systemet ”generic cartesian”.
 * Stöd för automatisk bäddnivellering. Klipper kan konfigureras för enkel avkänning av bäddlutning eller fullständig nätbaserad bäddnivellering. Bäddnätet kan anpassas till utskriftsstorleken (adaptivt bäddnät). Om bädden använder flera Z-stegmotorer kan Klipper också nivellera den genom att styra Z-stegmotorerna oberoende av varandra. De flesta Z-höjdsonder stöds, inklusive BLTouch-sonder och servoaktiverade sonder. Sonder kan kalibreras för kompensation av axelvridning. Med en "virvelströmssond" kan man använda snabb avsökning av bäddnätet.
-* Support for "tap" bed probing via eddy current sensors or load cell sensors. Supported load cell sensors include ads1220, ads131m0x, cs1237, and hx71x.
+* Stöd för ”tap”-bäddavkänning med virvelströmssensorer eller lastcellssensorer. Lastcellssensorer som stöds är bland annat ads1220, ads131m0x, cs1237 och hx71x.
 * Stöd för automatisk delta-kalibrering. Kalibreringsverktyget kan utföra enkel höjdkalibrering samt förbättrad kalibrering av X- och Y-dimensioner. Kalibreringen kan göras med en Z-höjdsond eller manuellt.
 * Stöd för att "utesluta objekt" under körning. När modulen är konfigurerad kan den underlätta att avbryta endast ett objekt i en utskrift med flera delar.
 * Stöd för vanliga temperatursensorer (till exempel vanliga termistorer, AD595, AD597, AD849x, PT100, PT1000, MAX6675, MAX31855, MAX31856, MAX31865, BME280, HTU21D, DS18B20, AHT1X, AHT2X, AHT3X, SHT3x och LM75). Anpassade termistorer och analoga temperatursensorer kan också konfigureras. Man kan övervaka den interna temperatursensorn i mikrokontrollern och den interna temperatursensorn i en Raspberry Pi.
@@ -35,7 +35,7 @@ Klipper stöder många vanliga funktioner för 3D-skrivare:
 * Stöd för konstant acceleration och "framåtblick". Alla skrivarrörelser accelererar gradvis från stillastående till normal hastighet och bromsar sedan gradvis in igen. Den inkommande strömmen av G-kodkommandon för rörelse köas och analyseras; accelerationen mellan rörelser i liknande riktning optimeras för att minska utskriftsstopp och förbättra den totala utskriftstiden.
 * Klipper implementerar en algoritm för "stegmotorfas-ändstopp" som kan förbättra noggrannheten hos vanliga ändstoppsbrytare. När den är rätt inställd kan den förbättra första lagrets vidhäftning mot byggplattan.
 * Stöd för sensorer för filamentnärvaro, filamentrörelse och filamentbredd.
-* Support for measuring and recording acceleration using adxl345, bmi160, icm20948, lis2dw12, lis3dh, mpu6050, and mpu9250 accelerometers.
+* Stöd för att mäta och registrera acceleration med accelerometrarna adxl345, bmi160, icm20948, lis2dw12, lis3dh, mpu6050 och mpu9250.
 * Stöd för att begränsa topphastigheten för korta "sicksackrörelser" och minska skrivarens vibrationer och ljud. Se dokumentet [kinematik](Kinematics.md) för mer information.
 * Exempelkonfigurationsfiler finns för många vanliga skrivare. Se [konfigurationskatalogen](../config/) för en lista.
 
