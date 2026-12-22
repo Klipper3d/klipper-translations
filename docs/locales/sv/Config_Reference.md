@@ -794,7 +794,7 @@ carriages: carriage_y1
 
 Observera att `[extra_carriage]` inte definierar parametrar som `position_min`, `position_max` och `position_endstop`, utan ärver dem från angiven `primary_carriage` och delar därmed samma rörelseområde som den primära vagnen.
 
-For the references on how to configure IDEX setups, see the [dual carriage](#dual_carriage) section.
+Se avsnittet [dubbla vagnar](#dual_carriage) för information om hur du konfigurerar IDEX.
 
 ### Ingen kinematik
 
@@ -1593,7 +1593,7 @@ Aktiverar de utökade [kommandona](G-Codes.md#respond) ”M118” och ”RESPOND
 
 Aktiverar stöd för att utesluta eller avbryta enskilda objekt under utskriftsprocessen.
 
-See the [exclude objects guide](Exclude_Object.md) and [command reference](G-Codes.md#exclude_object) for additional information. See the [sample-macros.cfg](../config/sample-macros.cfg) file for a Marlin/RepRapFirmware compatible M486 G-Code macro.
+Se [guiden för att utesluta objekt](Exclude_Object.md) och [kommandoreferensen](G-Codes.md#exclude_object) för mer information. Se filen [sample-macros.cfg](../config/sample-macros.cfg) för ett M486 G-kodsmakro som är kompatibelt med Marlin/RepRapFirmware.
 
 ```
 [exclude_object]
@@ -2318,7 +2318,7 @@ position_max:
 ...
 ```
 
-Refer to [generic cartesian](#generic-cartesian-kinematics) section for more information on the regular `carriage` parameters.
+Se avsnittet [generic cartesian](#generic-cartesian-kinematics) för mer information om de vanliga `carriage`-parametrarna.
 
 Därefter måste användaren definiera en eller flera stegmotorer som flyttar den dubbla vagnen (och andra vagnar vid behov), till exempel
 
@@ -4003,9 +4003,9 @@ run_current:
 
 ### [tmc5262]
 
-Configure a TMC5262 stepper motor driver via SPI. Define a section with a "tmc5262" prefix followed by the name of the corresponding stepper (for example, "[tmc5262 stepper_x]").
+Konfigurera en TMC5262-stegmotordrivare via SPI. Definiera ett avsnitt med prefixet "tmc5262" följt av namnet på motsvarande stegmotor (till exempel "[tmc5262 stepper_x]").
 
-This implementation supports SpreadCycle with a physical endstop.
+Den här implementationen stöder SpreadCycle med ett fysiskt ändlägesstopp.
 
 ```
 [tmc5262 stepper_x]
@@ -4376,9 +4376,9 @@ spi_software_miso_pin:
 ...
 ```
 
-#### hd44780_i2c display
+#### hd44780_i2c-skärm
 
-Information on configuring an hd44780_i2c display - a 20x04 or 16x04 display controlled via a PCF8574 I2C backpack expander.
+Information om hur du konfigurerar en hd44780_i2c-skärm, en 20x04- eller 16x04-skärm som styrs via en PCF8574 I2C-expander.
 
 ```
 [display]
@@ -4858,7 +4858,7 @@ sensor_type:
 
 #### CS1237
 
-The CS1237 sensor backend supports both `[load_cell]` and `[load_cell_probe]`.
+Sensorbakänden för CS1237 stöder både `[load_cell]` och `[load_cell_probe]`.
 
 ```
 [load_cell my_cs1237]
@@ -4877,7 +4877,7 @@ dout_pin:
 #   Enable the CS1237 REFO reference output. The default is True.
 ```
 
-Both pins must be on the same MCU. DOUT is bidirectional during configuration.
+Båda stiften måste finnas på samma MCU. DOUT är dubbelriktad vid konfiguration.
 
 #### HX711
 

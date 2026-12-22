@@ -142,15 +142,15 @@ Om ett sonderingsförsök i allmänhet stannar innan kontakt med bädden betyder
 
 Om det automatiska kalibreringsverktyget misslyckades i det första steget "guess" kan det `tap_threshold`-värde som verktyget rapporterar användas som startpunkt för manuella försök. När ett sonderingsförsök har lyckats kan huvudstegen ovan återupptas vid steget "refine".
 
-### Using tap for Z height calibration
+### Använd tap för kalibrering av Z-höjd
 
-Once "tap" probing has been calibrated, it is possible to perform [Z height calibration](#calibrating-z-heights) without using the "paper test" by running `PROBE_EDDY_CURRENT_CALIBRATE CHIP=my_eddy_probe MANUAL_METHOD=tap`. The tool will then use the nozzle contact point found by the "tap" as the Z=0 position.
+När ”tap”-avkänningen har kalibrerats går det att utföra [kalibrering av Z-höjd](#calibrating-z-heights) utan ”papperstestet” genom att köra `PROBE_EDDY_CURRENT_CALIBRATE CHIP=my_eddy_probe MANUAL_METHOD=tap`. Verktyget använder då kontaktpunkten för munstycket som hittades med ”tap” som positionen Z=0.
 
-Note that one would typically run the "paper test" at room temperatures in hope that the [thermal expansion of the hotend](Bed_Level.md#the-paper-test) is similar to the thickness of the paper.
+Observera att man normalt utför ”papperstestet” vid rumstemperatur i förhoppningen att [varmändens värmeutvidgning](Bed_Level.md#the-paper-test) är ungefär lika stor som papperets tjocklek.
 
-In contrast, if one calibrates the Z heights using "tap" then one would typically run the calibration at (or near) printing temperatures so that measurements are taken after thermal expansion.
+Om du i stället kalibrerar Z-höjderna med ”tap” utförs kalibreringen normalt vid eller nära utskriftstemperaturerna, så att mätningarna görs efter värmeutvidgningen.
 
-In either case, it is recommended to arrange for similar printer temperatures between Z height calibration and subsequent default, "scan", and "rapid_scan" probe attempts.
+I båda fallen rekommenderas liknande skrivartemperaturer vid kalibrering av Z-höjd och vid efterföljande avkänning i standardläge, ”scan” och ”rapid_scan”.
 
 ### Utföra första kalibrering vid hemställning med prob
 
@@ -185,7 +185,7 @@ Mer information om hur `temperature_probe` konfigureras finns i [konfigurationsr
 
 Tillverkare av Eddy-prober kan erbjuda en standardkalibrering för drift som kan läggas till manuellt i alternativet `drift_calibration` i avsnittet `[probe_eddy_current]`. Om de inte gör det, eller om standardkalibreringen inte fungerar bra i systemet, erbjuder modulen `temperature_probe` en manuell kalibreringsprocedur via G-code-kommandot `TEMPERATURE_PROBE_CALIBRATE`.
 
-### Thermal drift calibration procedure
+### Kalibrering av temperaturdrift
 
 Innan kalibreringen görs bör användaren känna till den högsta temperatur som temperaturprobens spole kan uppnå. Denna temperatur ska användas för att ange parametern `TARGET` i kommandot `TEMPERATURE_PROBE_CALIBRATE`. Målet är att kalibrera över ett så brett temperaturintervall som möjligt; börja därför med kall skrivare och avsluta med spolen vid högsta möjliga temperatur.
 
@@ -210,13 +210,13 @@ När en `[temperature_probe]` har konfigurerats kan följande steg användas fö
 
 Som framgår är kalibreringsprocessen ovan svårare och mer tidskrävande än de flesta andra procedurer. Den kan kräva övning och flera försök för att uppnå optimal kalibrering.
 
-### Automating thermal drift calibration with tap
+### Automatisera kalibrering av temperaturdrift med tap
 
-If "tap" probing has been configured (see [tap calibration](#tap-calibration)), the manual probes may be automated by adding `MANUAL_METHOD=tap` to the `TEMPERATURE_PROBE_CALIBRATE` command (for example, `TEMPERATURE_PROBE_CALIBRATE PROBE=my_probe TARGET=80 MANUAL_METHOD=tap`). Each sample then starts with a "tap" probe at the calibration position instead of a "paper test", and subsequent samples are taken without user interaction as the coil temperature rises. The nozzle must be clean, and the probe coil must also be above the bed at the calibration position, as the "tap" is detected with the probe coil.
+Om ”tap”-avkänning har konfigurerats (se [tap-kalibrering](#tap-calibration)) kan de manuella mätningarna automatiseras genom att lägga till `MANUAL_METHOD=tap` till kommandot `TEMPERATURE_PROBE_CALIBRATE` (till exempel `TEMPERATURE_PROBE_CALIBRATE PROBE=my_probe TARGET=80 MANUAL_METHOD=tap`). Varje prov börjar då med en ”tap”-avkänning vid kalibreringspositionen i stället för ett ”papperstest”. Följande prov tas utan användarens medverkan när spolens temperatur stiger. Munstycket måste vara rent och sensorspolen måste också vara ovanför bädden vid kalibreringspositionen eftersom ”tap” detekteras med sensorspolen.
 
 ## Felbeskrivning
 
-### Possible homing errors
+### Möjliga homningsfel
 
 - Sensorfel
    - Kontrollera loggarna för detaljerat fel
@@ -226,7 +226,7 @@ If "tap" probing has been configured (see [tap calibration](#tap-calibration)), 
 - Ogiltiga läsdata
    - Samma som för I2C
 
-### Possible sensor errors
+### Möjliga sensorfel
 
 - Frekvens utanför giltigt hårt intervall
    - Kontrollera frekvenskonfigurationen
@@ -249,23 +249,23 @@ Du kan försöka göra om kalibreringen `LDC_CALIBRATE_DRIVE_CURRENT` vid driftt
 
 I allmänhet fungerar den som en motorvarningslampa. Den kan indikera ett problem.
 
-### Possible tap errors
+### Möjliga tap-fel
 
-- insufficient lift (A vs B) - too small Z window received by the code
-   - LIFT_SPEED/printer.max_z_velocity too low - must be at least 2.5 Recommended >0.5 RPS. For motor cogging reasons.
-   - printer.max_z_accel too low - must be larger 35 mm/s^2. Recommended 300 mm/s^2.
-   - SAMPLE_RETRACT_DIST too low Recommended >2 mm.
-- no contact found at z=Z (slope delta A vs B) - retraction analysis outputs not expected data. Often toolhead has stopped in mid-air because of the measurement noise.
-   - Too high printer.max_z_accel - Z resonances, consider Z input shaper
-   - Mechanical vibrations - ex. toolhead fan
-   - Sensor noise (elevated chamber/bed temperature)
-   - Increase of tap_threshold normally allows to alleviate symptoms
-- invalid depress distance (Z vs A:B)
-   - if Z < A
-      - tap_threshold too low
-      - PROBE_SPEED too low
-      - printer.max_z_accel too low
-   - if Z > B
-      - Large toolhead tilt (mechanical/installation issue)
-      - PROBE_SPEED too high
-      - tap_threshold too high
+- otillräckligt lyft (A mot B) – för litet Z-intervall togs emot av koden
+   - LIFT_SPEED/printer.max_z_velocity är för låg – måste vara minst 2.5. Rekommenderat >0.5 RPS av hänsyn till motorns kuggning.
+   - printer.max_z_accel är för låg – måste vara större än 35 mm/s^2. Rekommenderat 300 mm/s^2.
+   - SAMPLE_RETRACT_DIST är för låg. Rekommenderat >2 mm.
+- ingen kontakt hittades vid z=Z (lutningsskillnad A mot B) – indragningsanalysen ger oväntade data. Verktygshuvudet har ofta stannat i luften på grund av mätbrus.
+   - För hög printer.max_z_accel – Z-resonanser, överväg en Z-formare för ingångssignalen
+   - Mekaniska vibrationer – t.ex. verktygshuvudets fläkt
+   - Sensorbrus (förhöjd kammar-/bäddtemperatur)
+   - En höjning av tap_threshold brukar lindra symptomen
+- ogiltigt nedtryckningsavstånd (Z mot A:B)
+   - om Z < A
+      - tap_threshold är för låg
+      - PROBE_SPEED är för låg
+      - printer.max_z_accel är för låg
+   - om Z > B
+      - Stor lutning på verktygshuvudet (mekaniskt problem eller installationsproblem)
+      - PROBE_SPEED är för hög
+      - tap_threshold är för hög

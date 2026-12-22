@@ -12,8 +12,8 @@ Klipper har stöd för följande vanliga G-kodskommandon:
 - Stäng av motorer: `M18` eller `M84`
 - Vänta tills aktuella förflyttningar är klara: `M400`
 - Använd absoluta/relativa koordinater: `G90`, `G91`
-- Force relative distances for extrusion: `M83`, `M82`
-   - Note: `M83` forces extrusions to use relative coordinates even if `G90` absolute mode is selected. `M82` disables that forced mode (it does not force the extruder to use absolute coordinates).
+- Tvinga relativa avstånd för extrudering: `M83`, `M82`
+   - Obs! `M83` tvingar extruderingar att använda relativa koordinater även om det absoluta läget `G90` är valt. `M82` inaktiverar det tvingade läget (det tvingar inte extrudern att använda absoluta koordinater).
 - Ange position: `G92 [X<pos>] [Y<pos>] [Z<pos>] [E<pos>]`
 - Ange åsidosättningsprocent för hastighetsfaktor: `M220 S<percent>`
 - Ange åsidosättningsprocent för extruderingsfaktor: `M221 S<percent>`
@@ -392,7 +392,7 @@ Modulen gcode_move läses in automatiskt.
 
 #### SAVE_GCODE_STATE
 
-`SAVE_GCODE_STATE [NAME=<state_name>]`: Save the current g-code coordinate parsing state. Saving and restoring the g-code state is useful in scripts and macros. This command saves the current g-code absolute coordinate mode (G90/G91), force relative extrude mode (M83/M82), origin (G92), offset (SET_GCODE_OFFSET), speed override (M220), extruder override (M221), move speed, current XYZ position, and relative extruder "E" position. If NAME is provided it allows one to name the saved state to the given string. If NAME is not provided it defaults to "default".
+`SAVE_GCODE_STATE [NAME=<state_name>]`: Spara det aktuella tillståndet för G-kodens koordinattolkning. Det är användbart att spara och återställa G-kodstillståndet i skript och makron. Kommandot sparar aktuellt absolut koordinatläge (G90/G91), tvingat relativt extruderingsläge (M83/M82), origo (G92), förskjutning (SET_GCODE_OFFSET), hastighetsåsidosättning (M220), extruderasidosättning (M221), rörelsehastighet, aktuell XYZ-position och relativ ”E”-position för extrudern. Om NAME anges får det sparade tillståndet det angivna namnet. Annars används ”default”.
 
 #### RESTORE_GCODE_STATE
 
@@ -672,7 +672,7 @@ Följande kommandon är tillgängliga när ett [probe-konfigurationsavsnitt](Con
 
 #### PROBE_ACCURACY
 
-`PROBE_ACCURACY [PROBE_SPEED=<mm/s>] [SAMPLES=<count>] [SAMPLE_RETRACT_DIST=<mm>]`: Calculate the maximum, minimum, average, median, and standard deviation of multiple probe samples. By default, 10 SAMPLES are taken. Otherwise the optional parameters default to their equivalent setting in the probe config section. The results are also available in the [probe_accuracy status](Status_Reference.md#probe_accuracy).
+`PROBE_ACCURACY [PROBE_SPEED=<mm/s>] [SAMPLES=<count>] [SAMPLE_RETRACT_DIST=<mm>]`: Beräkna maximum, minimum, medelvärde, median och standardavvikelse för flera mätprov. Som standard tas 10 SAMPLES. I övrigt är standardvärdena för de valfria parametrarna de motsvarande inställningarna i sensorns konfigurationsavsnitt. Resultaten finns även i [status för probe_accuracy](Status_Reference.md#probe_accuracy).
 
 #### PROBE_CALIBRATE
 
@@ -700,7 +700,7 @@ Kommandot `Z_OFFSET_APPLY_PROBE` utökas också för att stödja parametern `MET
 
 #### PROBE_EDDY_CURRENT_CALIBRATE
 
-`PROBE_EDDY_CURRENT_CALIBRATE CHIP=<config_name> [MANUAL_METHOD=manual]`: This starts a tool that calibrates the sensor resonance frequencies to corresponding Z heights. The tool will take a couple of minutes to complete. After completion, use the SAVE_CONFIG command to store the results in the printer.cfg file. If `MANUAL_METHOD=tap` is specified then a "tap" probe is used to determine the nozzle position instead of a manual "paper test".
+`PROBE_EDDY_CURRENT_CALIBRATE CHIP=<config_name> [MANUAL_METHOD=manual]`: Startar ett verktyg som kalibrerar sensorns resonansfrekvenser mot motsvarande Z-höjder. Verktyget tar ett par minuter att slutföra. Använd sedan kommandot SAVE_CONFIG för att lagra resultaten i printer.cfg. Om `MANUAL_METHOD=tap` anges används en ”tap”-sensor för att bestämma munstyckets position i stället för ett manuellt ”papperstest”.
 
 #### PROBE_EDDY_CURRENT_TAP_CALIBRATE
 
@@ -871,7 +871,7 @@ Följande kommandon är tillgängliga när ett [temperature_probe-konfigurations
 
 #### TEMPERATURE_PROBE_CALIBRATE
 
-`TEMPERATURE_PROBE_CALIBRATE [PROBE=<probe name>] [TARGET=<value>] [STEP=<value>] [MANUAL_METHOD=<method>]`: Initiates probe drift calibration for eddy current based probes. The `TARGET` is a target temperature for the last sample. When the temperature recorded during a sample exceeds the `TARGET` calibration will complete. The `STEP` parameter sets temperature delta (in C) between samples. After a sample has been taken, this delta is used to schedule a call to `TEMPERATURE_PROBE_NEXT`. The default `STEP` is 2. The `MANUAL_METHOD` only supports `tap` as an option, if specified, probing will be automated.
+`TEMPERATURE_PROBE_CALIBRATE [PROBE=<probe name>] [TARGET=<value>] [STEP=<value>] [MANUAL_METHOD=<method>]`: Startar kalibrering av sensordrift för virvelströmssensorer. `TARGET` är måltemperaturen för det sista provet. När temperaturen vid ett prov överstiger `TARGET` slutförs kalibreringen. Parametern `STEP` anger temperaturskillnaden (i C) mellan proven. Efter ett prov används skillnaden för att schemalägga ett anrop till `TEMPERATURE_PROBE_NEXT`. Standardvärdet för `STEP` är 2. `MANUAL_METHOD` stöder bara alternativet `tap`. Om det anges automatiseras avkänningen.
 
 #### TEMPERATURE_PROBE_NEXT
 

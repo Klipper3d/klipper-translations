@@ -162,7 +162,7 @@ Följande information finns tillgänglig i objektet `gcode_move` (objektet är a
 - `speed_factor`: ”Åsidosättningsfaktor för hastighet”, som anges med ett `M220`-kommando. Det är ett flyttal där 1.0 betyder att ingen åsidosättning görs och där till exempel 2.0 fördubblar den begärda hastigheten.
 - `extrude_factor`: ”Åsidosättningsfaktor för extrudering”, som anges med ett `M221`-kommando. Det är ett flyttal där 1.0 betyder att ingen åsidosättning görs och där till exempel 2.0 fördubblar de begärda extruderingarna.
 - `absolute_coordinates`: Returnerar True i absolut koordinatläge `G90`, annars False i relativt läge `G91`.
-- `absolute_extrude`: Returns True if absolute extrusions are permitted. An `M83` force relative extrusion mode command causes this value to return False. An `M82` command returns this value to True.
+- `absolute_extrude`: Returnerar True om absolut extrudering är tillåten. Kommandot `M83`, som tvingar relativ extrudering, gör att värdet blir False. Kommandot `M82` återställer värdet till True.
 - `axis_map`: Tillhandahåller ett sätt att hitta koordinatkomponenten för ett visst G-Code-id som används i `G1`-kommandon. Se avsnittet [Åtkomst till koordinater](#accessing-coordinates) för mer information.
 
 ## hall_filament_width_sensor
@@ -248,7 +248,7 @@ Följande information finns tillgänglig i objekten [mcu](Config_Reference.md#mc
 - `mcu_version`: Klipper-kodversionen som rapporteras av mikrokontrollern.
 - `mcu_build_versions`: Information om byggverktygen som användes för att skapa mikrokontrollerkoden, enligt mikrokontrollern.
 - `mcu_constants.<constant_name>`: Konstantvärden från kompileringstiden som rapporteras av mikrokontrollern. Tillgängliga konstantvärden kan skilja sig mellan mikrokontrollerarkitekturer och mellan kodversioner.
-- `mcu_kconfig`: The minimal build configuration (`savedefconfig` output) that the micro-controller firmware was compiled from, as reported by the micro-controller. `None` if the firmware predates this feature or does not provide it.
+- `mcu_kconfig`: Den minimala byggkonfigurationen (utdata från `savedefconfig`) som mikrostyrenhetens fasta programvara kompilerades från, enligt mikrostyrenheten. `None` om den fasta programvaran är äldre än funktionen eller inte tillhandahåller den.
 - `last_stats.<statistics_name>`: Statistik om anslutningen till mikrokontrollern.
 
 ## motion_report
@@ -298,9 +298,9 @@ Följande information finns tillgänglig i objektet [probe](Config_Reference.md#
 
 ## probe_accuracy
 
-The following information is available in the `probe_accuracy` object (this object is available if a probe is defined). It contains the results of the last successful `PROBE_ACCURACY` command. Note, if this is used in a macro, due to the order of template expansion, the `PROBE_ACCURACY` command must be run prior to the macro containing this reference.
+Följande information finns i objektet `probe_accuracy` (tillgängligt om en sensor är definierad). Det innehåller resultaten från det senaste lyckade `PROBE_ACCURACY`-kommandot. Observera att om detta används i ett makro måste kommandot `PROBE_ACCURACY` på grund av ordningen för mallutvidgning köras före makrot som innehåller referensen.
 
-- `samples`: A list with the result of each probe sample (empty if the command has not been run). Each result is encoded as a [coordinate](#accessing-coordinates) using the same convention as `probe.last_probe_position`.
+- `samples`: En lista med resultatet för varje mätprov (tom om kommandot inte har körts). Varje resultat kodas som en [koordinat](#accessing-coordinates) enligt samma konvention som `probe.last_probe_position`.
 
 ## pwm_cycle_time
 
@@ -360,7 +360,7 @@ Följande information finns tillgänglig i objektet `system_stats` (objektet är
 
 Följande information finns tillgänglig i
 
-[bme280 config_section_name](Config_Reference.md#bmp180bmp280bme280bmp388bme680-temperature-sensor), [htu21d config_section_name](Config_Reference.md#htu21d-sensor), [sht3x config_section_name](Config_Reference.md#sht3x-sensor), [lm75 config_section_name](Config_Reference.md#lm75-temperature-sensor), [temperature_host config_section_name](Config_Reference.md#host-temperature-sensor) and [temperature_combined config_section_name](Config_Reference.md#combined-temperature-sensor) objects:
+[bme280 config_section_name](Config_Reference.md#bmp180bmp280bme280bmp388bme680-temperature-sensor), [htu21d config_section_name](Config_Reference.md#htu21d-sensor), [sht3x config_section_name](Config_Reference.md#sht3x-sensor), [lm75 config_section_name](Config_Reference.md#lm75-temperature-sensor), [temperature_host config_section_name](Config_Reference.md#host-temperature-sensor) och [temperature_combined config_section_name](Config_Reference.md#combined-temperature-sensor) är objekt:
 
 - `temperature`: Den senast avlästa temperaturen från sensorn.
 - `humidity`, `pressure`, `gas`: De senast avlästa värdena från sensorn, endast på sensorerna bme280, htu21d, sht3x och lm75.
