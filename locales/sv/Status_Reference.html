@@ -1872,7 +1872,7 @@
 <li><code>speed_factor</code>: ”Åsidosättningsfaktor för hastighet”, som anges med ett <code>M220</code>-kommando. Det är ett flyttal där 1.0 betyder att ingen åsidosättning görs och där till exempel 2.0 fördubblar den begärda hastigheten.</li>
 <li><code>extrude_factor</code>: ”Åsidosättningsfaktor för extrudering”, som anges med ett <code>M221</code>-kommando. Det är ett flyttal där 1.0 betyder att ingen åsidosättning görs och där till exempel 2.0 fördubblar de begärda extruderingarna.</li>
 <li><code>absolute_coordinates</code>: Returnerar True i absolut koordinatläge <code>G90</code>, annars False i relativt läge <code>G91</code>.</li>
-<li><code>absolute_extrude</code>: Returns True if absolute extrusions are permitted. An <code>M83</code> force relative extrusion mode command causes this value to return False. An <code>M82</code> command returns this value to True.</li>
+<li><code>absolute_extrude</code>: Returnerar True om absolut extrudering är tillåten. Kommandot <code>M83</code>, som tvingar relativ extrudering, gör att värdet blir False. Kommandot <code>M82</code> återställer värdet till True.</li>
 <li><code>axis_map</code>: Tillhandahåller ett sätt att hitta koordinatkomponenten för ett visst G-Code-id som används i <code>G1</code>-kommandon. Se avsnittet <a href="#accessing-coordinates">Åtkomst till koordinater</a> för mer information.</li>
 </ul>
 <h2 id="hall_filament_width_sensor">hall_filament_width_sensor<a class="headerlink" href="#hall_filament_width_sensor" title="Permanent link">&para;</a></h2>
@@ -1949,7 +1949,7 @@
 <li><code>mcu_version</code>: Klipper-kodversionen som rapporteras av mikrokontrollern.</li>
 <li><code>mcu_build_versions</code>: Information om byggverktygen som användes för att skapa mikrokontrollerkoden, enligt mikrokontrollern.</li>
 <li><code>mcu_constants.&lt;constant_name&gt;</code>: Konstantvärden från kompileringstiden som rapporteras av mikrokontrollern. Tillgängliga konstantvärden kan skilja sig mellan mikrokontrollerarkitekturer och mellan kodversioner.</li>
-<li><code>mcu_kconfig</code>: The minimal build configuration (<code>savedefconfig</code> output) that the micro-controller firmware was compiled from, as reported by the micro-controller. <code>None</code> if the firmware predates this feature or does not provide it.</li>
+<li><code>mcu_kconfig</code>: Den minimala byggkonfigurationen (utdata från <code>savedefconfig</code>) som mikrostyrenhetens fasta programvara kompilerades från, enligt mikrostyrenheten. <code>None</code> om den fasta programvaran är äldre än funktionen eller inte tillhandahåller den.</li>
 <li><code>last_stats.&lt;statistics_name&gt;</code>: Statistik om anslutningen till mikrokontrollern.</li>
 </ul>
 <h2 id="motion_report">motion_report<a class="headerlink" href="#motion_report" title="Permanent link">&para;</a></h2>
@@ -1992,9 +1992,9 @@
 <li><code>last_z_result</code>: Det här värdet är föråldrat; det kommer att tas bort inom kort.</li>
 </ul>
 <h2 id="probe_accuracy">probe_accuracy<a class="headerlink" href="#probe_accuracy" title="Permanent link">&para;</a></h2>
-<p>The following information is available in the <code>probe_accuracy</code> object (this object is available if a probe is defined). It contains the results of the last successful <code>PROBE_ACCURACY</code> command. Note, if this is used in a macro, due to the order of template expansion, the <code>PROBE_ACCURACY</code> command must be run prior to the macro containing this reference.</p>
+<p>Följande information finns i objektet <code>probe_accuracy</code> (tillgängligt om en sensor är definierad). Det innehåller resultaten från det senaste lyckade <code>PROBE_ACCURACY</code>-kommandot. Observera att om detta används i ett makro måste kommandot <code>PROBE_ACCURACY</code> på grund av ordningen för mallutvidgning köras före makrot som innehåller referensen.</p>
 <ul>
-<li><code>samples</code>: A list with the result of each probe sample (empty if the command has not been run). Each result is encoded as a <a href="#accessing-coordinates">coordinate</a> using the same convention as <code>probe.last_probe_position</code>.</li>
+<li><code>samples</code>: En lista med resultatet för varje mätprov (tom om kommandot inte har körts). Varje resultat kodas som en <a href="#accessing-coordinates">koordinat</a> enligt samma konvention som <code>probe.last_probe_position</code>.</li>
 </ul>
 <h2 id="pwm_cycle_time">pwm_cycle_time<a class="headerlink" href="#pwm_cycle_time" title="Permanent link">&para;</a></h2>
 <p>Följande information finns tillgänglig i objekten <a href="Config_Reference.html#pwm_cycle_time">pwm_cycle_time some_name</a>:</p>
@@ -2046,10 +2046,13 @@
 </ul>
 <h2 id="temperatursensorer">temperatursensorer<a class="headerlink" href="#temperatursensorer" title="Permanent link">&para;</a></h2>
 <p>Följande information finns tillgänglig i</p>
-<p><a href="Config_Reference.html#bmp180bmp280bme280bmp388bme680-temperature-sensor">bme280 config_section_name</a>, <a href="Config_Reference.html#htu21d-sensor">htu21d config_section_name</a>, <a href="Config_Reference.html#sht3x-sensor">sht3x config_section_name</a>, <a href="Config_Reference.html#lm75-temperature-sensor">lm75 config_section_name</a>, <a href="Config_Reference.html#host-temperature-sensor">temperature_host config_section_name</a> and <a href="Config_Reference.html#combined-temperature-sensor">temperature_combined config_section_name</a> objects:</p>
+<p><a href="Config_Reference.html#bmp180bmp280bme280bmp388bme680-temperature-sensor">bme280 config_section_name</a>, <a href="Config_Reference.html#htu21d-sensor">htu21d config_section_name</a>, <a href="Config_Reference.html#sgp40-sensor">sgp40 config_section_name</a>, <a href="Config_Reference.html#sht3x-sensor">sht3x config_section_name</a>, <a href="Config_Reference.html#lm75-temperature-sensor">lm75 config_section_name</a>, <a href="Config_Reference.html#host-temperature-sensor">temperature_host config_section_name</a> and <a href="Config_Reference.html#combined-temperature-sensor">temperature_combined config_section_name</a> objects:</p>
 <ul>
-<li><code>temperature</code>: Den senast avlästa temperaturen från sensorn.</li>
+<li><code>temperature</code>: The last read temperature from the sensor (on sgp40 sensors, this is the reference temperature used for compensation).</li>
 <li><code>humidity</code>, <code>pressure</code>, <code>gas</code>: De senast avlästa värdena från sensorn, endast på sensorerna bme280, htu21d, sht3x och lm75.</li>
+<li><code>humidity</code>: On sgp40 sensors, the reference or estimated humidity used for compensation.</li>
+<li><code>volatile_organic_compounds</code>: The last VOC index, a unitless value from 1 to 500 where 100 is the average of the last hours (0 during the 45 second warmup) (only on sgp40 sensors).</li>
+<li><code>raw_signal</code>: The last unprocessed sensor signal in ticks, used to calculate the VOC index. It is uncalibrated and differs between sensors (only on sgp40 sensors).</li>
 </ul>
 <h2 id="temperature_fan">temperature_fan<a class="headerlink" href="#temperature_fan" title="Permanent link">&para;</a></h2>
 <p>Följande information finns tillgänglig i objekten <a href="Config_Reference.html#temperature_fan">temperature_fan some_name</a>:</p>

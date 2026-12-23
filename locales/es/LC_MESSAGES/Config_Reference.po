@@ -8,17 +8,18 @@
 # Ars_Codicis <cto@piruxinc.com>, 2024, 2025.
 # Alberto <alberto.robles.gomez@aruzeta.com>, 2025.
 # Pajoer Pa <pajoer@gmail.com>, 2026.
+# Iker Lerones <ikerlero@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: yifeiding@protonmail.com\n"
-"PO-Revision-Date: 2026-03-07 09:10+0000\n"
-"Last-Translator: Pajoer Pa <pajoer@gmail.com>\n"
+"PO-Revision-Date: 2026-12-15 05:06+0000\n"
+"Last-Translator: Iker Lerones <ikerlero@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/klipper/config_reference/es/>\n"
 "Language: es\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #, fuzzy
 msgid ""
@@ -40,7 +41,7 @@ msgstr ""
 " inicial."
 
 msgid "Micro-controller configuration"
-msgstr ""
+msgstr "Configuración del microcontrolador"
 
 msgid "Format of micro-controller pin names"
 msgstr "Formato de los nombres de los pines del microcontrolador"
@@ -2108,6 +2109,20 @@ msgstr ""
 msgid ""
 "Information on configuring an hd44780_i2c display - a 20x04 or 16x04 display "
 "controlled via a PCF8574 I2C backpack expander."
+msgstr ""
+
+#: docs/Config_Reference.md:block 311 (header)
+msgid "SGP40 sensor"
+msgstr ""
+
+#: docs/Config_Reference.md:block 312 (paragraph)
+msgid ""
+"SGP40 two wire interface (I2C) VOC (volatile organic compounds) gas sensor. "
+"The sensor does not measure temperature itself; it reports a VOC air quality "
+"index (1-500, or 0 during the initial 45 second warmup period) and raw VOC "
+"ticks via the `sgp40 <name>` status object, sampled once per second. Optional "
+"reference temperature and humidity sensors can be supplied to improve the VOC "
+"compensation."
 msgstr ""
 
 #~ msgid ""

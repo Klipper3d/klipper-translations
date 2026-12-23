@@ -1,15 +1,18 @@
 # Daniel Nylander <yeagersthlm@gmail.com>, 2026.
+# Daniel Nylander <yeagersthlm2@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: yifeiding@protonmail.com\n"
-"PO-Revision-Date: 2026-09-17 13:27+0000\n"
-"Last-Translator: Daniel Nylander <yeagersthlm@gmail.com>\n"
-"Language-Team: Swedish <https://hosted.weblate.org/projects/klipper/eddy_probe/sv/>\n"
+"PO-Revision-Date: 2026-12-21 02:39+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/klipper/"
+"eddy_probe/sv/>\n"
 "Language: sv\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: docs/Eddy_Probe.md:block 1 (header)
 msgid "Eddy Current Inductive probe"
@@ -1136,23 +1139,27 @@ msgstr ""
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid "insufficient lift (A vs B) - too small Z window received by the code"
-msgstr ""
+msgstr "otillräckligt lyft (A mot B) – för litet Z-intervall togs emot av koden"
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid ""
 "LIFT_SPEED/printer.max_z_velocity too low - must be at least 2.5 Recommended "
 ">0.5 RPS. For motor cogging reasons."
 msgstr ""
+"LIFT_SPEED/printer.max_z_velocity är för låg – måste vara minst 2.5. "
+"Rekommenderat >0.5 RPS av hänsyn till motorns kuggning."
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid ""
 "printer.max_z_accel too low - must be larger 35 mm/s^2. Recommended 300 "
 "mm/s^2."
 msgstr ""
+"printer.max_z_accel är för låg – måste vara större än 35 mm/s^2. "
+"Rekommenderat 300 mm/s^2."
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid "SAMPLE_RETRACT_DIST too low Recommended >2 mm."
-msgstr ""
+msgstr "SAMPLE_RETRACT_DIST är för låg. Rekommenderat >2 mm."
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid ""
@@ -1160,62 +1167,69 @@ msgid ""
 " expected data. Often toolhead has stopped in mid-air because of the "
 "measurement noise."
 msgstr ""
+"ingen kontakt hittades vid z=Z (lutningsskillnad A mot B) – "
+"indragningsanalysen ger oväntade data. Verktygshuvudet har ofta stannat i "
+"luften på grund av mätbrus."
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid "Too high printer.max_z_accel - Z resonances, consider Z input shaper"
 msgstr ""
+"För hög printer.max_z_accel – Z-resonanser, överväg en Z-formare för "
+"ingångssignalen"
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid "Mechanical vibrations - ex. toolhead fan"
-msgstr ""
+msgstr "Mekaniska vibrationer – t.ex. verktygshuvudets fläkt"
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid "Sensor noise (elevated chamber/bed temperature)"
-msgstr ""
+msgstr "Sensorbrus (förhöjd kammar-/bäddtemperatur)"
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid "Increase of tap_threshold normally allows to alleviate symptoms"
-msgstr ""
+msgstr "En höjning av tap_threshold brukar lindra symptomen"
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid "invalid depress distance (Z vs A:B)"
-msgstr ""
+msgstr "ogiltigt nedtryckningsavstånd (Z mot A:B)"
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid "if Z < A"
-msgstr ""
+msgstr "om Z < A"
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid "tap_threshold too low"
-msgstr ""
+msgstr "tap_threshold är för låg"
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid "PROBE_SPEED too low"
-msgstr ""
+msgstr "PROBE_SPEED är för låg"
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid "printer.max_z_accel too low"
-msgstr ""
+msgstr "printer.max_z_accel är för låg"
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid "if Z > B"
-msgstr ""
+msgstr "om Z > B"
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid "Large toolhead tilt (mechanical/installation issue)"
 msgstr ""
+"Stor lutning på verktygshuvudet (mekaniskt problem eller "
+"installationsproblem)"
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid "PROBE_SPEED too high"
-msgstr ""
+msgstr "PROBE_SPEED är för hög"
 
 #: docs/Eddy_Probe.md:block 88 (unordered list)
 msgid "tap_threshold too high"
-msgstr ""
+msgstr "tap_threshold är för hög"
 
 #: docs/Eddy_Probe.md:block 62 (header)
 msgid "Using tap for Z height calibration"
-msgstr ""
+msgstr "Använd tap för kalibrering av Z-höjd"
 
 #: docs/Eddy_Probe.md:block 63 (paragraph)
 msgid ""
@@ -1225,6 +1239,11 @@ msgid ""
 "The tool will then use the nozzle contact point found by the \"tap\" as the "
 "Z=0 position."
 msgstr ""
+"När ”tap”-avkänningen har kalibrerats går det att utföra [kalibrering av Z-"
+"höjd](#calibrating-z-heights) utan ”papperstestet” genom att köra "
+"`PROBE_EDDY_CURRENT_CALIBRATE CHIP=my_eddy_probe MANUAL_METHOD=tap`. "
+"Verktyget använder då kontaktpunkten för munstycket som hittades med ”tap” "
+"som positionen Z=0."
 
 #: docs/Eddy_Probe.md:block 64 (paragraph)
 msgid ""
@@ -1232,6 +1251,9 @@ msgid ""
 "hope that the [thermal expansion of the hotend](Bed_Level.md#the-paper-test) "
 "is similar to the thickness of the paper."
 msgstr ""
+"Observera att man normalt utför ”papperstestet” vid rumstemperatur i "
+"förhoppningen att [varmändens värmeutvidgning](Bed_Level.md#the-paper-test) "
+"är ungefär lika stor som papperets tjocklek."
 
 #: docs/Eddy_Probe.md:block 65 (paragraph)
 msgid ""
@@ -1239,6 +1261,9 @@ msgid ""
 "typically run the calibration at (or near) printing temperatures so that "
 "measurements are taken after thermal expansion."
 msgstr ""
+"Om du i stället kalibrerar Z-höjderna med ”tap” utförs kalibreringen normalt "
+"vid eller nära utskriftstemperaturerna, så att mätningarna görs efter "
+"värmeutvidgningen."
 
 #: docs/Eddy_Probe.md:block 66 (paragraph)
 msgid ""
@@ -1246,14 +1271,17 @@ msgid ""
 "between Z height calibration and subsequent default, \"scan\", and "
 "\"rapid_scan\" probe attempts."
 msgstr ""
+"I båda fallen rekommenderas liknande skrivartemperaturer vid kalibrering av "
+"Z-höjd och vid efterföljande avkänning i standardläge, ”scan” och ”rapid_scan"
+"”."
 
 #: docs/Eddy_Probe.md:block 78 (header)
 msgid "Thermal drift calibration procedure"
-msgstr ""
+msgstr "Kalibrering av temperaturdrift"
 
 #: docs/Eddy_Probe.md:block 83 (header)
 msgid "Automating thermal drift calibration with tap"
-msgstr ""
+msgstr "Automatisera kalibrering av temperaturdrift med tap"
 
 #: docs/Eddy_Probe.md:block 84 (paragraph)
 msgid ""
@@ -1267,18 +1295,27 @@ msgid ""
 "probe coil must also be above the bed at the calibration position, as the "
 "\"tap\" is detected with the probe coil."
 msgstr ""
+"Om ”tap”-avkänning har konfigurerats (se [tap-kalibrering](#tap-"
+"calibration)) kan de manuella mätningarna automatiseras genom att lägga till "
+"`MANUAL_METHOD=tap` till kommandot `TEMPERATURE_PROBE_CALIBRATE` (till "
+"exempel `TEMPERATURE_PROBE_CALIBRATE PROBE=my_probe TARGET=80 "
+"MANUAL_METHOD=tap`). Varje prov börjar då med en ”tap”-avkänning vid "
+"kalibreringspositionen i stället för ett ”papperstest”. Följande prov tas "
+"utan användarens medverkan när spolens temperatur stiger. Munstycket måste "
+"vara rent och sensorspolen måste också vara ovanför bädden vid "
+"kalibreringspositionen eftersom ”tap” detekteras med sensorspolen."
 
 #: docs/Eddy_Probe.md:block 86 (header)
 msgid "Possible homing errors"
-msgstr ""
+msgstr "Möjliga homningsfel"
 
 #: docs/Eddy_Probe.md:block 88 (header)
 msgid "Possible sensor errors"
-msgstr ""
+msgstr "Möjliga sensorfel"
 
 #: docs/Eddy_Probe.md:block 95 (header)
 msgid "Possible tap errors"
-msgstr ""
+msgstr "Möjliga tap-fel"
 
 #~ msgid "Possible homing errors and actionables:"
 #~ msgstr "Möjliga hemställningsfel och åtgärder:"

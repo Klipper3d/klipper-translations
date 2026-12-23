@@ -1612,18 +1612,6 @@ msgid ""
 "it."
 msgstr ""
 
-#: docs/Status_Reference.md:block 129 (paragraph)
-msgid ""
-"[bme280 "
-"config_section_name](Config_Reference.md#bmp180bmp280bme280bmp388bme680-temperature-"
-"sensor), [htu21d config_section_name](Config_Reference.md#htu21d-sensor), "
-"[sht3x config_section_name](Config_Reference.md#sht3x-sensor), [lm75 "
-"config_section_name](Config_Reference.md#lm75-temperature-sensor), "
-"[temperature_host config_section_name](Config_Reference.md#host-temperature-"
-"sensor) and [temperature_combined "
-"config_section_name](Config_Reference.md#combined-temperature-sensor) objects:"
-msgstr ""
-
 #: docs/Status_Reference.md:block 103 (header)
 msgid "probe_accuracy"
 msgstr ""
@@ -1643,6 +1631,56 @@ msgid ""
 "has not been run). Each result is encoded as a [coordinate](#accessing-"
 "coordinates) using the same convention as `probe.last_probe_position`."
 msgstr ""
+
+#: docs/Status_Reference.md:block 132 (paragraph)
+msgid ""
+"[bme280 "
+"config_section_name](Config_Reference.md#bmp180bmp280bme280bmp388bme680-temperature-"
+"sensor), [htu21d config_section_name](Config_Reference.md#htu21d-sensor), "
+"[sgp40 config_section_name](Config_Reference.md#sgp40-sensor), [sht3x "
+"config_section_name](Config_Reference.md#sht3x-sensor), [lm75 "
+"config_section_name](Config_Reference.md#lm75-temperature-sensor), "
+"[temperature_host config_section_name](Config_Reference.md#host-temperature-"
+"sensor) and [temperature_combined "
+"config_section_name](Config_Reference.md#combined-temperature-sensor) objects:"
+msgstr ""
+
+#: docs/Status_Reference.md:block 133 (unordered list)
+msgid ""
+"`temperature`: The last read temperature from the sensor (on sgp40 sensors, "
+"this is the reference temperature used for compensation)."
+msgstr ""
+
+#: docs/Status_Reference.md:block 133 (unordered list)
+msgid ""
+"`humidity`: On sgp40 sensors, the reference or estimated humidity used for "
+"compensation."
+msgstr ""
+
+#: docs/Status_Reference.md:block 133 (unordered list)
+msgid ""
+"`volatile_organic_compounds`: The last VOC index, a unitless value from 1 to "
+"500 where 100 is the average of the last hours (0 during the 45 second warmup)"
+" (only on sgp40 sensors)."
+msgstr ""
+
+#: docs/Status_Reference.md:block 133 (unordered list)
+msgid ""
+"`raw_signal`: The last unprocessed sensor signal in ticks, used to calculate "
+"the VOC index. It is uncalibrated and differs between sensors (only on sgp40 "
+"sensors)."
+msgstr ""
+
+#~ msgid ""
+#~ "[bme280 "
+#~ "config_section_name](Config_Reference.md#bmp180bmp280bme280bmp388bme680-temperature-"
+#~ "sensor), [htu21d config_section_name](Config_Reference.md#htu21d-sensor), "
+#~ "[sht3x config_section_name](Config_Reference.md#sht3x-sensor), [lm75 "
+#~ "config_section_name](Config_Reference.md#lm75-temperature-sensor), "
+#~ "[temperature_host config_section_name](Config_Reference.md#host-temperature-"
+#~ "sensor) and [temperature_combined "
+#~ "config_section_name](Config_Reference.md#combined-temperature-sensor) objects:"
+#~ msgstr ""
 
 #~ msgid ""
 #~ "`absolute_extrude`: This returns True if in `M82` absolute extrude mode or "

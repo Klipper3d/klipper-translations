@@ -1,15 +1,18 @@
 # Daniel Nylander <yeagersthlm@gmail.com>, 2026.
+# Daniel Nylander <yeagersthlm2@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: yifeiding@protonmail.com\n"
-"PO-Revision-Date: 2026-09-17 16:52+0000\n"
-"Last-Translator: Daniel Nylander <yeagersthlm@gmail.com>\n"
-"Language-Team: Swedish <https://hosted.weblate.org/projects/klipper/releases/sv/>\n"
+"PO-Revision-Date: 2026-12-21 02:37+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/klipper/releases/"
+"sv/>\n"
 "Language: sv\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid ""
 "History of Klipper releases. Please see [installation](Installation.md) for "
@@ -905,23 +908,27 @@ msgstr "Nytt stöd för g-kodbågar i XY-, XZ- och YZ-plan."
 
 #: docs/Releases.md:block 3 (header)
 msgid "Klipper 0.14.0"
-msgstr ""
+msgstr "Klipper 0.14.0"
 
 #: docs/Releases.md:block 4 (paragraph)
 msgid "Available on 20261120. Major changes in this release:"
-msgstr ""
+msgstr "Tillgänglig 20261120. Viktiga ändringar i den här utgåvan"
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid ""
 "The internal kinematic processing and step generation code has been enhanced. "
 "This includes:"
 msgstr ""
+"Den interna koden för kinematik och steggenerering har förbättrats. Det "
+"omfattar följande"
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid ""
 "Improved responsiveness in the motion planner. It now tries to stay 1 second "
 "ahead of the printer hardware (reduced from 2 seconds previously)."
 msgstr ""
+"Förbättrad respons i rörelseplaneraren. Den försöker nu ligga 1 sekund före "
+"skrivarens maskinvara (tidigare 2 sekunder)."
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid ""
@@ -929,12 +936,17 @@ msgid ""
 "simultaneously. Extra axes may be defined at run-time by mapping "
 "manual_stepper objects to g-code ids."
 msgstr ""
+"Vanliga `G1`-kommandon kan nu flytta fler än 4 axlar samtidigt. Extra axlar "
+"kan definieras under körning genom att koppla manual_stepper-objekt till G-"
+"kods-id:n."
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid ""
 "A new general_cartesian kinematics module supports a wide range of printer "
 "hardware via user provided motion formulas."
 msgstr ""
+"En ny kinematikmodul, general_cartesian, stöder många olika "
+"skrivarkonstruktioner via rörelseformler som användaren anger."
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid ""
@@ -943,29 +955,40 @@ msgid ""
 "fine grain locking, exported OS visible thread names, and background threads "
 "for file reading."
 msgstr ""
+"Den interna steggenereringen har förbättrats för att utnyttja flera "
+"processorkärnor på värddatorn bättre. Det omfattar en tråd per stegmotor, "
+"förbättrad finkornig låsning, trådnamn som visas i operativsystemet och "
+"bakgrundstrådar för filläsning."
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid ""
 "Improved responsiveness during manual_stepper homing operations (it no longer "
 "waits for the full movement time before processing future moves)."
 msgstr ""
+"Bättre respons vid homning med manual_stepper (den väntar inte längre på "
+"hela rörelsens varaktighet innan kommande rörelser bearbetas)."
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid ""
 "The internal bed probing code has been enhanced. Notable features include:"
 msgstr ""
+"Den interna koden för bäddavkänning har förbättrats. Bland nyheterna finns"
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid ""
 "New support for nozzle/bed \"tap\" probing with both \"eddy current\" sensors "
 "and \"load cell\" sensors."
 msgstr ""
+"Nytt stöd för ”tap”-avkänning av munstycke och bädd med både "
+"virvelströmssensorer och lastcellssensorer."
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid ""
 "Homing of a Z axis with a bed probe will now internally utilize the probing "
 "code (instead of the \"endstop\" code)."
 msgstr ""
+"Homning av Z-axeln med en bäddsensor använder nu internt avkänningskoden (i "
+"stället för ”endstop”-koden)."
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid ""
@@ -974,20 +997,28 @@ msgid ""
 "been optimized to obtain higher output rates. The stepper code has also been "
 "optimized to allow for \"step on both edges\" at higher speeds."
 msgstr ""
+"STM32H7-kretsarna har optimerats. STM32H723 körs nu vid 520 MHz och "
+"STM32H750 vid 480 MHz. Den interna GPIO-hanteringen har optimerats för högre "
+"utmatningshastighet. Stegkoden har också optimerats för ”steg på båda "
+"flankerna” vid högre hastigheter."
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid "The lpc176x micro-controllers now support CANbus."
-msgstr ""
+msgstr "Mikrostyrenheterna LPC176x stöder nu CAN-buss."
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid ""
 "Micro-controllers with small flash sizes now support more code size options "
 "during \"make menuconfig\"."
 msgstr ""
+"Mikrostyrenheter med små flashminnen stöder nu fler alternativ för "
+"kodstorlek i ”make menuconfig”."
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid "Improved hardware PWM accuracy on stm32 and rp2xxx micro-controllers."
 msgstr ""
+"Förbättrad precision för maskinvaru-PWM på mikrostyrenheterna STM32 och "
+"RP2xxx."
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid ""
@@ -995,23 +1026,26 @@ msgid ""
 "\"shutdown\" event. These errors are now forwarded to the host code for "
 "improved error handling."
 msgstr ""
+"Ett I2C-fel som upptäcks av mikrostyrenheten orsakar inte längre direkt en ”"
+"shutdown”-händelse. Felen skickas nu vidare till värdkoden för bättre "
+"felhantering."
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid "New support for rp2350b and lgt8f328p micro-controllers."
-msgstr ""
+msgstr "Nytt stöd för mikrostyrenheterna RP2350B och LGT8F328P."
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid "New modules:"
-msgstr ""
+msgstr "Nya moduler"
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid "New load cell ADC sensors: ads131m0x, cs1237"
-msgstr ""
+msgstr "Nya ADC-sensorer för lastceller: ads131m0x, cs1237"
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid "New accelerometers: bmi160"
-msgstr ""
+msgstr "Nya accelerometrar: bmi160"
 
 #: docs/Releases.md:block 5 (unordered list)
 msgid "Other modules: tmc5262, static_pwm_clock"
-msgstr ""
+msgstr "Övriga moduler: tmc5262, static_pwm_clock"

@@ -1421,7 +1421,7 @@
 <li><a href="Status_Reference.html#load_cell">Statusreferens för load_cell</a></li>
 </ul>
 <h2 id="anvanda-load_cell_diagnostic">Använda <code>LOAD_CELL_DIAGNOSTIC</code><a class="headerlink" href="#anvanda-load_cell_diagnostic" title="Permanent link">&para;</a></h2>
-<p>When you first connect a load cell its good practice to check for issues by running <code>LOAD_CELL_DIAGNOSTIC</code>. This tool collects 10 seconds of data from the load cell and reports statistics:</p>
+<p>När du först ansluter en lastcell är det lämpligt att kontrollera om det finns problem genom att köra <code>LOAD_CELL_DIAGNOSTIC</code>. Verktyget samlar in 10 sekunders data från lastcellen och rapporterar statistik:</p>
 <div class="highlight"><pre><span></span><code>$ LOAD_CELL_DIAGNOSTIC
 // Collecting load cell data for 10 seconds...
 // Samples Collected: 3211
@@ -1497,13 +1497,13 @@ Total capacity: +/- 29.14Kg
 <p>Detta är grundvärdet för tarering som sätts av <code>LOAD_CELL_CALIBRATE</code>. Värdet samverkar med <code>force_safety_limit</code> för att begränsa den högsta kraften på verktygshuvudet.</p>
 <h4 id="force_safety_limit"><code>force_safety_limit</code><a class="headerlink" href="#force_safety_limit" title="Permanent link">&para;</a></h4>
 <p>Detta är den största absoluta kraft, relativt <code>reference_tare_counts</code>, som proben tillåter vid nollställning eller sondering. Om MCU:n ser att kraften överskrids stängs skrivaren av med felet <code>!! Load cell endstop: too much force!</code>. Det finns flera sätt detta kan utlösas på:</p>
-<p>The first risk this protects against is picking too large of a value for <code>drift_filter_cutoff_frequency</code>. This can cause the drift filter to filter out a probe event and continue the homing move. If this happens, the <code>force_safety_limit</code> acts as a backup protection.</p>
+<p>Den första risken som detta skyddar mot är att <code>drift_filter_cutoff_frequency</code> sätts för högt. Då kan driftfiltret filtrera bort en avkänningshändelse och homningsrörelsen fortsätter. I så fall fungerar <code>force_safety_limit</code> som ett extra skydd.</p>
 <p>Det andra problemet är att sondera upprepade gånger på samma plats. Klipper drar inte tillbaka proben vid ett enstaka <code>PROBE</code>-kommando. Det kan lämna kraft på verktygshuvudet efter sonderingscykeln. Eftersom externa krafter kan variera kraftigt mellan platser tarerar <code>load_cell_probe</code> före varje sondning. Om du upprepar <code>PROBE</code> tareras ändstoppet vid den aktuella kraften. Flera cykler ökar kraften på verktygshuvudet; <code>force_safety_limit</code> hindrar cykeln från att löpa okontrollerat.</p>
-<p>Another way this runaway can happen is damage to a strain gauge. If the metal part is permanently bent it will change the <code>reference_tare_counts</code> of the device. This puts the starting tare value much closer to the limit making it more likely to be violated. You want to be notified if this is happening because your hardware has been permanently damaged.</p>
+<p>En annan orsak till att rörelsen kan skena är en skadad töjningsgivare. Om metalldelen är permanent böjd ändras enhetens <code>reference_tare_counts</code>. Då hamnar det ursprungliga tareringsvärdet mycket närmare gränsen, vilket ökar risken att den överskrids. Du vill få en varning om detta sker eftersom maskinvaran har skadats permanent.</p>
 <p>Den sista utlösningsorsaken är temperaturförändringar. Om töjningsgivarna värms upp kan <code>reference_tare_counts</code> skilja sig mycket mellan omgivnings- och driftstemperatur. Då kan <code>force_safety_limit</code> behöva höjas för att ta hänsyn till termiska förändringar.</p>
 <h4 id="lastcellsandstoppets-overvakningsuppgift">Lastcellsändstoppets övervakningsuppgift<a class="headerlink" href="#lastcellsandstoppets-overvakningsuppgift" title="Permanent link">&para;</a></h4>
 <p>Vid nollställning startar load_cell_endstop en uppgift på MCU:n som följer mätningar från sensorn. Om sensorn inte skickar mätningar under två samplingsperioder stänger övervakaren av skrivaren med felet <code>!! LoadCell Endstop timed out waiting on ADC data</code>.</p>
-<p>If this happens, the most likely cause is a fault from the ADC. Inadequate grounding of your printer can be the root cause. The frame, power supply case and print bed should all be connected to ground. You may need to ground the frame in multiple places. Anodized aluminum extrusions do not conduct electricity well. You might need to sand the area where the grounding wire is attached to make good electrical contact.</p>
+<p>Om detta händer är den troligaste orsaken ett fel i ADC:n. Otillräcklig jordning av skrivaren kan vara grundorsaken. Ramen, nätaggregatets hölje och utskriftsbädden ska alla vara jordade. Du kan behöva jorda ramen på flera ställen. Anodiserade aluminiumprofiler leder elektricitet dåligt. Du kan behöva slipa området där jordledningen fästs för att få god elektrisk kontakt.</p>
 <h4 id="interpolering">Interpolering<a class="headerlink" href="#interpolering" title="Permanent link">&para;</a></h4>
 <p>För att öka sonderingsresultatets precision kan positionen för första kontakten mellan munstycke och bädd uppskattas genom att anpassa en styckvis funktion till mätdata. Ovanför bädden är kraften konstant vid tareringsvärdet; vid kontakt ökar kraften linjärt när Z-positionen minskar. Delningspunktens optimala Z-position fås genom att minimera kvadratfelet. Det ger en upplösning finare än avståndet mellan samplingspunkterna och mindre känslighet för brus.</p>
 <p>Av fysiska och tekniska skäl använder interpoleringen data från en extra uppåtgående rörelse efter den inledande nedåtgående rörelsen. De första 300 ms av data från uppåtrörelsen används för anpassningen, vilket minimerar påverkan av tareringsdrift. Det krävs minst tre sampel både under och över kontaktpunkten.</p>
@@ -1518,10 +1518,10 @@ Total capacity: +/- 29.14Kg
 <p>Om testet misslyckas ska du noggrant kontrollera konfigurationen och <code>LOAD_CELL_DIAGNOSTIC</code> efter problem.</p>
 <p>Lastcellsprober stöder inte <code>QUERY_ENDSTOPS</code> eller <code>QUERY_PROBE</code>. Använd <code>LOAD_CELL_TEST_TAP</code> för att testa funktionen före sondering.</p>
 <h3 id="rekommenderad-sonderingstemperatur">Rekommenderad sonderingstemperatur<a class="headerlink" href="#rekommenderad-sonderingstemperatur" title="Permanent link">&para;</a></h3>
-<p>Currently, we suggest keeping the nozzle temperature below the level that causes the filament to ooze while homing and probing. 140°C is a good starting point. This temperature is also low enough not to scar PEI build surfaces.</p>
+<p>Vi rekommenderar för närvarande att munstyckstemperaturen hålls under den nivå där filamentet sipprar ut vid homning och avkänning. 140°C är en bra utgångspunkt. Temperaturen är också tillräckligt låg för att inte skada PEI-byggytor.</p>
 <p>Smuts på munstycke och bädd från utsipprande filament är den främsta källan till sonderingsfel med lastcellsproben. Klipper saknar ännu ett universellt sätt att upptäcka knackningar av låg kvalitet orsakade av filamentspill. Den befintliga koden kan bedöma en knackning som giltig trots låg kvalitet. Klassificering av sådana knackningar är ett aktivt forskningsområde.</p>
 <p>Klipper saknar också stöd för att flytta en sondpunkt om platsen har smutsats ned av utsipprande filament. Moduler som <code>quad_gantry_level</code> sonderar samma koordinater upprepade gånger även om en sondering tidigare misslyckades där.</p>
-<p>Given the above it is strongly suggested not to probe at printing temperatures.</p>
+<p>Mot bakgrund av detta rekommenderas starkt att inte utföra avkänning vid utskriftstemperaturer.</p>
 <h3 id="skydd-mot-varmt-munstycke">Skydd mot varmt munstycke<a class="headerlink" href="#skydd-mot-varmt-munstycke" title="Permanent link">&para;</a></h3>
 <p>The Voron project has a great macro for protecting your print surface from the hot nozzle. See <a href="https://github.com/VoronDesign/Voron-Tap/blob/main/config/tap_klipper_instructions.md">Voron Tap's
 <code>activate_gcode</code></a></p>
@@ -1538,7 +1538,7 @@ Total capacity: +/- 29.14Kg
 <h3 id="temperaturkompensation-for-munstyckets-utvidgning">Temperaturkompensation för munstyckets utvidgning<a class="headerlink" href="#temperaturkompensation-for-munstyckets-utvidgning" title="Permanent link">&para;</a></h3>
 <p>Om du sonderar vid en säker temperatur utvidgas munstycket efter uppvärmning till utskriftstemperatur. Munstycket blir längre och kommer närmare utskriftsytan. Detta kan kompenseras med <a href="Config_Reference.html#z_thermal_adjust">[z_thermal_adjust]</a>. Justeringen fungerar för utskriftstemperaturer från PLA till PC.</p>
 <h4 id="berakna-temp_coeff-for-z_thermal_adjust">Beräkna <code>temp_coeff</code> för <code>[z_thermal_adjust]</code><a class="headerlink" href="#berakna-temp_coeff-for-z_thermal_adjust" title="Permanent link">&para;</a></h4>
-<p>The easiest way to do this is to measure at 2 different temperatures. Ideally these should be the upper and lower limits of the printing temperature range. E.g. 180°C and 290°C. You can perform a <code>PROBE_ACCURACY</code> at both temperatures and then calculate the difference of the <code>average z</code> at both.</p>
+<p>Enklast är att mäta vid 2 olika temperaturer. Helst bör de motsvara den nedre och övre gränsen för utskriftstemperaturen, t.ex. 180°C och 290°C. Du kan köra <code>PROBE_ACCURACY</code> vid båda temperaturerna och sedan beräkna skillnaden mellan deras <code>average z</code>.</p>
 <p>Justeringsvärdet är ändringen i munstyckslängd dividerad med temperaturändringen, till exempel:</p>
 <div class="highlight"><pre><span></span><code>temp_coeff = -0.05 / (290 - 180) = -0.00045455
 </code></pre></div>
@@ -1560,8 +1560,8 @@ max_z_adjustment: 0.1
 <h2 id="kontinuerliga-tareringsfilter-for-lastceller-i-verktygshuvudet">Kontinuerliga tareringsfilter för lastceller i verktygshuvudet<a class="headerlink" href="#kontinuerliga-tareringsfilter-for-lastceller-i-verktygshuvudet" title="Permanent link">&para;</a></h2>
 <p>Klipper implementerar ett konfigurerbart IIR-filter på MCU:n för kontinuerlig tarering av lastcellen under sondering. Kontinuerlig tarering innebär att nollvärdet följer drift som orsakas av externa faktorer som bowdenslangar och temperaturförändringar. Det är avsett för sensorer i verktygshuvudet och rörliga bäddar som påverkas av många yttre krafter under sondering.</p>
 <h3 id="installera-scipy">Installera SciPy<a class="headerlink" href="#installera-scipy" title="Permanent link">&para;</a></h3>
-<p>The filtering code uses the excellent <a href="https://scipy.org/">SciPy</a> library to compute the filter coefficients based on the values you enter into the config.</p>
-<p>Pre-compiled SciPi builds are available for Python 3 on 32-bit and 64-bit Raspberry Pi systems. 32-bit/64-bit + Python 3 is strongly recommended because it will streamline your installation experience. It does work with Python 2 but installation can take 30+ minutes and requires installing additional tools.</p>
+<p>Filtreringskoden använder biblioteket <a href="https://scipy.org/">SciPy</a> för att beräkna filterkoefficienterna utifrån värdena du anger i konfigurationen.</p>
+<p>Förkompilerade SciPi-byggen finns för Python 3 på 32- och 64-bitars Raspberry Pi-system. Vi rekommenderar starkt 32/64 bitar med Python 3 eftersom det förenklar installationen. Det fungerar med Python 2 också, men installationen kan ta över 30 minuter och kräver att ytterligare verktyg installeras.</p>
 <div class="highlight"><pre><span></span><code>~/klippy-env/bin/pip<span class="w"> </span>install<span class="w"> </span>scipy
 </code></pre></div>
 

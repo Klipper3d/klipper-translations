@@ -1,16 +1,17 @@
 # Languages add-on <noreply-addon-languages@weblate.org>, 2026.
 # Daniel Nylander <yeagersthlm@gmail.com>, 2026.
+# Daniel Nylander <yeagersthlm2@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: yifeiding@protonmail.com\n"
-"PO-Revision-Date: 2026-09-17 16:52+0000\n"
-"Last-Translator: Daniel Nylander <yeagersthlm@gmail.com>\n"
+"PO-Revision-Date: 2026-12-21 02:32+0000\n"
+"Last-Translator: Daniel Nylander <yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/klipper/config_reference/sv/>\n"
 "Language: sv\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid ""
 "This document is a reference for options available in the Klipper config file."
@@ -2616,6 +2617,8 @@ msgid ""
 "For the references on how to configure IDEX setups, see the [dual "
 "carriage](#dual_carriage) section."
 msgstr ""
+"Se avsnittet [dubbla vagnar](#dual_carriage) för information om hur du "
+"konfigurerar IDEX."
 
 #: docs/Config_Reference.md:block 181 (paragraph)
 msgid ""
@@ -2624,16 +2627,22 @@ msgid ""
 "[sample-macros.cfg](../config/sample-macros.cfg) file for a "
 "Marlin/RepRapFirmware compatible M486 G-Code macro."
 msgstr ""
+"Se [guiden för att utesluta objekt](Exclude_Object.md) och "
+"[kommandoreferensen](G-Codes.md#exclude_object) för mer information. Se filen "
+"[sample-macros.cfg](../config/sample-macros.cfg) för ett M486 G-kodsmakro som "
+"är kompatibelt med Marlin/RepRapFirmware."
 
 #: docs/Config_Reference.md:block 252 (paragraph)
 msgid ""
 "Refer to [generic cartesian](#generic-cartesian-kinematics) section for more "
 "information on the regular `carriage` parameters."
 msgstr ""
+"Se avsnittet [generic cartesian](#generic-cartesian-kinematics) för mer "
+"information om de vanliga `carriage`-parametrarna."
 
 #: docs/Config_Reference.md:block 408 (header)
 msgid "[tmc5262]"
-msgstr ""
+msgstr "[tmc5262]"
 
 #: docs/Config_Reference.md:block 409 (paragraph)
 msgid ""
@@ -2641,33 +2650,56 @@ msgid ""
 "\"tmc5262\" prefix followed by the name of the corresponding stepper (for "
 "example, \"[tmc5262 stepper_x]\")."
 msgstr ""
+"Konfigurera en TMC5262-stegmotordrivare via SPI. Definiera ett avsnitt med "
+"prefixet \"tmc5262\" följt av namnet på motsvarande stegmotor (till exempel "
+"\"[tmc5262 stepper_x]\")."
 
 #: docs/Config_Reference.md:block 410 (paragraph)
 msgid "This implementation supports SpreadCycle with a physical endstop."
 msgstr ""
+"Den här implementationen stöder SpreadCycle med ett fysiskt ändlägesstopp."
 
 #: docs/Config_Reference.md:block 490 (header)
 msgid "CS1237"
-msgstr ""
+msgstr "CS1237"
 
 #: docs/Config_Reference.md:block 491 (paragraph)
 msgid ""
 "The CS1237 sensor backend supports both `[load_cell]` and `[load_cell_probe]`."
 msgstr ""
+"Sensorbakänden för CS1237 stöder både `[load_cell]` och `[load_cell_probe]`."
 
 #: docs/Config_Reference.md:block 493 (paragraph)
 msgid ""
 "Both pins must be on the same MCU. DOUT is bidirectional during configuration."
 msgstr ""
+"Båda stiften måste finnas på samma MCU. DOUT är dubbelriktad vid "
+"konfiguration."
 
 #: docs/Config_Reference.md:block 435 (header)
 msgid "hd44780_i2c display"
-msgstr ""
+msgstr "hd44780_i2c-skärm"
 
 #: docs/Config_Reference.md:block 436 (paragraph)
 msgid ""
 "Information on configuring an hd44780_i2c display - a 20x04 or 16x04 display "
 "controlled via a PCF8574 I2C backpack expander."
+msgstr ""
+"Information om hur du konfigurerar en hd44780_i2c-skärm, en 20x04- eller "
+"16x04-skärm som styrs via en PCF8574 I2C-expander."
+
+#: docs/Config_Reference.md:block 311 (header)
+msgid "SGP40 sensor"
+msgstr ""
+
+#: docs/Config_Reference.md:block 312 (paragraph)
+msgid ""
+"SGP40 two wire interface (I2C) VOC (volatile organic compounds) gas sensor. "
+"The sensor does not measure temperature itself; it reports a VOC air quality "
+"index (1-500, or 0 during the initial 45 second warmup period) and raw VOC "
+"ticks via the `sgp40 <name>` status object, sampled once per second. Optional "
+"reference temperature and humidity sensors can be supplied to improve the VOC "
+"compensation."
 msgstr ""
 
 #~ msgid ""

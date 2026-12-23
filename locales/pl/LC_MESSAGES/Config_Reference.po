@@ -2243,6 +2243,20 @@ msgid ""
 "controlled via a PCF8574 I2C backpack expander."
 msgstr ""
 
+#: docs/Config_Reference.md:block 311 (header)
+msgid "SGP40 sensor"
+msgstr ""
+
+#: docs/Config_Reference.md:block 312 (paragraph)
+msgid ""
+"SGP40 two wire interface (I2C) VOC (volatile organic compounds) gas sensor. "
+"The sensor does not measure temperature itself; it reports a VOC air quality "
+"index (1-500, or 0 during the initial 45 second warmup period) and raw VOC "
+"ticks via the `sgp40 <name>` status object, sampled once per second. Optional "
+"reference temperature and humidity sensors can be supplied to improve the VOC "
+"compensation."
+msgstr ""
+
 #~ msgid ""
 #~ "See the [exclude objects guide](Exclude_Object.md) and [command "
 #~ "reference](G-Codes.md#excludeobject) for additional information. See the "

@@ -1348,11 +1348,11 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#micro-controller-configuration" class="md-nav__link">
-    Micro-controller configuration
+  <a href="#configuracion-del-microcontrolador" class="md-nav__link">
+    Configuración del microcontrolador
   </a>
   
-    <nav class="md-nav" aria-label="Micro-controller configuration">
+    <nav class="md-nav" aria-label="Configuración del microcontrolador">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2051,6 +2051,13 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#sgp40-sensor" class="md-nav__link">
+    SGP40 sensor
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#sht3x-sensor" class="md-nav__link">
     SHT3X sensor
   </a>
@@ -2713,7 +2720,7 @@
 <h1 id="referencia-de-la-configuracion">Referencia de la configuración<a class="headerlink" href="#referencia-de-la-configuracion" title="Permanent link">&para;</a></h1>
 <p>Este documento es una referencia para las opciones disponibles en el archivo de configuración de Klipper.</p>
 <p>Las descripciones de este documento están formateadas de manera que sea posible copiarlas y pegarlas en un archivo de configuración de la impresora. Consulte el <a href="Installation.html">documento de instalación</a> para obtener información sobre cómo configurar Klipper y elegir un archivo de configuración inicial.</p>
-<h2 id="micro-controller-configuration">Micro-controller configuration<a class="headerlink" href="#micro-controller-configuration" title="Permanent link">&para;</a></h2>
+<h2 id="configuracion-del-microcontrolador">Configuración del microcontrolador<a class="headerlink" href="#configuracion-del-microcontrolador" title="Permanent link">&para;</a></h2>
 <h3 id="formato-de-los-nombres-de-los-pines-del-microcontrolador">Formato de los nombres de los pines del microcontrolador<a class="headerlink" href="#formato-de-los-nombres-de-los-pines-del-microcontrolador" title="Permanent link">&para;</a></h3>
 <p>Muchas opciones de configuración requieren el nombre de un pin del microcontrolador. Klipper utiliza los nombres de hardware para estos pines, por ejemplo, «PA4».</p>
 <p>Los nombres de los pines pueden ir precedidos de «!» para indicar que se debe utilizar una polaridad inversa (por ejemplo, activación en bajo en lugar de en alto).</p>
@@ -5160,6 +5167,38 @@ sensor_pin:
 #   Default is: &quot;TEMP11_HUM11&quot;
 #htu21d_report_time:
 #   Interval in seconds between readings. Default is 30
+</code></pre></div>
+
+<h3 id="sgp40-sensor">SGP40 sensor<a class="headerlink" href="#sgp40-sensor" title="Permanent link">&para;</a></h3>
+<p>SGP40 two wire interface (I2C) VOC (volatile organic compounds) gas sensor. The sensor does not measure temperature itself; it reports a VOC air quality index (1-500, or 0 during the initial 45 second warmup period) and raw VOC ticks via the <code>sgp40 &lt;name&gt;</code> status object, sampled once per second. Optional reference temperature and humidity sensors can be supplied to improve the VOC compensation.</p>
+<div class="highlight"><pre><span></span><code>sensor_type: SGP40
+#i2c_address:
+#   Default is 89 (0x59).
+#i2c_mcu:
+#i2c_bus:
+#i2c_software_scl_pin:
+#i2c_software_sda_pin:
+#i2c_speed:
+#   See the &quot;common I2C settings&quot; section for a description of the
+#   above parameters.
+#sgp40_ref_temp_sensor:
+#   Name of a configured printer object that reports a &quot;temperature&quot;
+#   status value (for example &quot;temperature_sensor chamber&quot; or
+#   &quot;bme280 chamber&quot;), used as temperature reference for the VOC
+#   compensation. When unset, 25 C is assumed (no compensation).
+#sgp40_ref_humidity_sensor:
+#   Name of a configured printer object that reports a &quot;humidity&quot;
+#   status value (for example &quot;bme280 chamber&quot; or &quot;sht3x chamber&quot;;
+#   note that &quot;temperature_sensor&quot; objects do not report humidity),
+#   used as humidity reference for the VOC compensation. When unset,
+#   humidity is estimated from sgp40_ref_temp_sensor assuming 50% RH
+#   at 25 C (or fixed at 50% if no reference temperature sensor is
+#   configured).
+#sgp40_soft_reset_on_startup:
+#   If enabled, sends an I2C General Call soft reset command (address
+#   0x00) on startup to put the sensor into a defined initial state.
+#   Note that this resets all devices on the same I2C bus that support
+#   I2C General Call reset. Default is False.
 </code></pre></div>
 
 <h3 id="sht3x-sensor">SHT3X sensor<a class="headerlink" href="#sht3x-sensor" title="Permanent link">&para;</a></h3>

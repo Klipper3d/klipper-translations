@@ -2051,6 +2051,13 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#sgp40-sensor" class="md-nav__link">
+    SGP40 sensor
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#sht3x-sensor" class="md-nav__link">
     SHT3X-sensor
   </a>
@@ -2396,8 +2403,8 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#hd44780_i2c-display" class="md-nav__link">
-    hd44780_i2c display
+  <a href="#hd44780_i2c-skarm" class="md-nav__link">
+    hd44780_i2c-skärm
   </a>
   
 </li>
@@ -3420,7 +3427,7 @@ carriages: carriage_y1
 </code></pre></div>
 
 <p>Observera att <code>[extra_carriage]</code> inte definierar parametrar som <code>position_min</code>, <code>position_max</code> och <code>position_endstop</code>, utan ärver dem från angiven <code>primary_carriage</code> och delar därmed samma rörelseområde som den primära vagnen.</p>
-<p>For the references on how to configure IDEX setups, see the <a href="#dual_carriage">dual carriage</a> section.</p>
+<p>Se avsnittet <a href="#dual_carriage">dubbla vagnar</a> för information om hur du konfigurerar IDEX.</p>
 <h3 id="ingen-kinematik">Ingen kinematik<a class="headerlink" href="#ingen-kinematik" title="Permanent link">&para;</a></h3>
 <p>Det går att definiera en särskild ”none”-kinematik för att inaktivera kinematikstöd i Klipper. Det kan vara användbart för att styra enheter som inte är vanliga 3D-skrivare eller vid felsökning.</p>
 <div class="highlight"><pre><span></span><code>[printer]
@@ -4125,7 +4132,7 @@ path:
 
 <h3 id="exclude_object">[exclude_object]<a class="headerlink" href="#exclude_object" title="Permanent link">&para;</a></h3>
 <p>Aktiverar stöd för att utesluta eller avbryta enskilda objekt under utskriftsprocessen.</p>
-<p>See the <a href="Exclude_Object.html">exclude objects guide</a> and <a href="G-Codes.html#exclude_object">command reference</a> for additional information. See the <a href="https://github.com/Klipper3d/klipper/blob/master/config/sample-macros.cfg">sample-macros.cfg</a> file for a Marlin/RepRapFirmware compatible M486 G-Code macro.</p>
+<p>Se <a href="Exclude_Object.html">guiden för att utesluta objekt</a> och <a href="G-Codes.html#exclude_object">kommandoreferensen</a> för mer information. Se filen <a href="https://github.com/Klipper3d/klipper/blob/master/config/sample-macros.cfg">sample-macros.cfg</a> för ett M486 G-kodsmakro som är kompatibelt med Marlin/RepRapFirmware.</p>
 <div class="highlight"><pre><span></span><code>[exclude_object]
 </code></pre></div>
 
@@ -4781,7 +4788,7 @@ position_max:
 ...
 </code></pre></div>
 
-<p>Refer to <a href="#generic-cartesian-kinematics">generic cartesian</a> section for more information on the regular <code>carriage</code> parameters.</p>
+<p>Se avsnittet <a href="#generic-cartesian-kinematics">generic cartesian</a> för mer information om de vanliga <code>carriage</code>-parametrarna.</p>
 <p>Därefter måste användaren definiera en eller flera stegmotorer som flyttar den dubbla vagnen (och andra vagnar vid behov), till exempel</p>
 <div class="highlight"><pre><span></span><code>[carriage carriage_x]
 ...
@@ -5184,6 +5191,38 @@ sensor_pin:
 #   Default is: &quot;TEMP11_HUM11&quot;
 #htu21d_report_time:
 #   Interval in seconds between readings. Default is 30
+</code></pre></div>
+
+<h3 id="sgp40-sensor">SGP40 sensor<a class="headerlink" href="#sgp40-sensor" title="Permanent link">&para;</a></h3>
+<p>SGP40 two wire interface (I2C) VOC (volatile organic compounds) gas sensor. The sensor does not measure temperature itself; it reports a VOC air quality index (1-500, or 0 during the initial 45 second warmup period) and raw VOC ticks via the <code>sgp40 &lt;name&gt;</code> status object, sampled once per second. Optional reference temperature and humidity sensors can be supplied to improve the VOC compensation.</p>
+<div class="highlight"><pre><span></span><code>sensor_type: SGP40
+#i2c_address:
+#   Default is 89 (0x59).
+#i2c_mcu:
+#i2c_bus:
+#i2c_software_scl_pin:
+#i2c_software_sda_pin:
+#i2c_speed:
+#   See the &quot;common I2C settings&quot; section for a description of the
+#   above parameters.
+#sgp40_ref_temp_sensor:
+#   Name of a configured printer object that reports a &quot;temperature&quot;
+#   status value (for example &quot;temperature_sensor chamber&quot; or
+#   &quot;bme280 chamber&quot;), used as temperature reference for the VOC
+#   compensation. When unset, 25 C is assumed (no compensation).
+#sgp40_ref_humidity_sensor:
+#   Name of a configured printer object that reports a &quot;humidity&quot;
+#   status value (for example &quot;bme280 chamber&quot; or &quot;sht3x chamber&quot;;
+#   note that &quot;temperature_sensor&quot; objects do not report humidity),
+#   used as humidity reference for the VOC compensation. When unset,
+#   humidity is estimated from sgp40_ref_temp_sensor assuming 50% RH
+#   at 25 C (or fixed at 50% if no reference temperature sensor is
+#   configured).
+#sgp40_soft_reset_on_startup:
+#   If enabled, sends an I2C General Call soft reset command (address
+#   0x00) on startup to put the sensor into a defined initial state.
+#   Note that this resets all devices on the same I2C bus that support
+#   I2C General Call reset. Default is False.
 </code></pre></div>
 
 <h3 id="sht3x-sensor">SHT3X-sensor<a class="headerlink" href="#sht3x-sensor" title="Permanent link">&para;</a></h3>
@@ -6309,8 +6348,8 @@ run_current:
 </code></pre></div>
 
 <h3 id="tmc5262">[tmc5262]<a class="headerlink" href="#tmc5262" title="Permanent link">&para;</a></h3>
-<p>Configure a TMC5262 stepper motor driver via SPI. Define a section with a "tmc5262" prefix followed by the name of the corresponding stepper (for example, "[tmc5262 stepper_x]").</p>
-<p>This implementation supports SpreadCycle with a physical endstop.</p>
+<p>Konfigurera en TMC5262-stegmotordrivare via SPI. Definiera ett avsnitt med prefixet "tmc5262" följt av namnet på motsvarande stegmotor (till exempel "[tmc5262 stepper_x]").</p>
+<p>Den här implementationen stöder SpreadCycle med ett fysiskt ändlägesstopp.</p>
 <div class="highlight"><pre><span></span><code>[tmc5262 stepper_x]
 cs_pin:
 #   The pin connected to the driver&#39;s chip select input. This parameter
@@ -6656,8 +6695,8 @@ spi_software_miso_pin:
 ...
 </code></pre></div>
 
-<h4 id="hd44780_i2c-display">hd44780_i2c display<a class="headerlink" href="#hd44780_i2c-display" title="Permanent link">&para;</a></h4>
-<p>Information on configuring an hd44780_i2c display - a 20x04 or 16x04 display controlled via a PCF8574 I2C backpack expander.</p>
+<h4 id="hd44780_i2c-skarm">hd44780_i2c-skärm<a class="headerlink" href="#hd44780_i2c-skarm" title="Permanent link">&para;</a></h4>
+<p>Information om hur du konfigurerar en hd44780_i2c-skärm, en 20x04- eller 16x04-skärm som styrs via en PCF8574 I2C-expander.</p>
 <div class="highlight"><pre><span></span><code>[display]
 lcd_type: hd44780_i2c
 #   Set to &quot;hd44780_i2c&quot; for hd44780_i2c displays.
@@ -7079,7 +7118,7 @@ sensor_type:
 </code></pre></div>
 
 <h4 id="cs1237">CS1237<a class="headerlink" href="#cs1237" title="Permanent link">&para;</a></h4>
-<p>The CS1237 sensor backend supports both <code>[load_cell]</code> and <code>[load_cell_probe]</code>.</p>
+<p>Sensorbakänden för CS1237 stöder både <code>[load_cell]</code> och <code>[load_cell_probe]</code>.</p>
 <div class="highlight"><pre><span></span><code>[load_cell my_cs1237]
 sensor_type: cs1237
 sclk_pin:
@@ -7096,7 +7135,7 @@ dout_pin:
 #   Enable the CS1237 REFO reference output. The default is True.
 </code></pre></div>
 
-<p>Both pins must be on the same MCU. DOUT is bidirectional during configuration.</p>
+<p>Båda stiften måste finnas på samma MCU. DOUT är dubbelriktad vid konfiguration.</p>
 <h4 id="hx711">HX711<a class="headerlink" href="#hx711" title="Permanent link">&para;</a></h4>
 <p>Detta är en 24-bitarskrets med låg samplingsfrekvens som använder ”bit-bang”-kommunikation. Den passar för filamentvågar.</p>
 <div class="highlight"><pre><span></span><code>[load_cell]
