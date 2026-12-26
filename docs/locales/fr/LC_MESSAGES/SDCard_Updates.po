@@ -2,17 +2,19 @@
 # jean-luc MATTEI <jlucm@free.fr>, 2022, 2023, 2025.
 # Francis Poulizac <francis@poulizac.fr>, 2023, 2025.
 # Posemartonis <weblate.drainage895@passmail.net>, 2026.
+# jean-luc MATTEI <savate@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: yifeiding@protonmail.com\n"
-"PO-Revision-Date: 2026-03-07 09:09+0000\n"
-"Last-Translator: Posemartonis <weblate.drainage895@passmail.net>\n"
-"Language-Team: French <https://hosted.weblate.org/projects/klipper/sdcard_updates/fr/>\n"
+"PO-Revision-Date: 2026-12-26 12:09+0000\n"
+"Last-Translator: jean-luc MATTEI <savate@users.noreply.hosted.weblate.org>\n"
+"Language-Team: French <https://hosted.weblate.org/projects/klipper/"
+"sdcard_updates/fr/>\n"
 "Language: fr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid ""
 "Many of today's popular controller boards ship with a bootloader capable of "
@@ -483,7 +485,7 @@ msgstr "N/A"
 
 #: docs/SDCard_Updates.md:block 44 (table)
 msgid "Card Detect (CD)"
-msgstr "Card Detect (CD)"
+msgstr "Détection de Carte (CD)"
 
 #: docs/SDCard_Updates.md:block 44 (table)
 msgid "10"
@@ -527,7 +529,7 @@ msgstr ""
 
 #: docs/SDCard_Updates.md:block 19 (header)
 msgid "Failure to Initialize"
-msgstr ""
+msgstr "Echec de l'initialisation"
 
 #: docs/SDCard_Updates.md:block 20 (paragraph)
 msgid ""
@@ -535,26 +537,33 @@ msgid ""
 "this situation it is possible to use `-s` to drive the SPI peripheral at 4MHz."
 " For example:"
 msgstr ""
+"Certaines cartes SD peuvent ne pas fonctionner avec une vitesse SPI de "
+"400KHz. Dans ce cas vous pouvez utiliser le paramètre `-s` pour faire "
+"fonctionner le SPI à 4MHz. Par exemple :"
 
 #: docs/SDCard_Updates.md:block 22 (paragraph)
 msgid ""
 "If the device still fails to initialize then cause of the failure is unrelated"
 " to the speed and likely a result of one of the following conditions:"
 msgstr ""
+"Si le périphérique continue à échouer, ce n'est pas à cause de la vitesse et "
+"est peut-être du à l'une de ces conditions :"
 
 #: docs/SDCard_Updates.md:block 23 (unordered list)
 msgid "The SD card is improperly formatted. Must be `fat` or `fat32`."
-msgstr ""
+msgstr "La carte SD est mal formattée. Elle doit être en `fat` ou en `fat32`."
 
 #: docs/SDCard_Updates.md:block 23 (unordered list)
 msgid ""
 "Attempt to initialize a card using the SPI interface that has already been "
 "initialized over SDIO."
 msgstr ""
+"Vous essayez d'utiliser la carte avec une interface SPI qui a déjà été "
+"utilisée à travers SDIO."
 
 #: docs/SDCard_Updates.md:block 23 (unordered list)
 msgid "The SD card has failed or is corrupt."
-msgstr ""
+msgstr "La carte SD est HS ou corrompue."
 
 #: docs/SDCard_Updates.md:block 36 (paragraph)
 msgid ""
@@ -562,6 +571,9 @@ msgid ""
 "procedure outlined above it is recommended that you request one in the "
 "[Klipper Discord](Contact.md)."
 msgstr ""
+"Si vous avez besoin d'une nouvelle configuration de carte et que vous n'êtes "
+"pas familiarisé avec la procédure, il est recommandé de demander sur le "
+"[Discord Klipper](Contact.md)."
 
 #~ msgid ""
 #~ "If you need a new board definition and you are uncomfortable with the "
