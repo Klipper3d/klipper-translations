@@ -7,17 +7,19 @@
 # jean-luc MATTEI <jlucm@free.fr>, 2023, 2025.
 # Thomas Fournier <thomas@artivain.com>, 2023, 2025.
 # Posemartonis <weblate.drainage895@passmail.net>, 2026.
+# jean-luc MATTEI <savate@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: yifeiding@protonmail.com\n"
-"PO-Revision-Date: 2026-04-04 09:09+0000\n"
-"Last-Translator: Posemartonis <weblate.drainage895@passmail.net>\n"
-"Language-Team: French <https://hosted.weblate.org/projects/klipper/overview/fr/>\n"
+"PO-Revision-Date: 2026-12-26 12:09+0000\n"
+"Last-Translator: jean-luc MATTEI <savate@users.noreply.hosted.weblate.org>\n"
+"Language-Team: French <https://hosted.weblate.org/projects/klipper/overview/"
+"fr/>\n"
 "Language: fr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid ""
 "Welcome to the Klipper documentation. If new to Klipper, start with the "
@@ -285,8 +287,8 @@ msgid ""
 "[Multi-MCU Homing](Multi_MCU_Homing.md): Homing and probing using multiple "
 "micro-controllers."
 msgstr ""
-"[Prise origine multi-MCU](Multi_MCU_Homing.md): Mise à l'origine et palpage "
-"utilisant plusieurs micro-contrôleurs."
+"[Mise à l'origine multi-MCU](Multi_MCU_Homing.md): Mise à l'origine et "
+"palpage utilisant plusieurs microcontrôleurs."
 
 #: docs/Overview.md:block 6 (unordered list)
 msgid ""
@@ -321,8 +323,9 @@ msgid ""
 "[Axis Twist Compensation](Axis_Twist_Compensation.md): A tool to compensate "
 "for inaccurate probe readings due to twist in X gantry."
 msgstr ""
-"[Axis Twist Compensation](Axis_Twist_Compensation.md): Un outil pour compenser"
-" les lectures inexactes de sonde en raison de la torsion en ganterie X."
+"[Correction de torsion des axes](Axis_Twist_Compensation.md): Un outil pour "
+"compenser les lectures inexactes de sonde en raison de la torsion en "
+"ganterie X."
 
 #: docs/Overview.md:block 10 (unordered list)
 msgid "[Bootloader Entry](Bootloader_Entry.md): Requesting the bootloader."
@@ -343,7 +346,7 @@ msgstr ""
 
 #: docs/Overview.md:block 10 (unordered list)
 msgid "[Eddy Current Inductive probe](Eddy_Probe.md)"
-msgstr "[Eddy Current Inductive probe](Eddy_Probe.md)"
+msgstr "[Sonde à induction Eddy](Eddy_Probe.md)"
 
 #: docs/Overview.md:block 10 (unordered list)
 msgid "[Load Cells](Load_Cell.md)"

@@ -3,17 +3,19 @@
 # Francis Poulizac <francis@poulizac.fr>, 2022, 2025.
 # jean-luc MATTEI <jlucm@free.fr>, 2022, 2023, 2025.
 # Posemartonis <weblate.drainage895@passmail.net>, 2026.
+# jean-luc MATTEI <savate@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: yifeiding@protonmail.com\n"
-"PO-Revision-Date: 2026-03-23 12:10+0000\n"
-"Last-Translator: Posemartonis <weblate.drainage895@passmail.net>\n"
-"Language-Team: French <https://hosted.weblate.org/projects/klipper/benchmarks/fr/>\n"
+"PO-Revision-Date: 2026-12-26 12:09+0000\n"
+"Last-Translator: jean-luc MATTEI <savate@users.noreply.hosted.weblate.org>\n"
+"Language-Team: French <https://hosted.weblate.org/projects/klipper/"
+"benchmarks/fr/>\n"
 "Language: fr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "This document describes Klipper benchmarks."
 msgstr "Ce document décrit les benchmarks Klipper."
@@ -810,7 +812,7 @@ msgstr ""
 
 #: docs/Benchmarks.md:block 104 (table)
 msgid "3"
-msgstr ""
+msgstr "3"
 
 #: docs/Benchmarks.md:block 104 (table)
 msgid "14"
